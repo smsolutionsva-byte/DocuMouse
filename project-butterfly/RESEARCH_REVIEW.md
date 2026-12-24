@@ -22,7 +22,7 @@ Compiled 24 Dec 2026. Every arXiv entry was checked against the arXiv API and ev
 - Truong et al., *IEEE TIFS* **14**, 403 (2019), [arXiv:1905.02342](https://arxiv.org/abs/1905.02342) [A]: ML finds correlations in an optical QRNG **when
   deterministic classical noise is prominent**; after filtering and extraction it does not. The predictable part is classical.
 - Root & Becker, [arXiv:2401.12250](https://arxiv.org/abs/2401.12250) (2024) [A]: nine IBM machines, four QRNG circuits; most outputs fail statistical tests.
-- Bierhorst et al., *Nature* (2018), [NIST page](https://www.nist.gov/publications/experimentally-generated-random-numbers-certified-impossibility-superluminal-signaling) [A]: 1,024 bits certified by a loophole-free Bell test.
+- Bierhorst et al., *Nature* **556**, 223 (2018), [NIST page](https://www.nist.gov/publications/experimentally-generated-random-numbers-certified-impossibility-superluminal-signaling) [A]: 1,024 bits certified by a loophole-free Bell test.
   Certification came from the physical protocol, not from output statistics.
 - [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final) (Jan 2018; errata noted May 2025) [P]: entropy-source validation. Its estimators
   give estimates under assumptions, not proofs.
@@ -78,3 +78,5 @@ rate (known since 1960); that noise-aware decoders help (known); or any claim th
 See `src/butterfly/datasets/registry.py` (`butterfly data list`). Only the EPFL set was found to have public synchronised telemetry. Harrington et al.
 and Li et al. used synchronous muon detectors; we found no public raw release in our search.
 IBM Quantum hardware was not used: it needs an account and credentials.
+
+**Checks on 24 Dec 2026.** Volume and article number of Kono et al. (15, 3950) were read from the publisher page; Bierhorst et al. (556, 223-226) from Crossref.

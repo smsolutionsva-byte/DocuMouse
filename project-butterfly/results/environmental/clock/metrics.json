@@ -1,0 +1,59 @@
+{
+ "cycles_per_scored_record": 3.63339476078285,
+ "rows": [
+  {
+   "period_ratio": 1,
+   "coherence": 0.9999716884015993,
+   "skill": 0.2434645919021038,
+   "skill_offsets_permuted": -0.0002494716296046473
+  },
+  {
+   "period_ratio": 1.05,
+   "coherence": 0.9467443909386889,
+   "skill": 0.16175287632053248,
+   "skill_offsets_permuted": -0.00010177086929319401
+  },
+  {
+   "period_ratio": 1.1,
+   "coherence": 0.8153449370564517,
+   "skill": 0.12089329059430831,
+   "skill_offsets_permuted": -0.00010896046986785812
+  },
+  {
+   "period_ratio": 1.25,
+   "coherence": 0.30823506978395737,
+   "skill": 0.07949734500463801,
+   "skill_offsets_permuted": -0.00010506299979229361
+  },
+  {
+   "period_ratio": 1.618,
+   "coherence": 0.18838653746961403,
+   "skill": 0.0994964771550696,
+   "skill_offsets_permuted": -9.511757609637073e-05
+  },
+  {
+   "period_ratio": 0.7,
+   "coherence": 0.13778033651056384,
+   "skill": 0.054761521675838476,
+   "skill_offsets_permuted": -0.00017324753124103864
+  },
+  {
+   "period_ratio": 0.2,
+   "coherence": 0.15771407709281576,
+   "skill": 0.051998642603735656,
+   "skill_offsets_permuted": -5.5522249368555876e-05
+  },
+  {
+   "period_ratio": 0.1237,
+   "coherence": 0.06624378449142927,
+   "skill": -0.0030747339796299844,
+   "skill_offsets_permuted": -9.558833519962562e-05
+  },
+  {
+   "period_ratio": 0.0617,
+   "coherence": 0.14069151812066932,
+   "skill": 0.002039381992491207,
+   "skill_offsets_permuted": -8.497051293709923e-05
+  }
+ ]
+}

@@ -31,7 +31,8 @@ def _ref(ax, v, text, axis="x"):
     """Dashed reference line, named in the margin."""
     if axis == "x":
         ax.axvline(v, color=INK2, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
-        ax.annotate(text, (v, 1), xycoords=("data", "axes fraction"), xytext=(4, 2), textcoords="offset points", color=INK2, fontsize=8)
+        ax.annotate(text, (v, 1), xycoords=("data", "axes fraction"), xytext=(0, 3), textcoords="offset points", ha="center",
+                    color=INK2, fontsize=8)
     else:
         ax.axhline(v, color=INK2, lw=1.5, ls=(0, (4, 2.7)), zorder=1)
         ax.annotate(text, (1, v), xycoords=("axes fraction", "data"), xytext=(-2, 3), textcoords="offset points", ha="right",
@@ -96,7 +97,8 @@ def fig_effects():
     for i, (_, r, c) in enumerate(rows):
         e, lo, hi = (100 * r[k] for k in ("relative_to_constant", "relative_ci_low", "relative_ci_high"))
         ax.plot([lo, hi], [i, i], color=c)
-        ax.plot(e, i, color=c, **DOT)
+        ax.plot(e, i, color=c, marker="o", markersize=5)
+    ax.set_xlim(right=1.95)
     ax.axvline(0, color=AXIS, lw=1)
     _ref(ax, 1, "smallest meaningful effect, 1 %")
     ax.set_yticks(range(len(rows)), [r[0] for r in rows])
@@ -174,7 +176,7 @@ def fig_exploratory():
     l = {int(k): v for k, v in r["lagged_joint_rate"].items()}
     k = sorted(l)
     ax[0].plot(k, [1e4 * l[i] for i in k], color=BLUE)
-    _ref(ax[0], 1e4 * r["joint_rate_expected_from_phase_only"], "expected from shared phase, lag 0", "y")
+    _ref(ax[0], 1e4 * r["joint_rate_expected_from_phase_only"], "phase alone, lag 0", "y")
     ax[0].set(title="Both qubits excited, by time offset", xlabel="Q1 readout minus Q0 readout (ms)", ylabel="Joint rate (per 10,000 shots)", ylim=0)
     e = 100 * np.array(m["drift"]["event_rate"])
     x = (np.arange(len(e)) + .5) * m["drift"]["block"]
@@ -208,7 +210,7 @@ def fig_b1():
     ax[1].plot([0, hi], [0, hi], color=AXIS, lw=1, zorder=1)
     ax[0].set(title="Memory makes corruption predictable", xlabel="Mean corruption (%)", ylabel="Gain over constant rate (bits per bit)")
     ax[1].set(title="No learner beats the exact filter", xlabel="Exact Bayes filter loss (bits)", ylabel="Learned loss (bits)")
-    ax[0].legend()
+    f.legend(*ax[0].get_legend_handles_labels(), loc="outside upper center", ncols=6)
     return _syn(f)
 
 
@@ -221,7 +223,7 @@ def fig_b2():
             ax.plot([100 * x["p"] for x in r], [x["mi_bits"] for x in r], color=c, label=lab)
         ax.set(title=n, xlabel="Mean corruption (%)")
     axs[0].set_ylabel("Recoverable information (bits)")
-    axs[0].legend(loc="lower right" if False else "lower left")
+    f.legend(*axs[0].get_legend_handles_labels(), loc="outside upper center", ncols=4)
     return _syn(f)
 
 
@@ -233,9 +235,9 @@ def fig_b3():
     for ax, (k, n) in zip(axs.flat, names.items()):
         r = sorted((x for x in rows if x["channel"] == k and x["state"] == "zero"), key=lambda x: x["strength"])
         x = [100 * v["strength"] for v in r]
-        ax.plot(x, [v["mi_Z"] for v in r], color=BLUE, label="Classical bit sent in Z")
-        ax.plot(x, [v["mi_X"] for v in r], color=ORANGE, label="Classical bit sent in X")
-        ax.plot(x, [max(v["coherent_information"], 0) for v in r], color=AQUA, label="Quantum: coherent information")
+        ax.plot(x, [v["mi_Z"] for v in r], color=BLUE, lw=4.5, label="Classical bit sent in Z")
+        ax.plot(x, [v["mi_X"] for v in r], color=ORANGE, lw=2.4, label="Classical bit sent in X")
+        ax.plot(x, [max(v["coherent_information"], 0) for v in r], color=INK, lw=1.4, ls=(0, (3, 2)), label="Quantum: coherent information")
         ax.set_title(n)
     f.supxlabel("Channel strength (%)", color=INK2, fontsize=9)
     f.supylabel("Bits or qubits per use", color=INK2, fontsize=9)
@@ -257,7 +259,7 @@ def fig_codes():
     by = b["distances"]["5"]["by_phase"]
     ph = np.array(b["phase"]) * PERIOD
     for k, c, n in (("ler_static", ORANGE, "Average-rate decoder"), ("ler_informed", AQUA, "Decoder told the phase")):
-        ax[1].plot(ph, [1e3 * r[k] for r in by], color=c, label=n, lw=2 if k == "ler_static" else 1.4)
+        ax[1].plot(ph, [1e3 * r[k] for r in by], color=c, label=n, lw=4 if k == "ler_static" else 1.4)
     ax[1].set(title="Hybrid: measured rates, simulated d=5 code", xlabel="Pulse-tube phase (ms)", ylabel="Logical errors per 1,000 shots", ylim=0)
     ax[1].legend(loc="lower right")
     return f
@@ -274,6 +276,7 @@ def fig_qrng():
             ax[0].annotate(f"{r['source']} {r['algorithm'].replace('_' + r['source'], '').replace('_', ' ')}", (i, 1e3 * r["gain_vs_bias_bits"]), xytext=(-7, 0),
                            textcoords="offset points", ha="right", va="center", color=INK, fontsize=8)
     ax[0].set_yscale("symlog", linthresh=1)
+    ax[0].set_yticks([0, .5, 1, 2, 4], ["0", "0.5", "1", "2", "4"])
     ax[0].axhline(0, color=AXIS, lw=1)
     ax[0].set(title="IBM random bits: gain from past bits", xlabel="Device and circuit, sorted", ylabel="Gain over bias (millibits per bit, symlog)")
     ax[0].grid(axis="x", visible=False)

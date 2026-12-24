@@ -1,0 +1,102 @@
+{
+ "name": "corruption/b3",
+ "label": "SYNTHETIC SIMULATION",
+ "config": {
+  "seed": 424242,
+  "alpha": 0.01,
+  "grid": [
+   0,
+   0.0001,
+   0.001,
+   0.01,
+   0.05,
+   0.1,
+   0.2,
+   0.35,
+   0.5,
+   0.65,
+   0.8,
+   0.9,
+   0.95,
+   0.99,
+   0.999,
+   1.0
+  ],
+  "bridge": {
+   "distances": [
+    3,
+    5,
+    7
+   ],
+   "rounds_per_d": 3,
+   "cycle_us": 1.0,
+   "gate_p": 0.002,
+   "phases": 32,
+   "mme": 0.05
+  },
+  "slow_noise": {
+   "distances": [
+    3,
+    5
+   ],
+   "idle_p": [
+    0.001,
+    0.003,
+    0.01,
+    0.02
+   ],
+   "gate_p": 0.001,
+   "contrast": 0.8
+  },
+  "profiles": {
+   "smoke": {
+    "b1_n": 5000,
+    "b1_reps": 1,
+    "mc_blocks": 4000,
+    "stim_shots": 20000,
+    "bridge_shots": 5000
+   },
+   "standard": {
+    "b1_n": 40000,
+    "b1_reps": 4,
+    "mc_blocks": 40000,
+    "stim_shots": 200000,
+    "bridge_shots": 60000
+   },
+   "extended": {
+    "b1_n": 200000,
+    "b1_reps": 8,
+    "mc_blocks": 200000,
+    "stim_shots": 2000000,
+    "bridge_shots": 600000
+   }
+  },
+  "profile": "standard"
+ },
+ "datasets": {},
+ "git_commit": "cde5ffb765ef3f052ace3d43f7401b40bf10db97",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 2.09,
+ "peak_rss_mb": 261.5,
+ "warnings": [],
+ "failure": null
+}

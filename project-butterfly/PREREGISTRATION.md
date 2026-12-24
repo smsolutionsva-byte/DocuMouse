@@ -144,13 +144,15 @@ Everything below was written after the freeze commit `64ffa1a`. No frozen text a
 3. *S7 loader.* The first run skipped the 32,768-bit "Type 3" files, so only 27 of the 36 registered groups were tested. The first 8,192 bits of
    each file are now used. This change was made after seeing the 27-group result.
 4. *S7 follow-ups* on the two groups that rejected (faulty-file removal, within-group correlation) are post hoc.
+5. *Matched-learner comparison.* Added after NC3b showed a 0.45 % joint-event "gain" from a random sensor. It repeats P1 and P2 with the same learner on
+   both sides (`results/matched_models_posthoc.json`). It explains P2 and does not replace its verdict.
 
 **Implementation details that differ from, or were not fixed by, the text**
 
-5. S1: upper band edge 4,900 Hz (not 5,000, the Nyquist limit after decimation); phase-conditional means use 60 bins; the comparator gets the same free
+6. S1: upper band edge 4,900 Hz (not 5,000, the Nyquist limit after decimation); phase-conditional means use 60 bins; the comparator gets the same free
    intercept; training sequences start at index 30 so that none is close to the ten test sequences.
-6. S7: a 2 % gap separates training and test files; there is no validation set because only one model is fitted.
-7. S3 uses all shots of the test sequences, not only those after shot 1,500.
-8. NC4 and the S4 cross-recording test use a single threshold on the stored I quadrature in place of the G/E/F mixture, because no
-   preparation files exist for those recordings.
-9. S4-S6 have no single p-value, so they are treated as descriptive and are not in the Benjamini-Hochberg family (S1, S2 x2, S3, S7 x36).
+7. S7: a 2 % gap separates training and test files; there is no validation set because only one model is fitted.
+8. S3 uses all shots of the test sequences, not only those after shot 1,500.
+9. NC4 and the S4 cross-recording test use a single threshold on the stored I quadrature in place of the G/E/F mixture, because we
+   found no matching preparation files for those recordings.
+10. S4-S6 have no single p-value, so they are treated as descriptive and are not in the Benjamini-Hochberg family (S1, S2 x2, S3, S7 x36).

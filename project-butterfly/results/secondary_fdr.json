@@ -1,0 +1,242 @@
+[
+ {
+  "test": "S1 raw waveform beyond phase",
+  "p": 0.9072731817045738,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S2 history beyond telemetry, A1",
+  "p": 0.00024993751562109475,
+  "p_bh": 0.004998750312421895,
+  "rejected": true
+ },
+ {
+  "test": "S2 history beyond telemetry, A2",
+  "p": 0.01324668832791802,
+  "p_bh": 0.07569536187381727,
+  "rejected": false
+ },
+ {
+  "test": "S3 qubit-qubit dependence beyond phase",
+  "p": 0.004975124378109453,
+  "p_bh": 0.04975124378109452,
+  "rejected": true
+ },
+ {
+  "test": "S7 Belem Basic_QRNG_Belem",
+  "p": 0.0004998750312421895,
+  "p_bh": 0.0066650004165625274,
+  "rejected": true
+ },
+ {
+  "test": "S7 Belem QRNG_Type_1_Belem",
+  "p": 0.9817545613596601,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Belem QRNG_Type_2_Belem",
+  "p": 0.955261184703824,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Belem QRNG_Type_3_Belem",
+  "p": 0.9282679330167458,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Jakarta Basic_QRNG_Jakarta",
+  "p": 0.9750062484378905,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Jakarta QRNG_Type_1_Jakarta",
+  "p": 0.9852536865783554,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Jakarta QRNG_Type_2_Jakarta",
+  "p": 0.9672581854536366,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Jakarta QRNG_Type_3_Jakarta",
+  "p": 0.28192951762059487,
+  "p_bh": 0.841789552611847,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lagos Basic_QRNG_Lagos",
+  "p": 0.8177955511122219,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lagos QRNG_Type_1_Lagos",
+  "p": 0.7043239190202449,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lagos QRNG_Type_2_Lagos",
+  "p": 0.011997000749812546,
+  "p_bh": 0.07569536187381727,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lagos QRNG_Type_3_Lagos",
+  "p": 0.8972756810797301,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lima Basic_QRNG_Lima",
+  "p": 0.9990002499375156,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lima QRNG_Type_1_Lima",
+  "p": 0.2976755811047238,
+  "p_bh": 0.841789552611847,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lima QRNG_Type_2_Lima",
+  "p": 0.928767808047988,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Lima QRNG_Type_3_Lima",
+  "p": 0.19620094976255936,
+  "p_bh": 0.6681662917603931,
+  "rejected": false
+ },
+ {
+  "test": "S7 Manila Basic_QRNG_Manila",
+  "p": 0.3594101474631342,
+  "p_bh": 0.8985253686578355,
+  "rejected": false
+ },
+ {
+  "test": "S7 Manila QRNG_Type_1_Manila",
+  "p": 0.19220194951262184,
+  "p_bh": 0.6681662917603931,
+  "rejected": false
+ },
+ {
+  "test": "S7 Manila QRNG_Type_2_Manila",
+  "p": 0.9742564358910273,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Manila QRNG_Type_3_Manila",
+  "p": 0.6933266683329168,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Nairobi Basic_QRNG_Nairobi",
+  "p": 0.9675081229692577,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Nairobi QRNG_Type_1_Nairobi",
+  "p": 0.4678830292426893,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Nairobi QRNG_Type_2_Nairobi",
+  "p": 0.9805048737815546,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Nairobi QRNG_Type_3_Nairobi",
+  "p": 0.7665583604098976,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Oslo Basic_QRNG_Oslo",
+  "p": 0.20044988752811796,
+  "p_bh": 0.6681662917603931,
+  "rejected": false
+ },
+ {
+  "test": "S7 Oslo QRNG_Type_1_Oslo",
+  "p": 0.5526118470382404,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Oslo QRNG_Type_2_Oslo",
+  "p": 0.889277680579855,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Oslo QRNG_Type_3_Oslo",
+  "p": 0.11047238190452387,
+  "p_bh": 0.5487517009636479,
+  "rejected": false
+ },
+ {
+  "test": "S7 Perth Basic_QRNG_Perth",
+  "p": 0.01324668832791802,
+  "p_bh": 0.07569536187381727,
+  "rejected": false
+ },
+ {
+  "test": "S7 Perth QRNG_Type_1_Perth",
+  "p": 0.12346913271682079,
+  "p_bh": 0.5487517009636479,
+  "rejected": false
+ },
+ {
+  "test": "S7 Perth QRNG_Type_2_Perth",
+  "p": 0.786303424143964,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Perth QRNG_Type_3_Perth",
+  "p": 0.00024993751562109475,
+  "p_bh": 0.004998750312421895,
+  "rejected": true
+ },
+ {
+  "test": "S7 Quito Basic_QRNG_Quito",
+  "p": 0.8987753061734567,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Quito QRNG_Type_1_Quito",
+  "p": 0.5313671582104474,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Quito QRNG_Type_2_Quito",
+  "p": 0.9742564358910273,
+  "p_bh": 0.9990002499375155,
+  "rejected": false
+ },
+ {
+  "test": "S7 Quito QRNG_Type_3_Quito",
+  "p": 0.3156710822294426,
+  "p_bh": 0.841789552611847,
+  "rejected": false
+ }
+]

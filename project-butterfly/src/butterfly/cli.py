@@ -76,6 +76,9 @@ def cmd_environmental(a):
     y, off, label = _env_data(a, cfg)
     name = "environmental" + (f"_synthetic_{a.synthetic}" if a.synthetic else "") + ("" if a.profile == "standard" else f"_{a.profile}")
     parts = a.part.split(",") if a.part != "all" else ["main", "light", "nc1", "nc3", "nc3b", "nc3c", "clock", "s1", "sessions", "exploratory"]
+    if cfg["n_seq"] < 1000 and "s1" in parts:
+        parts.remove("s1")  # S1 pairs raw traces with sequences 0-9, which a subsample does not keep in place
+        log("s1 skipped: needs the full data set")
     if a.synthetic:
         parts = [p for p in parts if p in ("main", "light")]
     for part in parts:

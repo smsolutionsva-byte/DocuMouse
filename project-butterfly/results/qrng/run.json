@@ -1,0 +1,40 @@
+{
+ "name": "qrng",
+ "label": "REAL HARDWARE BITS (no telemetry) + software PRNG controls",
+ "config": {
+  "seed": 7
+ },
+ "datasets": {
+  "ibm_qrng_root2023": {
+   "doi": "10.5281/zenodo.10542216",
+   "license": "CC-BY-4.0",
+   "md5": "c76329c507922b97b3ce0a9b67162610",
+   "authentic": true
+  }
+ },
+ "git_commit": "cde5ffb765ef3f052ace3d43f7401b40bf10db97",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 24.68,
+ "peak_rss_mb": 403.7,
+ "warnings": [],
+ "failure": null
+}

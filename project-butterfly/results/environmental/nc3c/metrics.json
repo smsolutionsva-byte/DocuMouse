@@ -1,0 +1,40 @@
+{
+ "period_ms": 785.9316666666667,
+ "primary": {
+  "P1_outcome": {
+   "estimate": 9.225596574532673e-05,
+   "ci_low": 5.383101906937288e-05,
+   "ci_high": 0.00013096416294099781,
+   "se": 1.5068154032865619e-05,
+   "p_one_sided": 0.00024993751562109475,
+   "alpha": 0.01,
+   "n_blocks": 62,
+   "n_samples": 3219040.0,
+   "relative_to_constant": 0.0008727275120042277,
+   "relative_ci_low": 0.0005092333158243017,
+   "relative_ci_high": 0.0012389012153504338,
+   "p_holm": 0.0004998750312421895,
+   "verdict": "reject H0 (below meaningful effect)"
+  },
+  "P2_error_events": {
+   "estimate": 0.001594658231517139,
+   "ci_low": -0.00026391008064853295,
+   "ci_high": 0.003619096596468465,
+   "se": 0.0007327508131148134,
+   "p_one_sided": 0.01799550112471882,
+   "alpha": 0.01,
+   "n_blocks": 62,
+   "n_samples": 31620.0,
+   "relative_to_constant": 0.005142993311393429,
+   "relative_ci_low": -0.0008511465044728724,
+   "relative_ci_high": 0.011672086984567131,
+   "p_holm": 0.01799550112471882,
+   "verdict": "do not reject H0"
+  }
+ },
+ "telemetry_skill": {
+  "A1_q0": 0.13139390163498776,
+  "A1_q1": 0.12702621837115768,
+  "A2_joint": 0.22269441255364597
+ }
+}

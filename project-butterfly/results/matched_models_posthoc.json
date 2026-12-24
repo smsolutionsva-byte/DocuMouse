@@ -1,0 +1,34 @@
+[
+ {
+  "task": "next shot",
+  "learner": "logistic",
+  "relative": 0.00035487601079886333,
+  "relative_ci_low": 6.705292740429346e-05,
+  "relative_ci_high": 0.0006181194648529067,
+  "p_one_sided": 0.0004998750312421895
+ },
+ {
+  "task": "next shot",
+  "learner": "hgb",
+  "relative": 0.001298498043288121,
+  "relative_ci_low": 0.0007464754994509267,
+  "relative_ci_high": 0.0018110193345969158,
+  "p_one_sided": 0.00024993751562109475
+ },
+ {
+  "task": "joint event",
+  "learner": "logistic",
+  "relative": 0.0005285916388942051,
+  "relative_ci_low": -0.0002363803385466971,
+  "relative_ci_high": 0.0012212025343636536,
+  "p_one_sided": 0.02999250187453137
+ },
+ {
+  "task": "joint event",
+  "learner": "hgb",
+  "relative": 4.33422510510555e-06,
+  "relative_ci_low": -0.0025682739957233304,
+  "relative_ci_high": 0.002409924199700781,
+  "p_one_sided": 0.5141214696325919
+ }
+]
