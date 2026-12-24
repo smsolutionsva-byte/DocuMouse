@@ -1,0 +1,135 @@
+{
+ "holm_family": {
+  "R1_physics_vs_model_free": {
+   "gain": 0.02568151584070673,
+   "ci_low": 0.02459441215916752,
+   "ci_high": 0.02683032415753096,
+   "se": 0.00038396738029923696,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 19,
+   "largest_cluster_share": 0.05307547437654756,
+   "chosen": 1,
+   "mme": 0.02,
+   "comparator": "change_point",
+   "p_holm": 0.0017495626093476631,
+   "verdict": "supported"
+  },
+  "R2_adaptive_vs_calibration": {
+   "gain": 0.06215164903480013,
+   "ci_low": 0.05853199911945749,
+   "ci_high": 0.06455430154642863,
+   "se": 0.0009413328168949917,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 19,
+   "largest_cluster_share": 0.05307547437654756,
+   "chosen": 1,
+   "mme": 0.05,
+   "comparator": "fixed",
+   "p_holm": 0.0017495626093476631,
+   "verdict": "supported"
+  },
+  "R3_memory_vs_plain_bayes": {
+   "gain": 0.0025819919009158875,
+   "ci_low": 0.0024135681612222166,
+   "ci_high": 0.0027911481746000317,
+   "se": 6.444294601712109e-05,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 19,
+   "largest_cluster_share": 0.05307547437654756,
+   "chosen": 1,
+   "mme": 0.001,
+   "p_holm": 0.0017495626093476631,
+   "verdict": "supported"
+  },
+  "T1_calibration_adds_to_settings": {
+   "gain": 0.002621857667862717,
+   "ci_low": 0.0001729909291321892,
+   "ci_high": 0.006245893587778627,
+   "se": 0.0007546597330999747,
+   "p_one_sided": 0.003749062734316421,
+   "clusters": 9,
+   "largest_cluster_share": 0.41327213107939964,
+   "chosen": 2,
+   "mme": 0.005,
+   "control": {
+    "gain": 0.0028585316882388705,
+    "ci_low": -0.004165376578302205,
+    "ci_high": 0.010945501572135322,
+    "se": 0.000746698416200881,
+    "p_one_sided": 0.033741564608847786,
+    "clusters": 9,
+    "largest_cluster_share": 0.41327213107939964,
+    "chosen": 2,
+    "mme": 0.0
+   },
+   "p_holm": 0.007498125468632842,
+   "verdict": "not supported: shuffled calibration does as well"
+  },
+  "D3_online_vs_tuned_fixed_ibm": {
+   "gain": 0.03657698399258898,
+   "ci_low": 0.025384036926077193,
+   "ci_high": 0.05107567779016756,
+   "se": 0.004771798747489776,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 280,
+   "largest_cluster_share": 0.046036663313112396,
+   "chosen": 1,
+   "mme": 0.02,
+   "p_holm": 0.0017495626093476631,
+   "verdict": "supported"
+  },
+  "D1_adaptive_prior_belief_matching": {
+   "gain": 0.017808006820912298,
+   "ci_low": 0.011030795243250317,
+   "ci_high": 0.02449583666863981,
+   "se": 0.0025889014535253195,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.01,
+   "p_holm": 0.0017495626093476631,
+   "verdict": "supported"
+  },
+  "D2_not_worse_than_published_belief_matching": {
+   "gain": 0.005650118203309465,
+   "ci_low": -0.0009124695452832812,
+   "ci_high": 0.011542215646417612,
+   "se": 0.002333390086820587,
+   "p_one_sided": 0.014496375906023495,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.0,
+   "margin": 0.02,
+   "p_holm": 0.014496375906023495,
+   "verdict": "not supported"
+  }
+ },
+ "equivalence": {
+  "I1_contrast_width": {
+   "value": 0.9000540627944936,
+   "ci99": [
+    0.8635263624087451,
+    0.939625501369241
+   ],
+   "margin": 0.1,
+   "within_margin": false,
+   "verdict": "differs from the derivation"
+  },
+  "I2_phase_curvature": {
+   "value": 1.12438753594125,
+   "se": 0.01594187335282922,
+   "ci99": [
+    1.0781843120492483,
+    1.170590759833252
+   ],
+   "run_scatter_rad": 0.04925772884947051,
+   "log_likelihood": 37.70575469338697,
+   "runs": 21,
+   "margin": 0.1,
+   "within_margin": false,
+   "verdict": "differs from the derivation"
+  }
+ }
+}

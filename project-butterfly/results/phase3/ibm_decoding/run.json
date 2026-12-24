@@ -1,0 +1,133 @@
+{
+ "name": "phase3/ibm_decoding",
+ "label": "confirmatory",
+ "config": {
+  "seed": 20270301,
+  "alpha": 0.01,
+  "n_boot": 4000,
+  "interferometer": {
+   "margin": 0.1,
+   "rate_max": 0.12
+  },
+  "ramsey": {
+   "development_qubit": 0,
+   "test_qubits": [
+    2,
+    4
+   ],
+   "calibration_sessions": 5,
+   "sweeps_per_block": 2,
+   "fmax_khz": 234,
+   "df_khz": 1.0,
+   "periodic": {
+    "every": 500,
+    "use": 50
+   },
+   "online_half": 15,
+   "online_half_slow": 750,
+   "change_point": {
+    "hazard": 0.1,
+    "rmax": 40
+   },
+   "bayes": {
+    "drift": 0.3,
+    "jump": 0.02
+   },
+   "bayes_memory": {
+    "drift": 0.14,
+    "jump": 0.06,
+    "memory": 0.95,
+    "half": 300
+   },
+   "share": 0.001,
+   "mme_physics": 0.02,
+   "mme_fixed": 0.05,
+   "mme_memory": 0.001
+  },
+  "telemetry": {
+   "development": {
+    "fez": [
+     "2025-01-01",
+     "2026-12-31"
+    ],
+    "kingston": [
+     "2025-08-01",
+     "2025-09-30"
+    ]
+   },
+   "test": {
+    "kingston": [
+     "2025-10-01",
+     "2026-12-31"
+    ],
+    "pittsburgh": [
+     "2025-01-01",
+     "2026-12-31"
+    ]
+   },
+   "mme": 0.005
+  },
+  "ibm_decoding": {
+   "base": {
+    "space": 0.01,
+    "time": 0.05,
+    "diag": 0.01
+   },
+   "block_frac": 0.125,
+   "strength": 3.0,
+   "mme": 0.02
+  },
+  "google_decoding": {
+   "experiments": [
+    "surface_code_bX_d3_r05_center_5_3",
+    "surface_code_bZ_d3_r05_center_5_3",
+    "surface_code_bX_d3_r05_center_5_7",
+    "surface_code_bZ_d3_r05_center_5_7",
+    "surface_code_bX_d3_r05_center_7_5",
+    "surface_code_bZ_d3_r05_center_7_5",
+    "surface_code_bX_d5_r05_center_5_5",
+    "surface_code_bZ_d5_r05_center_5_5"
+   ],
+   "block": 5000,
+   "strength": 1.0,
+   "bp_iterations": 20,
+   "mme": 0.01,
+   "margin_published": 0.02
+  }
+ },
+ "datasets": {
+  "ibm_repcode2026": {
+   "doi": "10.5281/zenodo.20768087",
+   "license": "CC-BY-4.0",
+   "md5": "see configs/checksums_phase3.json",
+   "authentic": true
+  }
+ },
+ "git_commit": "70d0094d63c51288457eb126f72d34c240d985ca",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 138.61,
+ "peak_rss_mb": 334.6,
+ "warnings": [
+  "DeprecationWarning: This process (pid=26289) is multi-threaded, use of fork() may lead to deadlocks in the child."
+ ],
+ "failure": null
+}

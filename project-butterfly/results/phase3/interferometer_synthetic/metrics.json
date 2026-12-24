@@ -1,0 +1,20 @@
+{
+ "arm_0.128": {
+  "true_curvature_ratio": 1.0,
+  "curvature_mean": 1.0003616494835996,
+  "curvature_sd": 0.038879640499279215,
+  "half_width_99": 0.12269930963101353,
+  "coverage_99": 0.99,
+  "contrast_width_mean": 0.9994419216297544,
+  "contrast_width_sd": 0.006013041303963908
+ },
+ "arm_0.148": {
+  "true_curvature_ratio": 1.162522044508168,
+  "curvature_mean": 1.1581422632934788,
+  "curvature_sd": 0.039579785963875465,
+  "half_width_99": 0.12374214718558257,
+  "coverage_99": 0.99,
+  "contrast_width_mean": 0.997453730651002,
+  "contrast_width_sd": 0.00528679345524236
+ }
+}

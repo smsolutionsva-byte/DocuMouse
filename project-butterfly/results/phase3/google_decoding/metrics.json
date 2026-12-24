@@ -1,0 +1,768 @@
+{
+ "experiments": {
+  "surface_code_bZ_d5_r05_center_5_5": {
+   "name": "surface_code_bZ_d5_r05_center_5_5",
+   "detectors": 120,
+   "mechanisms": 1999,
+   "tied_classes": 542,
+   "logical_error": {
+    "published_pymatching": 0.14376,
+    "published_correlated_matching": 0.12516,
+    "published_belief_matching": 0.10724,
+    "published_tensor_network_contraction": 0.10216,
+    "correlated_prior": 0.12172,
+    "correlated_adaptive": 0.12138,
+    "belief_prior": 0.11078,
+    "belief_adaptive": 0.10922,
+    "belief_first_block": 0.10942,
+    "actual_zero": 0.3799
+   },
+   "event_rate_by_block": [
+    0.13970333333333335,
+    0.13869333333333334,
+    0.141935,
+    0.14519,
+    0.14093833333333333,
+    0.14888333333333334,
+    0.14262666666666668,
+    0.14209333333333332,
+    0.14318666666666666,
+    0.142705
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1072,
+     0.0994,
+     0.1088,
+     0.1112,
+     0.1096,
+     0.1326,
+     0.1094,
+     0.1108,
+     0.11,
+     0.1088
+    ],
+    "belief_adaptive": [
+     0.1072,
+     0.0996,
+     0.1138,
+     0.1126,
+     0.1066,
+     0.126,
+     0.1054,
+     0.1052,
+     0.1088,
+     0.107
+    ],
+    "correlated_prior": [
+     0.1208,
+     0.1106,
+     0.1184,
+     0.1244,
+     0.1212,
+     0.1406,
+     0.1168,
+     0.1198,
+     0.1202,
+     0.1244
+    ],
+    "correlated_adaptive": [
+     0.1208,
+     0.1164,
+     0.1216,
+     0.1242,
+     0.1186,
+     0.1396,
+     0.1196,
+     0.1164,
+     0.1206,
+     0.116
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 5615.731287340004,
+    "correlated_matching": 23.911735399997273
+   },
+   "prior_update_ms": 77.17298510001456
+  },
+  "surface_code_bX_d5_r05_center_5_5": {
+   "name": "surface_code_bX_d5_r05_center_5_5",
+   "detectors": 120,
+   "mechanisms": 2003,
+   "tied_classes": 544,
+   "logical_error": {
+    "published_pymatching": 0.14824,
+    "published_correlated_matching": 0.13008,
+    "published_belief_matching": 0.11304,
+    "published_tensor_network_contraction": 0.10784,
+    "correlated_prior": 0.12774,
+    "correlated_adaptive": 0.12816,
+    "belief_prior": 0.1175,
+    "belief_adaptive": 0.11498,
+    "belief_first_block": 0.11548,
+    "actual_zero": 0.40766
+   },
+   "event_rate_by_block": [
+    0.139825,
+    0.137815,
+    0.13963333333333333,
+    0.13804833333333333,
+    0.14181666666666667,
+    0.13976666666666668,
+    0.13964333333333334,
+    0.13753666666666667,
+    0.143325,
+    0.1431
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1234,
+     0.1202,
+     0.119,
+     0.1096,
+     0.123,
+     0.1186,
+     0.1182,
+     0.108,
+     0.1192,
+     0.1158
+    ],
+    "belief_adaptive": [
+     0.1234,
+     0.1164,
+     0.1172,
+     0.1106,
+     0.1154,
+     0.1128,
+     0.1164,
+     0.1054,
+     0.1142,
+     0.118
+    ],
+    "correlated_prior": [
+     0.1342,
+     0.1248,
+     0.131,
+     0.1208,
+     0.1342,
+     0.123,
+     0.1254,
+     0.119,
+     0.132,
+     0.133
+    ],
+    "correlated_adaptive": [
+     0.1342,
+     0.1248,
+     0.1332,
+     0.126,
+     0.1318,
+     0.1242,
+     0.1234,
+     0.1212,
+     0.1288,
+     0.134
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 5518.172071479994,
+    "correlated_matching": 21.16234911997708
+   },
+   "prior_update_ms": 73.41397529994538
+  },
+  "surface_code_bZ_d3_r05_center_7_5": {
+   "name": "surface_code_bZ_d3_r05_center_7_5",
+   "detectors": 40,
+   "mechanisms": 603,
+   "tied_classes": 126,
+   "logical_error": {
+    "published_pymatching": 0.15776,
+    "published_correlated_matching": 0.14076,
+    "published_belief_matching": 0.13138,
+    "published_tensor_network_contraction": 0.12482,
+    "correlated_prior": 0.13638,
+    "correlated_adaptive": 0.13922,
+    "belief_prior": 0.13262,
+    "belief_adaptive": 0.13264,
+    "belief_first_block": 0.1337,
+    "actual_zero": 0.33222
+   },
+   "event_rate_by_block": [
+    0.12611,
+    0.12886,
+    0.11996,
+    0.11962,
+    0.12692,
+    0.12831,
+    0.122105,
+    0.123195,
+    0.12355,
+    0.12334
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1292,
+     0.1368,
+     0.1238,
+     0.1316,
+     0.1352,
+     0.1428,
+     0.1246,
+     0.1296,
+     0.1372,
+     0.1354
+    ],
+    "belief_adaptive": [
+     0.1292,
+     0.1366,
+     0.1258,
+     0.1328,
+     0.1368,
+     0.1368,
+     0.1258,
+     0.131,
+     0.1332,
+     0.1384
+    ],
+    "correlated_prior": [
+     0.1406,
+     0.1384,
+     0.1292,
+     0.1354,
+     0.1346,
+     0.144,
+     0.1306,
+     0.1308,
+     0.1364,
+     0.1438
+    ],
+    "correlated_adaptive": [
+     0.1406,
+     0.1472,
+     0.1352,
+     0.1356,
+     0.1376,
+     0.1468,
+     0.1304,
+     0.134,
+     0.141,
+     0.1438
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 725.2493627799957,
+    "correlated_matching": 4.598526080008014
+   },
+   "prior_update_ms": 5.351023100047314
+  },
+  "surface_code_bX_d3_r05_center_7_5": {
+   "name": "surface_code_bX_d3_r05_center_7_5",
+   "detectors": 40,
+   "mechanisms": 607,
+   "tied_classes": 128,
+   "logical_error": {
+    "published_pymatching": 0.1569,
+    "published_correlated_matching": 0.14348,
+    "published_belief_matching": 0.13198,
+    "published_tensor_network_contraction": 0.12774,
+    "correlated_prior": 0.14544,
+    "correlated_adaptive": 0.14242,
+    "belief_prior": 0.13486,
+    "belief_adaptive": 0.13244,
+    "belief_first_block": 0.13264,
+    "actual_zero": 0.31228
+   },
+   "event_rate_by_block": [
+    0.12488,
+    0.12269,
+    0.120525,
+    0.12222,
+    0.126865,
+    0.12436,
+    0.11951,
+    0.12219,
+    0.119755,
+    0.12547
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1436,
+     0.1342,
+     0.1292,
+     0.1304,
+     0.1482,
+     0.141,
+     0.1298,
+     0.1262,
+     0.125,
+     0.141
+    ],
+    "belief_adaptive": [
+     0.1436,
+     0.1286,
+     0.1264,
+     0.1312,
+     0.1446,
+     0.1322,
+     0.132,
+     0.1242,
+     0.124,
+     0.1376
+    ],
+    "correlated_prior": [
+     0.157,
+     0.1506,
+     0.1374,
+     0.1406,
+     0.1574,
+     0.146,
+     0.1402,
+     0.1386,
+     0.138,
+     0.1486
+    ],
+    "correlated_adaptive": [
+     0.157,
+     0.142,
+     0.1312,
+     0.1426,
+     0.1502,
+     0.1424,
+     0.1414,
+     0.1402,
+     0.132,
+     0.1452
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 847.1779923199938,
+    "correlated_matching": 4.544092459991589
+   },
+   "prior_update_ms": 6.065637300025628
+  },
+  "surface_code_bZ_d3_r05_center_5_7": {
+   "name": "surface_code_bZ_d3_r05_center_5_7",
+   "detectors": 40,
+   "mechanisms": 603,
+   "tied_classes": 126,
+   "logical_error": {
+    "published_pymatching": 0.15356,
+    "published_correlated_matching": 0.1372,
+    "published_belief_matching": 0.12462,
+    "published_tensor_network_contraction": 0.11904,
+    "correlated_prior": 0.1348,
+    "correlated_adaptive": 0.13332,
+    "belief_prior": 0.12934,
+    "belief_adaptive": 0.12766,
+    "belief_first_block": 0.12878,
+    "actual_zero": 0.32832
+   },
+   "event_rate_by_block": [
+    0.12344,
+    0.124325,
+    0.12094,
+    0.12188,
+    0.123325,
+    0.123385,
+    0.121955,
+    0.12046,
+    0.127635,
+    0.12368
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1294,
+     0.133,
+     0.1254,
+     0.1322,
+     0.1238,
+     0.1304,
+     0.1274,
+     0.1266,
+     0.139,
+     0.1262
+    ],
+    "belief_adaptive": [
+     0.1294,
+     0.1334,
+     0.1192,
+     0.1286,
+     0.1228,
+     0.132,
+     0.1206,
+     0.1276,
+     0.1386,
+     0.1244
+    ],
+    "correlated_prior": [
+     0.1338,
+     0.1388,
+     0.1294,
+     0.1302,
+     0.1266,
+     0.1414,
+     0.1366,
+     0.1288,
+     0.1432,
+     0.1392
+    ],
+    "correlated_adaptive": [
+     0.1338,
+     0.1412,
+     0.1268,
+     0.1314,
+     0.1256,
+     0.1332,
+     0.13,
+     0.1306,
+     0.1452,
+     0.1354
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 720.4398581199985,
+    "correlated_matching": 4.4394673999977385
+   },
+   "prior_update_ms": 4.966726399970867
+  },
+  "surface_code_bX_d3_r05_center_5_7": {
+   "name": "surface_code_bX_d3_r05_center_5_7",
+   "detectors": 40,
+   "mechanisms": 607,
+   "tied_classes": 128,
+   "logical_error": {
+    "published_pymatching": 0.14738,
+    "published_correlated_matching": 0.13348,
+    "published_belief_matching": 0.12038,
+    "published_tensor_network_contraction": 0.11506,
+    "correlated_prior": 0.13478,
+    "correlated_adaptive": 0.13134,
+    "belief_prior": 0.1264,
+    "belief_adaptive": 0.12302,
+    "belief_first_block": 0.1236,
+    "actual_zero": 0.30106
+   },
+   "event_rate_by_block": [
+    0.121455,
+    0.120845,
+    0.121375,
+    0.11883,
+    0.12485,
+    0.119985,
+    0.117035,
+    0.122625,
+    0.1208,
+    0.119925
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.131,
+     0.128,
+     0.1224,
+     0.1198,
+     0.125,
+     0.129,
+     0.1216,
+     0.1334,
+     0.1254,
+     0.1284
+    ],
+    "belief_adaptive": [
+     0.131,
+     0.1252,
+     0.1174,
+     0.1162,
+     0.1252,
+     0.1254,
+     0.119,
+     0.1298,
+     0.119,
+     0.122
+    ],
+    "correlated_prior": [
+     0.134,
+     0.1398,
+     0.131,
+     0.126,
+     0.1368,
+     0.1362,
+     0.1366,
+     0.1418,
+     0.1282,
+     0.1374
+    ],
+    "correlated_adaptive": [
+     0.134,
+     0.1346,
+     0.1284,
+     0.1204,
+     0.1326,
+     0.136,
+     0.1276,
+     0.1404,
+     0.1262,
+     0.1332
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 682.6392091399975,
+    "correlated_matching": 3.352607700007866
+   },
+   "prior_update_ms": 4.07473790005497
+  },
+  "surface_code_bZ_d3_r05_center_5_3": {
+   "name": "surface_code_bZ_d3_r05_center_5_3",
+   "detectors": 40,
+   "mechanisms": 603,
+   "tied_classes": 126,
+   "logical_error": {
+    "published_pymatching": 0.15324,
+    "published_correlated_matching": 0.14122,
+    "published_belief_matching": 0.13258,
+    "published_tensor_network_contraction": 0.1292,
+    "correlated_prior": 0.13846,
+    "correlated_adaptive": 0.1393,
+    "belief_prior": 0.13534,
+    "belief_adaptive": 0.13342,
+    "belief_first_block": 0.13384,
+    "actual_zero": 0.27808
+   },
+   "event_rate_by_block": [
+    0.13201,
+    0.1325,
+    0.128835,
+    0.129395,
+    0.13231,
+    0.13159,
+    0.13498,
+    0.13297,
+    0.127885,
+    0.12956
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.133,
+     0.1346,
+     0.1346,
+     0.1402,
+     0.1326,
+     0.136,
+     0.1312,
+     0.1496,
+     0.1282,
+     0.1334
+    ],
+    "belief_adaptive": [
+     0.133,
+     0.1338,
+     0.1352,
+     0.1372,
+     0.1298,
+     0.1334,
+     0.132,
+     0.1442,
+     0.1242,
+     0.1314
+    ],
+    "correlated_prior": [
+     0.1372,
+     0.1354,
+     0.1406,
+     0.1392,
+     0.1336,
+     0.143,
+     0.137,
+     0.1516,
+     0.1308,
+     0.1362
+    ],
+    "correlated_adaptive": [
+     0.1372,
+     0.1374,
+     0.1412,
+     0.1394,
+     0.1338,
+     0.1414,
+     0.1418,
+     0.1506,
+     0.1324,
+     0.1378
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 813.8241103000018,
+    "correlated_matching": 5.037607959993693
+   },
+   "prior_update_ms": 5.026065099900734
+  },
+  "surface_code_bX_d3_r05_center_5_3": {
+   "name": "surface_code_bX_d3_r05_center_5_3",
+   "detectors": 40,
+   "mechanisms": 607,
+   "tied_classes": 128,
+   "logical_error": {
+    "published_pymatching": 0.16306,
+    "published_correlated_matching": 0.14726,
+    "published_belief_matching": 0.13836,
+    "published_tensor_network_contraction": 0.13278,
+    "correlated_prior": 0.1498,
+    "correlated_adaptive": 0.14592,
+    "belief_prior": 0.14528,
+    "belief_adaptive": 0.14036,
+    "belief_first_block": 0.14172,
+    "actual_zero": 0.3159
+   },
+   "event_rate_by_block": [
+    0.128795,
+    0.1271,
+    0.13189,
+    0.12652,
+    0.13568,
+    0.13716,
+    0.12756,
+    0.126045,
+    0.126475,
+    0.12617
+   ],
+   "by_block": {
+    "belief_prior": [
+     0.1506,
+     0.1466,
+     0.163,
+     0.1372,
+     0.1442,
+     0.1426,
+     0.133,
+     0.14,
+     0.1504,
+     0.1452
+    ],
+    "belief_adaptive": [
+     0.1506,
+     0.1378,
+     0.1562,
+     0.1338,
+     0.1396,
+     0.1366,
+     0.13,
+     0.1372,
+     0.142,
+     0.1398
+    ],
+    "correlated_prior": [
+     0.1544,
+     0.1508,
+     0.1658,
+     0.141,
+     0.15,
+     0.1494,
+     0.139,
+     0.1462,
+     0.15,
+     0.1514
+    ],
+    "correlated_adaptive": [
+     0.1544,
+     0.1478,
+     0.1652,
+     0.135,
+     0.1444,
+     0.1454,
+     0.1342,
+     0.1354,
+     0.1466,
+     0.1508
+    ]
+   },
+   "microseconds_per_shot": {
+    "belief_matching": 796.3611543199931,
+    "correlated_matching": 5.0276480200136575
+   },
+   "prior_update_ms": 5.047561700030201
+  }
+ },
+ "wall_s": 765.380800485611,
+ "logical_error": {
+  "published_pymatching": 0.1529875,
+  "published_correlated_matching": 0.13733,
+  "published_belief_matching": 0.1249475,
+  "published_tensor_network_contraction": 0.11983,
+  "correlated_prior": 0.13614,
+  "correlated_adaptive": 0.1351325,
+  "belief_prior": 0.129015,
+  "belief_adaptive": 0.1267175,
+  "belief_first_block": 0.1273975,
+  "actual_zero": 0.3319275
+ },
+ "primary": {
+  "D1_adaptive_prior_belief_matching": {
+   "gain": 0.017808006820912298,
+   "ci_low": 0.011030795243250317,
+   "ci_high": 0.02449583666863981,
+   "se": 0.0025889014535253195,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.01
+  },
+  "D2_not_worse_than_published_belief_matching": {
+   "gain": 0.005650118203309465,
+   "ci_low": -0.0009124695452832812,
+   "ci_high": 0.011542215646417612,
+   "se": 0.002333390086820587,
+   "p_one_sided": 0.014496375906023495,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.0,
+   "margin": 0.02
+  }
+ },
+ "secondary": {
+  "correlated_adaptive_vs_prior": {
+   "gain": 0.007809169476417471,
+   "ci_low": -0.0006444399674933633,
+   "ci_high": 0.01643915077339125,
+   "se": 0.003266193153956033,
+   "p_one_sided": 0.008247938015496127,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.01
+  },
+  "adaptive_vs_first_block_only": {
+   "gain": 0.00527070495678797,
+   "ci_low": 0.0019872345282934594,
+   "ci_high": 0.008672039419208893,
+   "se": 0.0012988850922452705,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.0
+  },
+  "tensor_network_vs_adaptive": {
+   "gain": 0.0533852652792311,
+   "ci_low": 0.04506489981469508,
+   "ci_high": 0.0626055710535355,
+   "se": 0.0032989894187644164,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.0
+  },
+  "published_belief_vs_adaptive": {
+   "gain": 0.01371933496105104,
+   "ci_low": 0.007906854523201293,
+   "ci_high": 0.02014330075936091,
+   "se": 0.0023055447259805713,
+   "p_one_sided": 0.00024993751562109475,
+   "clusters": 80,
+   "largest_cluster_share": 0.015792737278611014,
+   "chosen": 1,
+   "mme": 0.0
+  }
+ }
+}

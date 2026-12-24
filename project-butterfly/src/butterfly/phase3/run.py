@@ -343,6 +343,23 @@ def audit(log):
     return {k: getattr(A, k)(c) for k in ("atoms", "transmon", "information", "drift", "pairs", "atom_entropy", "multiplicity")}
 
 
+def posthoc(log):
+    """POST HOC: attempts to explain or break confirmatory results after they were known."""
+    from . import posthoc as P
+    from . import repcode as Q
+    cal = json.loads((OUT / "ramsey_calibration.json").read_text())
+    jobs = [j for d, v in _dates(sub("telemetry")["test"]).items() for j in Q.snapshots(d, v)]
+    m = json.loads((OUT / "ramsey_main/metrics.json").read_text())
+    each = {}
+    for q in (2, 4):
+        b = m[f"qubit_{q}"]["per_session"]
+        k = min(("online", "change_point"), key=lambda n: np.mean(b[n]))
+        each[f"qubit_{q}"] = {"comparator": k, **S.cluster_ratio(np.subtract(b[k], b["bayes_memory"]), np.array(b["fixed"]), np.arange(len(b[k])) // 5)}
+    return {"mirror_2022": P.mirror_session(json.loads((OUT / "interferometer_2022/metrics.json").read_text())["runs"]),
+            "ramsey_time_shuffle": P.ramsey_time_shuffle(sub("ramsey"), cal, [10, 30, 50, 70, 90]), "ramsey_best_model_free_per_qubit": each,
+            "ibm_attack": P.attack_ibm(sub("ibm_decoding"), jobs)}
+
+
 PARTS = {  # name: (function, datasets, label)
     "audit": (audit, ("jarlaud2024", "epfl_kono2024", "cooke2020"), "re-analysis of Phase 1 and 2"),
     "interferometer_dev": (interferometer_dev, ("jarlaud2024",), "development data"),
@@ -355,6 +372,7 @@ PARTS = {  # name: (function, datasets, label)
     "telemetry_main": (telemetry_main, ("ibm_repcode2026",), "confirmatory"),
     "ibm_decoding": (ibm_decoding, ("ibm_repcode2026",), "confirmatory"),
     "google_decoding": (google_decoding, ("google_qec2022",), "confirmatory"),
+    "posthoc": (posthoc, ("jarlaud2024", "npl_ramsey2026", "ibm_repcode2026"), "POST HOC"),
 }
 
 

@@ -1,0 +1,51 @@
+{
+ "bits_per_outcome": {
+  "fixed": 0.9777950246496839,
+  "periodic": 0.9379175074536489,
+  "online": 0.8867998107707765,
+  "change_point": 0.8642745643321343,
+  "bayes": 0.8382689888021462,
+  "bayes_memory": 0.8359136237966198,
+  "bayes_memory_guarded": 0.840475281915431
+ },
+ "first_second": {
+  "fixed": 0.9774290222268538,
+  "periodic": 0.9689136307562964,
+  "online": 0.8909449936730551,
+  "change_point": 0.8676893016639606,
+  "bayes": 0.8389663250508638,
+  "bayes_memory": 0.8369515430227721,
+  "bayes_memory_guarded": 0.8394804098644231
+ },
+ "microseconds_per_block": {
+  "fixed": 0.14211512916138722,
+  "periodic": 2.1403505875033106,
+  "online": 2.3324828833305373,
+  "change_point": 512.6814797874999,
+  "bayes": 104.00872352083374,
+  "bayes_memory_guarded": 7.875345179168865
+ },
+ "worst_session": {
+  "fixed": 1.0090900083615073,
+  "periodic": 0.972484046186345,
+  "online": 0.9026039411920865,
+  "change_point": 0.8797777281328568,
+  "bayes": 0.8527589388657,
+  "bayes_memory": 0.850122026259992,
+  "bayes_memory_guarded": 0.8545912381092013
+ },
+ "sessions_worse_than_fixed": {
+  "fixed": 0,
+  "periodic": 0,
+  "online": 0,
+  "change_point": 0,
+  "bayes": 0,
+  "bayes_memory": 0,
+  "bayes_memory_guarded": 0
+ },
+ "sessions": 24,
+ "frequency_changes": {
+  "median_abs_kHz": 21.0,
+  "share_of_steps_over_5kHz": 0.36119452786119455
+ }
+}
