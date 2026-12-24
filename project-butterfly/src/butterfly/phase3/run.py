@@ -360,6 +360,20 @@ def posthoc(log):
             "ibm_attack": P.attack_ibm(sub("ibm_decoding"), jobs)}
 
 
+def posthoc_rebased(log):
+    """POST HOC: D3 repeated on top of the fixed graph that is best with hindsight on the test data."""
+    from . import repcode as Q
+    c = sub("ibm_decoding")
+    base = json.loads((OUT / "posthoc/metrics.json").read_text())["ibm_attack"]["hindsight_base"]["one"]
+    jobs = [j for d, v in _dates(sub("telemetry")["test"]).items() for j in Q.snapshots(d, v)]
+    with ProcessPoolExecutor(4) as ex:
+        D = pd.concat(ex.map(partial(Q.decode_job, base=base, block_frac=c["block_frac"], strength=c["strength"]), jobs, chunksize=2), ignore_index=True)
+    A = ["fixed", "calibration", "online", "online_untempered"]
+    cl = ((D.device + D.chain).to_numpy(), D.snapshot.to_numpy())
+    return {"base": base, "logical_error": (D[A].sum() / D.shots.sum()).to_dict(),
+            "gain_over_hindsight_fixed": {k: _gain(D["fixed"], D[k], D["fixed"], cl, c, 0.) for k in A[1:]}}
+
+
 PARTS = {  # name: (function, datasets, label)
     "audit": (audit, ("jarlaud2024", "epfl_kono2024", "cooke2020"), "re-analysis of Phase 1 and 2"),
     "interferometer_dev": (interferometer_dev, ("jarlaud2024",), "development data"),
@@ -373,6 +387,7 @@ PARTS = {  # name: (function, datasets, label)
     "ibm_decoding": (ibm_decoding, ("ibm_repcode2026",), "confirmatory"),
     "google_decoding": (google_decoding, ("google_qec2022",), "confirmatory"),
     "posthoc": (posthoc, ("jarlaud2024", "npl_ramsey2026", "ibm_repcode2026"), "POST HOC"),
+    "posthoc_rebased": (posthoc_rebased, ("ibm_repcode2026",), "POST HOC"),
 }
 
 
