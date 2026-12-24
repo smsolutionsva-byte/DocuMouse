@@ -148,6 +148,17 @@ def cmd_phase2(a):
         p2.run_parts(a.part, log)
 
 
+def cmd_phase4(a):
+    from .phase4 import run as p4
+    if a.part == "fetch":
+        p4.fetch(log)
+    elif a.part == "report":
+        from .phase4 import figures
+        figures.build(log)
+    else:
+        p4.main(a.part.split(","))
+
+
 def cmd_phase3(a):
     from .phase3 import run as p3
     if a.part == "fetch":
@@ -208,6 +219,9 @@ def main(argv=None):
     q = s.add_parser("phase3", help="Phase 3: rotation-phase derivation, adaptive prediction, decoding baselines, audit")
     q.add_argument("part", help="fetch, verify, report, all, verdicts, or a comma list of parts (see phase3/run.py)")
     q.set_defaults(f=cmd_phase3)
+    q = s.add_parser("phase4", help="Phase 4: independent audit and the design of a decisive experiment")
+    q.add_argument("part", help="fetch, report, all, or a comma list of parts (see phase4/run.py)")
+    q.set_defaults(f=cmd_phase4)
     s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
     s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)
     a = p.parse_args(argv)
