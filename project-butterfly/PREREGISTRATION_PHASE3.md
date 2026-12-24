@@ -80,4 +80,5 @@ detections are error events, not superposition outcomes. Better forecasts of a *
 
 ## Deviations log
 
-*(empty at freezing)*
+- **E1 (after the results).** `src/butterfly/phase3/posthoc.py` was added: alternatives for I2, a time-shuffle control and per-qubit comparators for R1, and attempts to break D3, whose success we had not expected. All of it is labelled
+  post hoc in the report. The last of these (`posthoc_rebased`) shows that D3 passes only because the frozen baseline had gone out of date; its formal verdict stays as computed. No frozen analysis, threshold or verdict was changed.

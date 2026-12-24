@@ -26,6 +26,12 @@ A second preregistered study tested real superposition measurements in an atom i
 100 ms ahead, but the model failed on a session three months later, and single-atom results stayed almost fully random. Read [REPORT_PHASE2.md](REPORT_PHASE2.md),
 its [preregistration](PREREGISTRATION_PHASE2.md) and the [laboratory specification](LAB_SPECIFICATION.md).
 
+## Phase 3
+
+A third preregistered study explained Phase 2's unexplained factor 1.99 (a second gyroscope axis had been left out), tested predictors that adapt while a qubit drifts, compared adaptive decoders with
+published ones, and audited the earlier statistics. Adaptation gave modest, real gains; no individual quantum outcome became predictable. Read [REPORT_PHASE3.md](REPORT_PHASE3.md) and its
+[preregistration](PREREGISTRATION_PHASE3.md).
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.

@@ -1,0 +1,48 @@
+{
+ "base": {
+  "space": 0.005,
+  "time": 0.08,
+  "diag": 0.005
+ },
+ "logical_error": {
+  "fixed": 0.016812825441418638,
+  "calibration": 0.018066763616125886,
+  "online": 0.016839985266985852,
+  "online_untempered": 0.018546170273999758
+ },
+ "gain_over_hindsight_fixed": {
+  "calibration": {
+   "gain": -0.07458223955731741,
+   "ci_low": -0.12255740702863517,
+   "ci_high": -0.04582584881206277,
+   "se": 0.013768967229345766,
+   "p_one_sided": 1.0,
+   "clusters": 1211,
+   "largest_cluster_share": 0.01537131703031398,
+   "chosen": 0,
+   "mme": 0.0
+  },
+  "online": {
+   "gain": -0.001615423038908314,
+   "ci_low": -0.00974958949783953,
+   "ci_high": 0.008518963551787774,
+   "se": 0.003270582745484233,
+   "p_one_sided": 0.686078480379905,
+   "clusters": 280,
+   "largest_cluster_share": 0.04751327587245243,
+   "chosen": 1,
+   "mme": 0.0
+  },
+  "online_untempered": {
+   "gain": -0.10309658175067929,
+   "ci_low": -0.1296548541037229,
+   "ci_high": -0.0765334967900261,
+   "se": 0.010184816362276472,
+   "p_one_sided": 1.0,
+   "clusters": 280,
+   "largest_cluster_share": 0.04751327587245243,
+   "chosen": 1,
+   "mme": 0.0
+  }
+ }
+}
