@@ -1,0 +1,16 @@
+# Experiment A. Frozen by PREREGISTRATION.md; exploratory settings live under `exploratory`.
+seed: 20261224
+split: {train_frac: 0.6, val_frac: 0.2, gap: 20}
+phase_bins: 238          # 3.0 ms
+first_shot: 1500         # >= 2 pulse-tube periods of history and >= 1 s of vibration before every prediction
+window: 50               # A2 horizon, ms
+models: [logistic, hgb]
+alpha: 0.01
+mme: 0.01                # minimum meaningful effect: 1 % of the constant-rate log loss
+block: 10                # consecutive sequences per bootstrap block (about 41 s of data)
+n_boot: 4000
+n_perm: 200
+profiles:
+  smoke:    {n_seq: 300,  train_stride: 2, models: [logistic]}
+  standard: {n_seq: 3100, train_stride: 4, models: [logistic, hgb]}
+  extended: {n_seq: 3100, train_stride: 2, models: [logistic, hgb, forest, mlp]}
