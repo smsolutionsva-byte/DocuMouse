@@ -256,3 +256,33 @@ def preparation_timing():
         out[fig] = {"shots": n, "error_rates": [float(a.mean()), float(b.mean())], "joint_same_shot": int((a & b).sum()),
                     "expected_if_independent": float(n * m), "ratio_by_shot_lag": lag, "poisson_sd_of_ratio": float(1 / np.sqrt(n * m))}
     return out
+
+
+def common_rate(y, block, n_boot=2000, seed=0, ks=range(1, 9)):
+    """Theory check. If both qubits only share a fluctuating rate, cross(k) follows sqrt(auto0(k) auto1(k)) at every lag,
+    including the value at lag 0 extrapolated from lags >= 1. Direct coupling or crosstalk adds a spike at lag 0 only.
+    """
+    from .pairs import lagged_joint
+    ks = np.array(list(ks))
+    n = y.shape[1] // block * block
+    y = y[:, :n]
+    X = lagged_joint(y, [0] + [s * k for k in ks for s in (1, -1)])
+    cross = np.vstack([X[:1], (X[1::2] + X[2::2]) / 2])
+    auto = [lagged_joint(np.stack([y[q], y[q]]), ks) for q in (0, 1)]
+    m = [y[q].mean(1) for q in (0, 1)]
+    g = lambda v: v.reshape(*v.shape[:-1], -1, block).mean(-1)  # noqa: E731
+    cross, a0, a1, m0, m1 = g(cross), g(auto[0]), g(auto[1]), g(m[0]), g(m[1])
+
+    def stat(ix):
+        c = cross[:, ix].mean(1) / (m0[ix].mean() * m1[ix].mean())
+        a = np.sqrt(a0[:, ix].mean(1) * a1[:, ix].mean(1)) / (m0[ix].mean() * m1[ix].mean())
+        r = c[1:] / a
+        pred = np.polyval(np.polyfit(ks, a, 2), 0) * r.mean()
+        return np.r_[c[0], pred, c[0] / pred - 1, r]
+    k = cross.shape[1]
+    rng = np.random.default_rng(seed)
+    o = stat(np.arange(k))
+    b = np.array([stat(rng.integers(0, k, k)) for _ in range(n_boot)])
+    ci = np.quantile(b, [.005, .995], 0)
+    return {"observed_lag0": o[0], "predicted_lag0_from_shared_rate": o[1], "excess_over_shared_rate": o[2], "excess_ci99": ci[:, 2].tolist(),
+            "cross_over_auto_by_lag": o[3:].tolist(), "cross_over_auto_ci99": ci[:, 3:].tolist(), "lags": ks.tolist(), "blocks": k}

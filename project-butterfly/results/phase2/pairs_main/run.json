@@ -99,8 +99,8 @@
    "authentic": true
   }
  },
- "git_commit": "d60da37b114adb58e9be156d4c8dc49cbe719ef0",
- "git_dirty_source": true,
+ "git_commit": "46ef87a38b508882824efb84fbf92a7c0a4ca21b",
+ "git_dirty_source": false,
  "versions": {
   "python": "3.13.18",
   "numpy": "2.5.5",
@@ -120,10 +120,10 @@
   "cpus": 4,
   "ram_gb": 16.9
  },
- "runtime_s": 27.23,
- "peak_rss_mb": 606.3,
+ "runtime_s": 25.09,
+ "peak_rss_mb": 606.8,
  "warnings": [
-  "DeprecationWarning: This process (pid=16538) is multi-threaded, use of fork() may lead to deadlocks in the child."
+  "DeprecationWarning: This process (pid=17820) is multi-threaded, use of fork() may lead to deadlocks in the child."
  ],
  "failure": null
 }

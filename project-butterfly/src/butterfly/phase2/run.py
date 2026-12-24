@@ -194,8 +194,15 @@ def pairs_phase1(log):
 
 
 def pairs_followup(log):
-    from . import followup
-    return followup.preparation_timing()
+    from ..datasets import epfl
+    from . import followup, pairs
+    out = {"post_hoc": True, "preparation_files": followup.preparation_timing()}
+    out["shared_rate_run_751"] = followup.common_rate((epfl.load()[0] > 0).astype(np.uint8), 10)
+    # SYNTHETIC reference worlds with the measured profile shape: shared rate only, and with same-shot coupling added
+    b, ids = pairs.phase_view(np.random.default_rng(1).uniform(0, 715, 1000), 4096, 72, 715.)
+    prof = np.stack([.004 + .1 * (np.arange(72) >= 20) * np.exp(-np.maximum(np.arange(72) - 20, 0) / 3.)] * 2)
+    out["synthetic"] = {k: followup.common_rate(pairs.shared_rate_world(prof, b, .4, ids, v, 5), 10, 500) for k, v in (("shared_rate_only", 0.), ("with_same_shot_coupling", 2e-4))}
+    return out
 
 
 # ---------------------------------------------------------------- simulations

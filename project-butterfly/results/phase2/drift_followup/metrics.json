@@ -1,0 +1,204 @@
+{
+ "post_hoc": true,
+ "captures": [
+  {
+   "capture": "20200320_143443",
+   "site": "Larzac",
+   "rows": 407,
+   "rmse_running_mean": 19.01766677620299,
+   "median_abs": 13.159050253627356,
+   "gain": 0.013629593806305209
+  },
+  {
+   "capture": "20200323_141055",
+   "site": "Larzac",
+   "rows": 242,
+   "rmse_running_mean": 38.657848776100465,
+   "median_abs": 19.50715208548354,
+   "gain": 0.007699968364061774
+  },
+  {
+   "capture": "20200325_090844",
+   "site": "Larzac",
+   "rows": 3000,
+   "rmse_running_mean": 18.66963810814618,
+   "median_abs": 11.353297131718136,
+   "gain": 0.01444176740707443
+  },
+  {
+   "capture": "20200420_091517",
+   "site": "Montpellier",
+   "rows": 449,
+   "rmse_running_mean": 44.93022852837911,
+   "median_abs": 36.68377093761228,
+   "gain": -0.007202870998777685
+  },
+  {
+   "capture": "20200423_152421",
+   "site": "Montpellier",
+   "rows": 565,
+   "rmse_running_mean": 44.57592286576316,
+   "median_abs": 34.121248740237206,
+   "gain": -0.00041564574990056777
+  },
+  {
+   "capture": "20200427_170840",
+   "site": "Montpellier",
+   "rows": 124,
+   "rmse_running_mean": 65.35292286340984,
+   "median_abs": 54.05208654428134,
+   "gain": -0.008473756156415893
+  },
+  {
+   "capture": "20200428_163822",
+   "site": "Montpellier",
+   "rows": 278,
+   "rmse_running_mean": 34.963852947216026,
+   "median_abs": 26.68284522072645,
+   "gain": -0.007856807111503262
+  },
+  {
+   "capture": "20200430_174652",
+   "site": "Montpellier",
+   "rows": 511,
+   "rmse_running_mean": 39.22053221287119,
+   "median_abs": 27.286437015398405,
+   "gain": -0.00033941551863539085
+  },
+  {
+   "capture": "20200504_103248",
+   "site": "Montpellier",
+   "rows": 146,
+   "rmse_running_mean": 49.72267357483708,
+   "median_abs": 37.5032595108496,
+   "gain": 0.009055762568192974
+  },
+  {
+   "capture": "20200505_141123",
+   "site": "Montpellier",
+   "rows": 144,
+   "rmse_running_mean": 61.82663805486362,
+   "median_abs": 55.327356869063806,
+   "gain": -0.006184306685292095
+  },
+  {
+   "capture": "20200506_165048",
+   "site": "Montpellier",
+   "rows": 132,
+   "rmse_running_mean": 53.37637719575933,
+   "median_abs": 47.63382730574813,
+   "gain": -0.0005234184991143619
+  },
+  {
+   "capture": "20200507_173207",
+   "site": "Montpellier",
+   "rows": 414,
+   "rmse_running_mean": 87.68986972075882,
+   "median_abs": 58.794361429463606,
+   "gain": -0.0006922512221095673
+  },
+  {
+   "capture": "20200510_174537",
+   "site": "Montpellier",
+   "rows": 222,
+   "rmse_running_mean": 63.19698486796298,
+   "median_abs": 46.72064385074191,
+   "gain": -0.004704317617992481
+  },
+  {
+   "capture": "20200512_094148",
+   "site": "Montpellier",
+   "rows": 258,
+   "rmse_running_mean": 50.792460150135135,
+   "median_abs": 34.94507210352458,
+   "gain": 0.0004468908066286989
+  },
+  {
+   "capture": "20200514_100327",
+   "site": "Montpellier",
+   "rows": 126,
+   "rmse_running_mean": 36.59315949973075,
+   "median_abs": 26.124140517262276,
+   "gain": 0.010146209749795958
+  },
+  {
+   "capture": "20200515_145319",
+   "site": "Montpellier",
+   "rows": 410,
+   "rmse_running_mean": 25.6899420074849,
+   "median_abs": 16.87151208310388,
+   "gain": -0.005814478923687001
+  },
+  {
+   "capture": "20200602_154005",
+   "site": "garage",
+   "rows": 131,
+   "rmse_running_mean": 41.89189928816165,
+   "median_abs": 27.362467407947406,
+   "gain": -0.02718126034366826
+  },
+  {
+   "capture": "20200603_172529",
+   "site": "garage",
+   "rows": 883,
+   "rmse_running_mean": 39.44410111931021,
+   "median_abs": 19.813516604714096,
+   "gain": -0.0047716893728324715
+  },
+  {
+   "capture": "20200610_095436",
+   "site": "garage",
+   "rows": 223,
+   "rmse_running_mean": 35.617603255340285,
+   "median_abs": 19.991481715231203,
+   "gain": -0.04564953563330712
+  },
+  {
+   "capture": "20200612_042640",
+   "site": "garage",
+   "rows": 70,
+   "rmse_running_mean": 23450.44859786504,
+   "median_abs": 12950.399290509347,
+   "gain": 0.0035222670326765042
+  },
+  {
+   "capture": "20200613_122322",
+   "site": "garage",
+   "rows": 78,
+   "rmse_running_mean": 39.185259575469246,
+   "median_abs": 30.69378085777862,
+   "gain": 0.014020367672552377
+  },
+  {
+   "capture": "20200614_050204",
+   "site": "garage",
+   "rows": 125,
+   "rmse_running_mean": 47.94601343939103,
+   "median_abs": 27.54557937779464,
+   "gain": -0.04406599575862301
+  },
+  {
+   "capture": "20200616_094015",
+   "site": "garage",
+   "rows": 150,
+   "rmse_running_mean": 27.076679963325734,
+   "median_abs": 22.774730131903198,
+   "gain": -0.053513074067624795
+  }
+ ],
+ "captures_with_rmse_over_10x_median": 1,
+ "their_share_of_pooled_loss": 0.9996337125700033,
+ "pooled_without_them": {
+  "gain": -0.003075832249383827,
+  "ci_low": -0.009397343986713923,
+  "ci_high": 0.0029844570612792415,
+  "se": 0.0023694038977418942,
+  "p_one_sided": 0.8980254936265933,
+  "blocks": 136,
+  "n": 9018
+ },
+ "captures_improved": 8,
+ "captures_total": 23,
+ "median_gain": -0.0006922512221095673,
+ "sign_test_p_one_sided": 0.95343017578125
+}

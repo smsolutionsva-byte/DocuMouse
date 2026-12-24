@@ -165,3 +165,20 @@ def test_pilot_table_limits():
     t = {(r["p"], r["pilots"]): r for r in X.pilot_table()}
     assert t[(.95, 0)]["accuracy"] < .01 < .99 < t[(.95, 5)]["accuracy"]
     assert np.isclose(t[(.5, 15)]["accuracy"], .5)
+
+
+def test_shared_rate_theory_flags_only_real_same_shot_coupling():
+    from butterfly.phase2.followup import common_rate
+    b, ids = P.phase_view(np.random.default_rng(1).uniform(0, 715, 600), 4096, 72, 715.)
+    prof = np.stack([.004 + .1 * (np.arange(72) >= 20) * np.exp(-np.maximum(np.arange(72) - 20, 0) / 3.)] * 2)
+    a = common_rate(P.shared_rate_world(prof, b, .4, ids, 0., 3), 10, 300)
+    c = common_rate(P.shared_rate_world(prof, b, .4, ids, 6e-4, 3), 10, 300)
+    assert a["excess_ci99"][0] < .05 and abs(a["excess_over_shared_rate"]) < .1
+    assert c["excess_ci99"][0] > .1
+
+
+def test_strict_sham_keeps_settings():
+    from butterfly.phase2.followup import moved
+    r = fake_run()
+    m = moved(r, 7)
+    assert np.array_equal(m["phase"], r["phase"]) and np.array_equal(m["R"], r["R"]) and np.array_equal(m["pre"][7], r["pre"][0])
