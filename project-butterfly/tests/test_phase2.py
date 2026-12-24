@@ -182,3 +182,16 @@ def test_strict_sham_keeps_settings():
     r = fake_run()
     m = moved(r, 7)
     assert np.array_equal(m["phase"], r["phase"]) and np.array_equal(m["R"], r["R"]) and np.array_equal(m["pre"][7], r["pre"][0])
+
+
+def test_power_formula_matches_simulation():
+    from butterfly.phase2 import power as W
+    g = W.ramsey_gain_bits(.3)
+    n = W.shots_needed(g, .01, .9)
+    rng = np.random.default_rng(0)
+    x = rng.normal(0, .3, (1500, n))
+    p = .5 + .45 * np.sin(x)
+    y = rng.random(x.shape) < p
+    d = np.where(y, np.log2(p / .5), np.log2((1 - p) / .5))       # known probability against a fair coin
+    z = d.mean(1) / (d.std(1, ddof=1) / np.sqrt(n))
+    assert .85 < (z > 2.326).mean() < .95

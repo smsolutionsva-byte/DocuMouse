@@ -20,6 +20,12 @@ data from EPFL, plus labelled simulations.
 One preregistered control (NC3) **failed**. Its design was at fault; the diagnosis is in the
 [report](REPORT.md#controls). Read [REPORT.md](REPORT.md) for the full results and [LIMITATIONS.md](LIMITATIONS.md) before citing anything.
 
+## Phase 2
+
+A second preregistered study tested real superposition measurements in an atom interferometer. Motion sensors predicted outcome *probabilities* well beyond history,
+100 ms ahead, but the model failed on a session three months later, and single-atom results stayed almost fully random. Read [REPORT_PHASE2.md](REPORT_PHASE2.md),
+its [preregistration](PREREGISTRATION_PHASE2.md) and the [laboratory specification](LAB_SPECIFICATION.md).
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.

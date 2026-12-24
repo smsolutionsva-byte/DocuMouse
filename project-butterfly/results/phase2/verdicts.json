@@ -1,0 +1,96 @@
+{
+ "real_data": {
+  "H1_nowcast": {
+   "gain": 0.27987564609335147,
+   "ci_low": 0.24361057941461664,
+   "ci_high": 0.3194110946540088,
+   "se": 0.01429350817879231,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 228,
+   "n": 4339,
+   "mme": 0.05,
+   "p_holm": 0.0014996250937265685,
+   "verdict": "supported (meaningful)"
+  },
+  "H2_early_warning": {
+   "gain": 0.26738438954735,
+   "ci_low": 0.23435429353276707,
+   "ci_high": 0.30284124161943166,
+   "se": 0.013252776588601177,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 228,
+   "n": 4339,
+   "mme": 0.05,
+   "p_holm": 0.0014996250937265685,
+   "verdict": "supported (meaningful)"
+  },
+  "H3_unseen_conditions": {
+   "gain": -0.34115226235626417,
+   "ci_low": -0.4298613792107118,
+   "ci_high": -0.2516732115234204,
+   "se": 0.03485396107527324,
+   "p_one_sided": 1.0,
+   "blocks": 125,
+   "n": 2500,
+   "mme": 0.05,
+   "p_holm": 1.0,
+   "verdict": "not supported"
+  },
+  "H4_sudden_shock": {
+   "gain": 0.0015456868361157171,
+   "ci_low": 0.0008546079123112814,
+   "ci_high": 0.002233957020845609,
+   "se": 0.0002697302129259312,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 145,
+   "n": 145,
+   "mme": 0.01,
+   "p_holm": 0.0014996250937265685,
+   "verdict": "supported but below meaningful effect"
+  },
+  "H5_calibration_drift": {
+   "gain": 0.003519850231847778,
+   "ci_low": -0.00847981968257426,
+   "ci_high": 0.0035221051457396376,
+   "se": 0.0035320843406954515,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 137,
+   "n": 9088,
+   "mme": 0.05,
+   "p_holm": 0.0014996250937265685,
+   "verdict": "not supported"
+  },
+  "H6_same_shot_excess": {
+   "gain": -0.08844336827849508,
+   "ci_low": -0.49882925363634745,
+   "ci_high": 0.3996701489364862,
+   "p_one_sided": 0.6848287928017995,
+   "se": 0.17591276702543546,
+   "raw_ratio": 0.9116666017321792,
+   "ratio_expected_from_shared_profile": 1.0001206398010254,
+   "joint_events_same_shot": 31,
+   "blocks": 50,
+   "rates": [
+    0.0025030517578125,
+    0.004410400390625
+   ],
+   "mme": 0.1,
+   "p_holm": 1.0,
+   "verdict": "not supported"
+  }
+ },
+ "simulation": {
+  "H7_adaptive_decoder": {
+   "gain": 0.14458371735791098,
+   "ci_low": 0.14083809818442936,
+   "ci_high": 0.14840576933290384,
+   "se": 0.0014674195035686867,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 20,
+   "n": 20,
+   "mme": 0.05,
+   "p_holm": 0.00024993751562109475,
+   "verdict": "supported (meaningful)"
+  }
+ }
+}
