@@ -21,6 +21,10 @@ dependencies = [
 
 [project.optional-dependencies]
 aer = ["qiskit>=1.1", "qiskit-aer>=0.14"]
+decoders = [
+    "beliefmatching>=0.2",
+    "ldpc>=2.4",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

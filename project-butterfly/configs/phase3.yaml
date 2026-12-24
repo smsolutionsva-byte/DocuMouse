@@ -1,0 +1,48 @@
+# Phase 3. Frozen by PREREGISTRATION_PHASE3.md.
+seed: 20270301
+alpha: 0.01
+n_boot: 4000
+interferometer:
+  margin: 0.10                 # equivalence margin around the derived value
+  rate_max: 0.12               # rad/s; faster runs have almost no contrast left and are shown but not fitted jointly if they fail to converge
+ramsey:                        # individual superconducting-qubit outcomes, 100 sessions
+  development_qubit: 0
+  test_qubits: [2, 4]
+  calibration_sessions: 5      # sessions 0-4 set the fixed parameters; 5-99 are predicted
+  sweeps_per_block: 2          # 18.8 ms
+  fmax_khz: 234
+  df_khz: 1.0
+  periodic: {every: 500, use: 50}        # recalibrate every 9.4 s from the latest 0.94 s
+  online_half: 15              # blocks; best of 15-750 on the development qubit
+  online_half_slow: 750
+  change_point: {hazard: 0.1, rmax: 40}
+  bayes: {drift: 0.3, jump: 0.02}
+  bayes_memory: {drift: 0.14, jump: 0.06, memory: 0.95, half: 300}
+  share: 0.001
+  mme_physics: 0.02            # against the best model-free adaptive predictor
+  mme_fixed: 0.05              # against fixed and periodic calibration
+  mme_memory: 0.001
+telemetry:                     # calibration readings before IBM repetition-code circuits
+  development: {fez: ["2025-01-01", "2026-12-31"], kingston: ["2025-08-01", "2025-09-30"]}
+  test: {kingston: ["2025-10-01", "2026-12-31"], pittsburgh: ["2025-01-01", "2026-12-31"]}
+  mme: 0.005
+ibm_decoding:
+  base: {space: 0.01, time: 0.05, diag: 0.01}    # best fixed graph of 18 on development data
+  block_frac: 0.125
+  strength: 3.0
+  mme: 0.02
+google_decoding:
+  experiments:
+    - surface_code_bX_d3_r05_center_5_3
+    - surface_code_bZ_d3_r05_center_5_3
+    - surface_code_bX_d3_r05_center_5_7
+    - surface_code_bZ_d3_r05_center_5_7
+    - surface_code_bX_d3_r05_center_7_5
+    - surface_code_bZ_d3_r05_center_7_5
+    - surface_code_bX_d5_r05_center_5_5
+    - surface_code_bZ_d5_r05_center_5_5
+  block: 5000
+  strength: 1.0
+  bp_iterations: 20
+  mme: 0.01
+  margin_published: 0.02

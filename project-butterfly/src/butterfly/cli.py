@@ -148,6 +148,26 @@ def cmd_phase2(a):
         p2.run_parts(a.part, log)
 
 
+def cmd_phase3(a):
+    from .phase3 import run as p3
+    if a.part == "fetch":
+        from .datasets import fetch
+        fetch.fetch_phase3(log)
+    elif a.part == "verify":
+        lock = json.loads((ROOT / "configs/checksums_phase3.json").read_text())
+        bad = [f for f, m in lock.items() if not (data_dir() / "raw" / f).exists() or file_md5(data_dir() / "raw" / f) != m]
+        print("all files match" if not bad else f"BAD or missing: {bad}")
+        sys.exit(bool(bad))
+    elif a.part == "report":
+        from .phase3 import figures
+        figures.build(log)
+    else:
+        for part in p3.PARTS if a.part == "all" else [x for x in a.part.split(",") if x != "verdicts"]:
+            p3.execute(part, log)
+        if a.part == "all" or "verdicts" in a.part:
+            p3.verdicts()
+
+
 def cmd_report(a):
     from .reporting import figures, tables
     figures.build(log)
@@ -185,6 +205,9 @@ def main(argv=None):
     q = s.add_parser("phase2", help="Phase 2: superposition telemetry, early warning, two-qubit residual, unknown noise")
     q.add_argument("part", help="fetch, verify, report, all, verdicts, or a comma list of parts (see phase2/run.py)")
     q.set_defaults(f=cmd_phase2)
+    q = s.add_parser("phase3", help="Phase 3: rotation-phase derivation, adaptive prediction, decoding baselines, audit")
+    q.add_argument("part", help="fetch, verify, report, all, verdicts, or a comma list of parts (see phase3/run.py)")
+    q.set_defaults(f=cmd_phase3)
     s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
     s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)
     a = p.parse_args(argv)

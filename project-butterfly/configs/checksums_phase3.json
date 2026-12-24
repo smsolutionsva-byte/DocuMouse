@@ -1,0 +1,10 @@
+{
+ "npl_ramsey2026/raw_measurements.h5": "9913c15cf6ba4ee721959c9438b45f42",
+ "npl_ramsey2026/metadata.json": "9b35694f81b034878cb201d66d9d2f1a",
+ "npl_ramsey2026/README.md": "c1de55082faa486831591f970e401dfa",
+ "google_qec2022/google_qec3v5_experiment_data.zip": "a7fd8b481c3087090093106382dc217d",
+ "ibm_repcode2026/ibm_fez.tar.gz": "27ce2827dde0713a436179121bfd7173",
+ "ibm_repcode2026/ibm_kingston.tar.gz": "7ed09b461e962c174cedb6c7ee44018b",
+ "ibm_repcode2026/ibm_pittsburgh.tar.gz": "be1614be0ab19664517b760a8b2bf5bd",
+ "ibm_repcode2026/README.md": "a58ffbe6f6c86697d260e2fa9a5da3e6"
+}

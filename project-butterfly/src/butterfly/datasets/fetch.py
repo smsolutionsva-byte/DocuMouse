@@ -155,5 +155,18 @@ def fetch_phase2(log=print):
     fetch_epfl(PHASE2_EPFL, log=log)
 
 
+def fetch_phase3(log=print):
+    """About 0.6 GB; the IBM archives unpack to 12 GB of JSON. Needs the Phase 1 and 2 data for the audit."""
+    import tarfile
+    raw = data_dir() / "raw"
+    lock = json.loads((ROOT / "configs/checksums_phase3.json").read_text())
+    for name in ("npl_ramsey2026", "google_qec2022", "ibm_repcode2026"):
+        for f in REGISTRY[name]["files"]:
+            _whole(f"{REGISTRY[name]['url']}/files/{f}/content", raw / name / f, lock[f"{name}/{f}"], log)
+            if f.endswith(".tar.gz") and not (raw / name / f[:-7]).exists():
+                with tarfile.open(raw / name / f) as t:
+                    t.extractall(raw / name, filter="data")
+
+
 def verify_full_archive(path: Path) -> bool:
     return file_md5(path) == REGISTRY["epfl_kono2024"]["md5"]
