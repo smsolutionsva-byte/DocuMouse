@@ -1,0 +1,51 @@
+# Phase 2. Frozen by PREREGISTRATION_PHASE2.md.
+seed: 20270101
+alpha: 0.01
+n_boot: 4000
+superposition:            # atom interferometer: outcome = fraction of atoms in F=2
+  mme: 0.05               # 5 % of the squared error of a constant forecast
+  block: 20               # consecutive shots per bootstrap block (about 30 s)
+  learner: trees
+  other_learners: [ridge, hgb]
+  n_sham: 3
+  early_ms: 100           # telemetry ends this long before the atoms are released (120 ms before superposition)
+  leads_ms: [0, 50, 100, 200, 400, 800]
+  cold_n: [10, 20, 40, 80, 120]
+  cold_horizon: 80
+  cold_ridge: 5.0
+shock:                    # transmon read every 1 ms while an electromagnetic hammer strikes the refrigerator
+  mme: 0.01               # 1 % of the constant-rate log loss, as in Phase 1
+  train_frac: 0.7
+  gap: 10
+  train_every: 5
+  test_every: 2
+  shot_stride: 8
+  phase_bins: 250
+  first_shot: 330         # features need 300 ms of history; the first strike is still ahead
+  false_alarms_per_s: 0.1
+drift:                    # absolute atom gravimeter, 10-minute rows
+  mme: 0.05
+  train_until: "20200320"  # captures that start later are held out (Larzac = same site, Montpellier/garage = new site)
+  horizons: [1, 6, 36]     # rows: 10 min, 1 h, 6 h; primary = 6
+  primary_horizon: 6
+  learner: ridge
+  other_learners: [trees]
+  n_sham: 3
+  block: 72                # 12 h
+pairs:
+  mme: 0.10                # 10 % more same-shot coincidences than a shared phase-dependent rate allows
+  n_perm: 200
+  calibration_worlds: 200
+mismatch:                  # SYNTHETIC
+  mme: 0.05
+  distances: [3, 5]
+  replicates: 20
+  window: 8000
+  checkpoints: [0, 500, 1000, 2000, 4000, 8000]
+  primary_checkpoint: 4000
+  primary_distance: 5
+  test_shots: 60000
+  reference_shots: 200000
+regimes:                   # SYNTHETIC
+  reps: 12
+  n: 20000

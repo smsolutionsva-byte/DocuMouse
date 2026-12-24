@@ -55,4 +55,55 @@ REGISTRY = {
         "environmental_variables": ["gamma source condition (not a time series)"],
         "note": "Processed figure data only; candidate for future work. Not used.",
     },
+    "jarlaud2024": {
+        "title": "Atom interferometry at arbitrary orientations and rotation rates (raw data)",
+        "doi": "10.5281/zenodo.11543715", "paper_doi": "10.1038/s41467-024-50804-0", "license": "CC-BY-4.0",
+        "authentic": True, "phase": 2, "file": "Raw_Data.zip", "bytes": 875547718, "md5": "103d382e42a6f600fd0768c2a3286c40",
+        "url": "https://zenodo.org/api/records/11543715/files/Raw%20Data.zip/content",
+        "download": "full file, MD5 checked, resumable",
+        "units": "fraction of atoms in F=2 (0-1); gyroscope mrad/s; accelerometers m/s^2; laser phase rad",
+        "timestamp_resolution": "stream 2.5 kHz (gyroscope updated at 1 kHz); shots matched to the stream by a shared counter; "
+                                "median stream rate implied by logged times is 1-2 % below nominal, i.e. some samples are missing",
+        "environmental_variables": ["rotation rate about x", "acceleration along y and z"],
+        "missing": ["single-atom outcomes", "atom number per shot in the ratio tables", "magnetic field", "temperature",
+                    "laser power", "gyroscope y axis in the stream", "stream for the 2022-09-02 runs"],
+        "preprocessing": "the apparatus already subtracts accelerometer-measured vibration from the laser phase in real time",
+    },
+    "cooke2020": {
+        "title": "First evaluation of an absolute quantum gravimeter (AQG#B01) for future field experiments (data)",
+        "doi": "10.5281/zenodo.4279110", "paper_doi": "10.5194/gi-10-65-2021", "license": "CC-BY-4.0", "authentic": True, "phase": 2,
+        "files": {"AQGB_data.zip": None, "AQG-B01_garage.zip": None, "Important_note.txt": None},
+        "md5": "see configs/checksums_phase2.json", "url": "https://zenodo.org/api/records/4279110",
+        "download": "full files, MD5 taken from the Zenodo record", "units": "gravity nm/s^2; temperature C; pressure hPa; tilt mrad",
+        "timestamp_resolution": "10-minute averages used here (0.54 s raw rows exist)",
+        "environmental_variables": ["pressure", "room, sensor-head, chamber, laser and tiltmeter temperature", "tilt", "laser polarisation monitors"],
+        "missing": ["single-atom outcomes", "fringe populations", "vibration record", "humidity", "magnetic field"],
+        "preprocessing": "gravity already corrected by the instrument for tide, ocean loading, pressure, tilt and vibration; "
+                         "the authors warn of a sign error in the ocean-loading correction of some files",
+    },
+    "templier2022": {
+        "title": "Hybrid quantum accelerometer triad (figure data)", "doi": "10.5281/zenodo.7043392", "license": "CC-BY-4.0",
+        "authentic": True, "used": False, "phase": 2, "environmental_variables": ["processed tilt/acceleration summaries"],
+        "note": "Processed per-run summaries, no per-shot telemetry. Not used.",
+    },
+    "bidel2022": {
+        "title": "Airborne absolute gravimetry with a quantum sensor", "doi": "10.5281/zenodo.7245500", "license": "CC-BY-4.0",
+        "authentic": True, "used": False, "phase": 2, "environmental_variables": ["aircraft acceleration (figure data)"],
+        "note": "Filtered figure data (gravity on a grid); individual interferometer outcomes are not included. Not used.",
+    },
+    "age110_2021": {
+        "title": "Interference fringes of the Age-110 absolute gravimeter with vibration data", "doi": "10.5281/zenodo.4785127",
+        "license": "CC-BY-4.0", "authentic": True, "used": False, "phase": 2, "environmental_variables": ["vibration"],
+        "note": "Seven digitised fringe records of about 280 MB with no per-shot populations: consistent with a classical "
+                "free-fall optical gravimeter, and nothing in the record says atoms are used. Not evidence about superposition. Not used.",
+    },
+    "aion2026": {
+        "title": "AION prototype differential atom interferometer", "doi": "10.5281/zenodo.19592552", "license": "CC-BY-4.0",
+        "authentic": True, "used": False, "phase": 2, "environmental_variables": [],
+        "note": "Laser noise is injected on purpose; no environmental sensor stream was found in the analysis archive. Not used.",
+    },
+    "peng2026": {
+        "title": "Diffraction effects in a light-pulse atom interferometer", "doi": "10.5281/zenodo.25085587", "license": "CC-BY-4.0",
+        "authentic": True, "used": False, "phase": 2, "environmental_variables": [], "note": "Fringe tables without telemetry. Not used.",
+    },
 }

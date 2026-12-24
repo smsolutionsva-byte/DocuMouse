@@ -131,6 +131,23 @@ def cmd_qrng(a):
         r.metrics = analyse(log)
 
 
+def cmd_phase2(a):
+    from .phase2 import run as p2
+    if a.part == "fetch":
+        from .datasets import fetch
+        fetch.fetch_phase2(log)
+    elif a.part == "verify":
+        lock = json.loads((ROOT / "configs/checksums_phase2.json").read_text())
+        bad = [f for f, m in lock.items() if not (data_dir() / "raw" / f).exists() or file_md5(data_dir() / "raw" / f) != m]
+        print("all files match" if not bad else f"BAD or missing: {bad}")
+        sys.exit(bool(bad))
+    elif a.part == "report":
+        from .phase2 import figures
+        figures.build(log)
+    else:
+        p2.run_parts(a.part, log)
+
+
 def cmd_report(a):
     from .reporting import figures, tables
     figures.build(log)
@@ -165,6 +182,9 @@ def main(argv=None):
     q.add_argument("--part", default="all", help="comma list of b1,b2,b3,codes,bridge")
     q.set_defaults(f=cmd_corruption)
     s.add_parser("qrng", help="S7: history-only predictability of IBM QRNG bits").set_defaults(f=cmd_qrng)
+    q = s.add_parser("phase2", help="Phase 2: superposition telemetry, early warning, two-qubit residual, unknown noise")
+    q.add_argument("part", help="fetch, verify, report, all, verdicts, or a comma list of parts (see phase2/run.py)")
+    q.set_defaults(f=cmd_phase2)
     s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
     s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)
     a = p.parse_args(argv)
