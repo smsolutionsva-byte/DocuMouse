@@ -111,3 +111,19 @@ in H4 were not recorded at the same time; H5 has 3 same-site held-out captures.
 ## Deviations log
 
 (none at freezing)
+
+**D1. The preregistered sham was too generous for H1–H3.** Telemetry columns contain the known phase formula evaluated on
+the sensor *and the commanded laser phase*. Moving whole rows therefore also hid a setting that every arm should know. The
+control "apparatus at rest" exposed this: it showed a gain (3.7 %, 99 % CI 2.4–5.7 %), which by section 6 blocks any claim until
+explained. Post-hoc part `atoms_followup` moves only the raw sensor record and rebuilds the features. The preregistered
+numbers stay in `atoms_main` and in the verdict table; the stricter numbers are shown beside them.
+
+**D2. The physics baseline was weak.** With published constants it explained little of the training data, and the fitted
+mirror gain stopped at the edge of our grid (−0.06). `atoms_followup` fits the coefficients of the same formula on training runs.
+It is post hoc and not used for any verdict.
+
+**D3. Post-hoc explanations of failures** (`atoms_followup`: June session learned from June; `drift_followup`: which captures dominate;
+`pairs_followup`: timing of joint errors in preparation files). None changes a verdict.
+
+**D4. `pairs_main` was started while follow-up code was being added,** so its provenance said "dirty source" although
+its own code was unchanged. It was run again from a clean commit; the first metrics are compared in the report.

@@ -53,6 +53,11 @@ def atoms_cold_start(log):
     return P.cold_start(P.prepare(P.load_all()), sub("superposition"))
 
 
+def atoms_followup(log):
+    from . import followup
+    return followup.run(sub("superposition"), log)
+
+
 # ---------------------------------------------------------------- shocks
 def shock_validation(log):
     from . import shock as K
@@ -111,6 +116,11 @@ def drift_main(log):
     out["primary"] = {"H5_calibration_drift": out["horizons"][str(c["primary_horizon"])]["all"]["telemetry_over_history"] | {"mme": c["mme"]}}
     out["other_learners"] = {l: {g: v for g, v in D.run_horizon(c, c["primary_horizon"], l).items() if g in ("all", "same_site", "new_site")} for l in c["other_learners"]}
     return out
+
+
+def drift_followup(log):
+    from . import followup
+    return followup.drift(sub("drift"))
 
 
 # ---------------------------------------------------------------- two-qubit residual
@@ -183,6 +193,11 @@ def pairs_phase1(log):
     return out
 
 
+def pairs_followup(log):
+    from . import followup
+    return followup.preparation_timing()
+
+
 # ---------------------------------------------------------------- simulations
 def _mm(a):
     from . import mismatch as X
@@ -224,6 +239,7 @@ PARTS = {
     "atoms_main": (atoms_main, ("jarlaud2024",), "REAL DATA: atoms in superposition"),
     "atoms_controls": (atoms_controls, ("jarlaud2024",), "REAL DATA: negative controls"),
     "atoms_cold_start": (atoms_cold_start, ("jarlaud2024",), "REAL DATA: learning curves"),
+    "atoms_followup": (atoms_followup, ("jarlaud2024",), "REAL DATA: POST-HOC checks of H1-H3, written after the results were seen"),
     "shock_validation": (shock_validation, ("epfl_kono2024",), "SYNTHETIC outcomes, recorded reference sensor"),
     "shock_main": (shock_main, ("epfl_kono2024",), "REAL HARDWARE DATA (EPFL run 321)"),
     "shock_air": (shock_air, ("epfl_kono2024",), "REAL HARDWARE DATA (EPFL runs 321, 419)"),
@@ -231,6 +247,8 @@ PARTS = {
     "drift_main": (drift_main, ("cooke2020",), "REAL DATA: absolute atom gravimeter"),
     "pairs_main": (pairs_main, ("epfl_kono2024",), "REAL HARDWARE DATA (EPFL run 833)"),
     "pairs_phase1": (pairs_phase1, ("epfl_kono2024",), "REAL HARDWARE DATA (EPFL run 751) - EXPLORATORY"),
+    "drift_followup": (drift_followup, ("cooke2020",), "REAL DATA: POST-HOC, which captures decide H5"),
+    "pairs_followup": (pairs_followup, ("epfl_kono2024",), "REAL HARDWARE DATA: POST-HOC, timing of joint errors in preparation files"),
     "mismatch": (mismatch_main, (), "SYNTHETIC SIMULATION"),
     "regimes": (regimes_main, (), "SYNTHETIC SIMULATION"),
 }

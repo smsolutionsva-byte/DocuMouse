@@ -1,0 +1,1184 @@
+{
+ "horizons": {
+  "1": {
+   "all": {
+    "skill": {
+     "history": 0.38313025025577596,
+     "telemetry": 0.00018704007527081679,
+     "both": 0.4100800558908514,
+     "neither": 0.0008275638229493509,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2145.5602745493857,
+    "telemetry_over_history": {
+     "gain": 0.02694980563507543,
+     "ci_low": -0.016986846453184688,
+     "ci_high": 0.03039214400731633,
+     "se": 0.019809545307759073,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 139,
+     "n": 9203
+    },
+    "history_over_running_mean": {
+     "gain": 0.383130250255776,
+     "ci_low": 0.0011641189479428427,
+     "ci_high": 0.41308113014434,
+     "se": 0.17480682248586432,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 139,
+     "n": 9203
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": 0.00018704007527068725,
+     "ci_low": -0.004332823596937499,
+     "ci_high": 0.003420951907285082,
+     "se": 0.0015633744838529251,
+     "p_one_sided": 0.3754061484628843,
+     "blocks": 139,
+     "n": 9203
+    }
+   },
+   "same_site": {
+    "skill": {
+     "history": 0.04233688058871998,
+     "telemetry": 0.009663144833685577,
+     "both": 0.085165613358963,
+     "neither": -0.0006023567875452773,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 42.68495247033354,
+    "telemetry_over_history": {
+     "gain": 0.04282873277024279,
+     "ci_low": 0.0036825657045449853,
+     "ci_high": 0.07583581129460583,
+     "se": 0.014036330676343725,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 52,
+     "n": 3664
+    },
+    "history_over_running_mean": {
+     "gain": 0.04233688058872019,
+     "ci_low": 0.0036045447051092578,
+     "ci_high": 0.09094797524858761,
+     "se": 0.017242876542254187,
+     "p_one_sided": 0.011747063234191453,
+     "blocks": 52,
+     "n": 3664
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": 0.00966314483368562,
+     "ci_low": -0.0014462874364119715,
+     "ci_high": 0.025033655365781782,
+     "se": 0.005021060136487261,
+     "p_one_sided": 0.040989752561859535,
+     "blocks": 52,
+     "n": 3664
+    }
+   },
+   "new_site": {
+    "skill": {
+     "history": 0.3831839600867186,
+     "telemetry": 0.00018554661903014136,
+     "both": 0.4101312631657942,
+     "neither": 0.000827789181776728,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2765.384522102368,
+    "telemetry_over_history": {
+     "gain": 0.02694730307907543,
+     "ci_low": -0.02435535170918687,
+     "ci_high": 0.03039091332176986,
+     "se": 0.021508859928700122,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 87,
+     "n": 5539
+    },
+    "history_over_running_mean": {
+     "gain": 0.38318396008671923,
+     "ci_low": 0.0011526362782607652,
+     "ci_high": 0.413095169533213,
+     "se": 0.17543141891233285,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 87,
+     "n": 5539
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": 0.0001855466190307171,
+     "ci_low": -0.0076439514209672545,
+     "ci_high": 0.003288578322952178,
+     "se": 0.001953027096033702,
+     "p_one_sided": 0.34341414646338414,
+     "blocks": 87,
+     "n": 5539
+    }
+   },
+   "first_6h_of_capture": {
+    "skill": {
+     "history": -0.05321703839818159,
+     "telemetry": -0.20447453377313907,
+     "both": 0.17428877929819042,
+     "neither": -1.0040914082596935,
+     "running_mean": 0.0
+    },
+    "telemetry_over_history": {
+     "gain": 0.22750581769637246,
+     "ci_low": -0.08805225153194195,
+     "ci_high": 1.2237787868861487,
+     "se": 0.2830255944997528,
+     "p_one_sided": 0.2131967008247938,
+     "blocks": 23,
+     "n": 690
+    }
+   },
+   "outside_training_range": {
+    "atmospheric pressure": 0.6018689557752906,
+    "external temperature": 0.003694447462783875,
+    "sensor head temperature": 0.01412582853417364,
+    "vacuum chamber temperature": 0.010648701510377051,
+    "laser temperature": 0.37335651418015864,
+    "tiltmeter temperature": 0.01999348038683038,
+    "X tilt (mrad)": 0.0,
+    "Y tilt (mrad)": 0.015647071607084645,
+    "AP.cooler.AP_phi (rad)": 0.005324350755188526,
+    "AP.cooler.AP_eta (rad)": 0.006736933608605889,
+    "AP.cooler_rep.AP_phi (rad)": 0.011083342388351625,
+    "AP.cooler_rep.AP_eta (rad)": 0.34227969140497666
+   },
+   "captures": [
+    {
+     "name": "20191209_100157",
+     "site": "Larzac",
+     "rows": 133,
+     "split": "train"
+    },
+    {
+     "name": "20191210_160638",
+     "site": "Larzac",
+     "rows": 96,
+     "split": "train"
+    },
+    {
+     "name": "20191212_170428",
+     "site": "Larzac",
+     "rows": 553,
+     "split": "train"
+    },
+    {
+     "name": "20191217_154756",
+     "site": "Larzac",
+     "rows": 2833,
+     "split": "train"
+    },
+    {
+     "name": "20200203_151548",
+     "site": "Larzac",
+     "rows": 2231,
+     "split": "train"
+    },
+    {
+     "name": "20200219_161813",
+     "site": "Larzac",
+     "rows": 850,
+     "split": "train"
+    },
+    {
+     "name": "20200225_170415",
+     "site": "Larzac",
+     "rows": 1229,
+     "split": "train"
+    },
+    {
+     "name": "20200305_115819",
+     "site": "Larzac",
+     "rows": 561,
+     "split": "train"
+    },
+    {
+     "name": "20200309_143244",
+     "site": "Larzac",
+     "rows": 276,
+     "split": "train"
+    },
+    {
+     "name": "20200311_142350",
+     "site": "Larzac",
+     "rows": 250,
+     "split": "train"
+    },
+    {
+     "name": "20200313_100024",
+     "site": "Larzac",
+     "rows": 1014,
+     "split": "train"
+    },
+    {
+     "name": "20200320_143443",
+     "site": "Larzac",
+     "rows": 412,
+     "split": "same_site"
+    },
+    {
+     "name": "20200323_141055",
+     "site": "Larzac",
+     "rows": 247,
+     "split": "same_site"
+    },
+    {
+     "name": "20200325_090844",
+     "site": "Larzac",
+     "rows": 3005,
+     "split": "same_site"
+    },
+    {
+     "name": "20200420_091517",
+     "site": "Montpellier",
+     "rows": 454,
+     "split": "new_site"
+    },
+    {
+     "name": "20200423_152421",
+     "site": "Montpellier",
+     "rows": 570,
+     "split": "new_site"
+    },
+    {
+     "name": "20200427_170840",
+     "site": "Montpellier",
+     "rows": 129,
+     "split": "new_site"
+    },
+    {
+     "name": "20200428_163822",
+     "site": "Montpellier",
+     "rows": 283,
+     "split": "new_site"
+    },
+    {
+     "name": "20200430_174652",
+     "site": "Montpellier",
+     "rows": 516,
+     "split": "new_site"
+    },
+    {
+     "name": "20200504_103248",
+     "site": "Montpellier",
+     "rows": 151,
+     "split": "new_site"
+    },
+    {
+     "name": "20200505_141123",
+     "site": "Montpellier",
+     "rows": 149,
+     "split": "new_site"
+    },
+    {
+     "name": "20200506_165048",
+     "site": "Montpellier",
+     "rows": 137,
+     "split": "new_site"
+    },
+    {
+     "name": "20200507_173207",
+     "site": "Montpellier",
+     "rows": 419,
+     "split": "new_site"
+    },
+    {
+     "name": "20200510_174537",
+     "site": "Montpellier",
+     "rows": 227,
+     "split": "new_site"
+    },
+    {
+     "name": "20200512_094148",
+     "site": "Montpellier",
+     "rows": 263,
+     "split": "new_site"
+    },
+    {
+     "name": "20200514_100327",
+     "site": "Montpellier",
+     "rows": 131,
+     "split": "new_site"
+    },
+    {
+     "name": "20200515_145319",
+     "site": "Montpellier",
+     "rows": 415,
+     "split": "new_site"
+    },
+    {
+     "name": "20200602_154005",
+     "site": "garage",
+     "rows": 136,
+     "split": "new_site"
+    },
+    {
+     "name": "20200603_172529",
+     "site": "garage",
+     "rows": 888,
+     "split": "new_site"
+    },
+    {
+     "name": "20200610_095436",
+     "site": "garage",
+     "rows": 228,
+     "split": "new_site"
+    },
+    {
+     "name": "20200612_042640",
+     "site": "garage",
+     "rows": 75,
+     "split": "new_site"
+    },
+    {
+     "name": "20200613_122322",
+     "site": "garage",
+     "rows": 83,
+     "split": "new_site"
+    },
+    {
+     "name": "20200614_050204",
+     "site": "garage",
+     "rows": 130,
+     "split": "new_site"
+    },
+    {
+     "name": "20200616_094015",
+     "site": "garage",
+     "rows": 155,
+     "split": "new_site"
+    }
+   ]
+  },
+  "6": {
+   "all": {
+    "skill": {
+     "history": 0.2527484156848826,
+     "telemetry": -0.00030629740926979565,
+     "both": 0.2562682659167299,
+     "neither": 0.0061489622961825585,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2058.4748664107246,
+    "telemetry_over_history": {
+     "gain": 0.003519850231847778,
+     "ci_low": -0.00847981968257426,
+     "ci_high": 0.0035221051457396376,
+     "se": 0.0035320843406954515,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 137,
+     "n": 9088
+    },
+    "history_over_running_mean": {
+     "gain": 0.25274841568488304,
+     "ci_low": 0.08170933988846762,
+     "ci_high": 0.27776273794830997,
+     "se": 0.045120636922262786,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 137,
+     "n": 9088
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.00030629740926846815,
+     "ci_low": -0.021819224979685744,
+     "ci_high": 0.007846131648315373,
+     "se": 0.00479341792055854,
+     "p_one_sided": 0.7113221694576356,
+     "blocks": 137,
+     "n": 9088
+    }
+   },
+   "same_site": {
+    "skill": {
+     "history": 0.06372436669900194,
+     "telemetry": -0.010886294999183477,
+     "both": 0.07652077785867384,
+     "neither": -0.009982459344784367,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 20.64006224538954,
+    "telemetry_over_history": {
+     "gain": 0.012796411159671705,
+     "ci_low": -0.014116393448967757,
+     "ci_high": 0.048624065377132056,
+     "se": 0.012240543090775538,
+     "p_one_sided": 0.15471132216945763,
+     "blocks": 52,
+     "n": 3649
+    },
+    "history_over_running_mean": {
+     "gain": 0.06372436669900183,
+     "ci_low": -0.10001786096182134,
+     "ci_high": 0.19235464540870564,
+     "se": 0.05741315949050354,
+     "p_one_sided": 0.10622344413896526,
+     "blocks": 52,
+     "n": 3649
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.010886294999183739,
+     "ci_low": -0.07788903841621272,
+     "ci_high": 0.06832051958843342,
+     "se": 0.02927200778436594,
+     "p_one_sided": 0.6475881029742564,
+     "blocks": 52,
+     "n": 3649
+    }
+   },
+   "new_site": {
+    "skill": {
+     "history": 0.252756046501321,
+     "telemetry": -0.00030587029949158406,
+     "both": 0.2562755222425467,
+     "neither": 0.006149613514469965,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2660.7951026276583,
+    "telemetry_over_history": {
+     "gain": 0.0035194757412259276,
+     "ci_low": -0.010592507921557592,
+     "ci_high": 0.0035218084003300967,
+     "se": 0.004428913894228636,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 85,
+     "n": 5439
+    },
+    "history_over_running_mean": {
+     "gain": 0.2527560465013211,
+     "ci_low": 0.08213660525577281,
+     "ci_high": 0.30960989482156215,
+     "se": 0.042668880911699014,
+     "p_one_sided": 0.00024993751562109475,
+     "blocks": 85,
+     "n": 5439
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.0003058702994914831,
+     "ci_low": -0.019338113291374113,
+     "ci_high": 0.008629552705328997,
+     "se": 0.004459564135459603,
+     "p_one_sided": 0.7253186703324169,
+     "blocks": 85,
+     "n": 5439
+    }
+   },
+   "first_6h_of_capture": {
+    "skill": {
+     "history": 0.039244095199256646,
+     "telemetry": -0.48796128937425864,
+     "both": -0.08944868368172143,
+     "neither": -2.775675150731892,
+     "running_mean": 0.0
+    },
+    "telemetry_over_history": {
+     "gain": -0.12869277888097785,
+     "ci_low": -0.6406850595619729,
+     "ci_high": 0.0023136366847775363,
+     "se": 0.13357441914613102,
+     "p_one_sided": 0.8382904273931517,
+     "blocks": 23,
+     "n": 690
+    }
+   },
+   "outside_training_range": {
+    "atmospheric pressure": 0.598481514084507,
+    "external temperature": 0.0037411971830985913,
+    "sensor head temperature": 0.014304577464788732,
+    "vacuum chamber temperature": 0.010783450704225352,
+    "laser temperature": 0.37158890845070425,
+    "tiltmeter temperature": 0.020246478873239437,
+    "X tilt (mrad)": 0.0,
+    "Y tilt (mrad)": 0.015735035211267605,
+    "AP.cooler.AP_phi (rad)": 0.005391725352112676,
+    "AP.cooler.AP_eta (rad)": 0.006822183098591549,
+    "AP.cooler_rep.AP_phi (rad)": 0.01111355633802817,
+    "AP.cooler_rep.AP_eta (rad)": 0.3394586267605634
+   },
+   "captures": [
+    {
+     "name": "20191209_100157",
+     "site": "Larzac",
+     "rows": 128,
+     "split": "train"
+    },
+    {
+     "name": "20191210_160638",
+     "site": "Larzac",
+     "rows": 91,
+     "split": "train"
+    },
+    {
+     "name": "20191212_170428",
+     "site": "Larzac",
+     "rows": 548,
+     "split": "train"
+    },
+    {
+     "name": "20191217_154756",
+     "site": "Larzac",
+     "rows": 2828,
+     "split": "train"
+    },
+    {
+     "name": "20200203_151548",
+     "site": "Larzac",
+     "rows": 2226,
+     "split": "train"
+    },
+    {
+     "name": "20200219_161813",
+     "site": "Larzac",
+     "rows": 845,
+     "split": "train"
+    },
+    {
+     "name": "20200225_170415",
+     "site": "Larzac",
+     "rows": 1224,
+     "split": "train"
+    },
+    {
+     "name": "20200305_115819",
+     "site": "Larzac",
+     "rows": 556,
+     "split": "train"
+    },
+    {
+     "name": "20200309_143244",
+     "site": "Larzac",
+     "rows": 271,
+     "split": "train"
+    },
+    {
+     "name": "20200311_142350",
+     "site": "Larzac",
+     "rows": 245,
+     "split": "train"
+    },
+    {
+     "name": "20200313_100024",
+     "site": "Larzac",
+     "rows": 1009,
+     "split": "train"
+    },
+    {
+     "name": "20200320_143443",
+     "site": "Larzac",
+     "rows": 407,
+     "split": "same_site"
+    },
+    {
+     "name": "20200323_141055",
+     "site": "Larzac",
+     "rows": 242,
+     "split": "same_site"
+    },
+    {
+     "name": "20200325_090844",
+     "site": "Larzac",
+     "rows": 3000,
+     "split": "same_site"
+    },
+    {
+     "name": "20200420_091517",
+     "site": "Montpellier",
+     "rows": 449,
+     "split": "new_site"
+    },
+    {
+     "name": "20200423_152421",
+     "site": "Montpellier",
+     "rows": 565,
+     "split": "new_site"
+    },
+    {
+     "name": "20200427_170840",
+     "site": "Montpellier",
+     "rows": 124,
+     "split": "new_site"
+    },
+    {
+     "name": "20200428_163822",
+     "site": "Montpellier",
+     "rows": 278,
+     "split": "new_site"
+    },
+    {
+     "name": "20200430_174652",
+     "site": "Montpellier",
+     "rows": 511,
+     "split": "new_site"
+    },
+    {
+     "name": "20200504_103248",
+     "site": "Montpellier",
+     "rows": 146,
+     "split": "new_site"
+    },
+    {
+     "name": "20200505_141123",
+     "site": "Montpellier",
+     "rows": 144,
+     "split": "new_site"
+    },
+    {
+     "name": "20200506_165048",
+     "site": "Montpellier",
+     "rows": 132,
+     "split": "new_site"
+    },
+    {
+     "name": "20200507_173207",
+     "site": "Montpellier",
+     "rows": 414,
+     "split": "new_site"
+    },
+    {
+     "name": "20200510_174537",
+     "site": "Montpellier",
+     "rows": 222,
+     "split": "new_site"
+    },
+    {
+     "name": "20200512_094148",
+     "site": "Montpellier",
+     "rows": 258,
+     "split": "new_site"
+    },
+    {
+     "name": "20200514_100327",
+     "site": "Montpellier",
+     "rows": 126,
+     "split": "new_site"
+    },
+    {
+     "name": "20200515_145319",
+     "site": "Montpellier",
+     "rows": 410,
+     "split": "new_site"
+    },
+    {
+     "name": "20200602_154005",
+     "site": "garage",
+     "rows": 131,
+     "split": "new_site"
+    },
+    {
+     "name": "20200603_172529",
+     "site": "garage",
+     "rows": 883,
+     "split": "new_site"
+    },
+    {
+     "name": "20200610_095436",
+     "site": "garage",
+     "rows": 223,
+     "split": "new_site"
+    },
+    {
+     "name": "20200612_042640",
+     "site": "garage",
+     "rows": 70,
+     "split": "new_site"
+    },
+    {
+     "name": "20200613_122322",
+     "site": "garage",
+     "rows": 78,
+     "split": "new_site"
+    },
+    {
+     "name": "20200614_050204",
+     "site": "garage",
+     "rows": 125,
+     "split": "new_site"
+    },
+    {
+     "name": "20200616_094015",
+     "site": "garage",
+     "rows": 150,
+     "split": "new_site"
+    }
+   ]
+  },
+  "36": {
+   "all": {
+    "skill": {
+     "history": 0.029597209132242064,
+     "telemetry": 0.0001787977263655316,
+     "both": 0.02863453807065941,
+     "neither": -0.001695055964568759,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 1521.3173871128456,
+    "telemetry_over_history": {
+     "gain": -0.000962671061583318,
+     "ci_low": -0.028046318578610667,
+     "ci_high": 0.007479143304936238,
+     "se": 0.005987453936221211,
+     "p_one_sided": 0.7143214196450888,
+     "blocks": 128,
+     "n": 8398
+    },
+    "history_over_running_mean": {
+     "gain": 0.029597209132242577,
+     "ci_low": -0.037615794755686986,
+     "ci_high": 0.12340779528950244,
+     "se": 0.02402117662617379,
+     "p_one_sided": 0.1269682579355161,
+     "blocks": 128,
+     "n": 8398
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": 0.00017879772636537552,
+     "ci_low": -0.04533515631080603,
+     "ci_high": 0.011283797216627265,
+     "se": 0.010653050125154113,
+     "p_one_sided": 0.049237690577355664,
+     "blocks": 128,
+     "n": 8398
+    }
+   },
+   "same_site": {
+    "skill": {
+     "history": 0.046854368514067435,
+     "telemetry": -0.01919518087415706,
+     "both": 0.023486907064069973,
+     "neither": 0.022845693014564183,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 14.28634456327032,
+    "telemetry_over_history": {
+     "gain": -0.023367461449997767,
+     "ci_low": -0.13006206031356124,
+     "ci_high": 0.1042138902306242,
+     "se": 0.0495250159970478,
+     "p_one_sided": 0.6718320419895026,
+     "blocks": 51,
+     "n": 3559
+    },
+    "history_over_running_mean": {
+     "gain": 0.04685436851406754,
+     "ci_low": -0.12520588734942203,
+     "ci_high": 0.16773822034442407,
+     "se": 0.054604736300130345,
+     "p_one_sided": 0.1604598850287428,
+     "blocks": 51,
+     "n": 3559
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.01919518087415697,
+     "ci_low": -0.18768738136932228,
+     "ci_high": 0.16618887210727745,
+     "se": 0.0742582031378662,
+     "p_one_sided": 0.5928517870532367,
+     "blocks": 51,
+     "n": 3559
+    }
+   },
+   "new_site": {
+    "skill": {
+     "history": 0.0295965641611613,
+     "telemetry": 0.00017952181169311743,
+     "both": 0.028634730458818924,
+     "neither": -0.0016959731533734423,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2004.1113029073858,
+    "telemetry_over_history": {
+     "gain": -0.0009618337023429424,
+     "ci_low": -0.026776661119359883,
+     "ci_high": 0.005458479078235338,
+     "se": 0.0053221998882415945,
+     "p_one_sided": 0.7435641089727568,
+     "blocks": 77,
+     "n": 4839
+    },
+    "history_over_running_mean": {
+     "gain": 0.029596564161161746,
+     "ci_low": -0.05134112468799601,
+     "ci_high": 0.1284437088083383,
+     "se": 0.02553492063091802,
+     "p_one_sided": 0.1322169457635591,
+     "blocks": 77,
+     "n": 4839
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": 0.00017952181169339084,
+     "ci_low": -0.04737588757072207,
+     "ci_high": 0.009208084335391433,
+     "se": 0.010311544502268809,
+     "p_one_sided": 0.03624093976505874,
+     "blocks": 77,
+     "n": 4839
+    }
+   },
+   "first_6h_of_capture": {
+    "skill": {
+     "history": -0.0014542723704036309,
+     "telemetry": 0.00030439436332263536,
+     "both": -0.001383613639722281,
+     "neither": -0.0016493351800210831,
+     "running_mean": 0.0
+    },
+    "telemetry_over_history": {
+     "gain": 7.065873068109954e-05,
+     "ci_low": -0.03736278176537292,
+     "ci_high": 0.016373469382753317,
+     "se": 0.008207847025545488,
+     "p_one_sided": 0.12496875781054737,
+     "blocks": 23,
+     "n": 690
+    }
+   },
+   "outside_training_range": {
+    "atmospheric pressure": 0.5762086211002619,
+    "external temperature": 0.004048582995951417,
+    "sensor head temperature": 0.015479876160990712,
+    "vacuum chamber temperature": 0.011669445105977614,
+    "laser temperature": 0.3650869254584425,
+    "tiltmeter temperature": 0.021909978566325317,
+    "X tilt (mrad)": 0.0,
+    "Y tilt (mrad)": 0.016551559895213147,
+    "AP.cooler.AP_phi (rad)": 0.0053584186711121695,
+    "AP.cooler.AP_eta (rad)": 0.00714455822814956,
+    "AP.cooler_rep.AP_phi (rad)": 0.010954989283162658,
+    "AP.cooler_rep.AP_eta (rad)": 0.32388663967611336
+   },
+   "captures": [
+    {
+     "name": "20191209_100157",
+     "site": "Larzac",
+     "rows": 98,
+     "split": "train"
+    },
+    {
+     "name": "20191210_160638",
+     "site": "Larzac",
+     "rows": 61,
+     "split": "train"
+    },
+    {
+     "name": "20191212_170428",
+     "site": "Larzac",
+     "rows": 518,
+     "split": "train"
+    },
+    {
+     "name": "20191217_154756",
+     "site": "Larzac",
+     "rows": 2798,
+     "split": "train"
+    },
+    {
+     "name": "20200203_151548",
+     "site": "Larzac",
+     "rows": 2196,
+     "split": "train"
+    },
+    {
+     "name": "20200219_161813",
+     "site": "Larzac",
+     "rows": 815,
+     "split": "train"
+    },
+    {
+     "name": "20200225_170415",
+     "site": "Larzac",
+     "rows": 1194,
+     "split": "train"
+    },
+    {
+     "name": "20200305_115819",
+     "site": "Larzac",
+     "rows": 526,
+     "split": "train"
+    },
+    {
+     "name": "20200309_143244",
+     "site": "Larzac",
+     "rows": 241,
+     "split": "train"
+    },
+    {
+     "name": "20200311_142350",
+     "site": "Larzac",
+     "rows": 215,
+     "split": "train"
+    },
+    {
+     "name": "20200313_100024",
+     "site": "Larzac",
+     "rows": 979,
+     "split": "train"
+    },
+    {
+     "name": "20200320_143443",
+     "site": "Larzac",
+     "rows": 377,
+     "split": "same_site"
+    },
+    {
+     "name": "20200323_141055",
+     "site": "Larzac",
+     "rows": 212,
+     "split": "same_site"
+    },
+    {
+     "name": "20200325_090844",
+     "site": "Larzac",
+     "rows": 2970,
+     "split": "same_site"
+    },
+    {
+     "name": "20200420_091517",
+     "site": "Montpellier",
+     "rows": 419,
+     "split": "new_site"
+    },
+    {
+     "name": "20200423_152421",
+     "site": "Montpellier",
+     "rows": 535,
+     "split": "new_site"
+    },
+    {
+     "name": "20200427_170840",
+     "site": "Montpellier",
+     "rows": 94,
+     "split": "new_site"
+    },
+    {
+     "name": "20200428_163822",
+     "site": "Montpellier",
+     "rows": 248,
+     "split": "new_site"
+    },
+    {
+     "name": "20200430_174652",
+     "site": "Montpellier",
+     "rows": 481,
+     "split": "new_site"
+    },
+    {
+     "name": "20200504_103248",
+     "site": "Montpellier",
+     "rows": 116,
+     "split": "new_site"
+    },
+    {
+     "name": "20200505_141123",
+     "site": "Montpellier",
+     "rows": 114,
+     "split": "new_site"
+    },
+    {
+     "name": "20200506_165048",
+     "site": "Montpellier",
+     "rows": 102,
+     "split": "new_site"
+    },
+    {
+     "name": "20200507_173207",
+     "site": "Montpellier",
+     "rows": 384,
+     "split": "new_site"
+    },
+    {
+     "name": "20200510_174537",
+     "site": "Montpellier",
+     "rows": 192,
+     "split": "new_site"
+    },
+    {
+     "name": "20200512_094148",
+     "site": "Montpellier",
+     "rows": 228,
+     "split": "new_site"
+    },
+    {
+     "name": "20200514_100327",
+     "site": "Montpellier",
+     "rows": 96,
+     "split": "new_site"
+    },
+    {
+     "name": "20200515_145319",
+     "site": "Montpellier",
+     "rows": 380,
+     "split": "new_site"
+    },
+    {
+     "name": "20200602_154005",
+     "site": "garage",
+     "rows": 101,
+     "split": "new_site"
+    },
+    {
+     "name": "20200603_172529",
+     "site": "garage",
+     "rows": 853,
+     "split": "new_site"
+    },
+    {
+     "name": "20200610_095436",
+     "site": "garage",
+     "rows": 193,
+     "split": "new_site"
+    },
+    {
+     "name": "20200612_042640",
+     "site": "garage",
+     "rows": 40,
+     "split": "new_site"
+    },
+    {
+     "name": "20200613_122322",
+     "site": "garage",
+     "rows": 48,
+     "split": "new_site"
+    },
+    {
+     "name": "20200614_050204",
+     "site": "garage",
+     "rows": 95,
+     "split": "new_site"
+    },
+    {
+     "name": "20200616_094015",
+     "site": "garage",
+     "rows": 120,
+     "split": "new_site"
+    }
+   ]
+  }
+ },
+ "primary": {
+  "H5_calibration_drift": {
+   "gain": 0.003519850231847778,
+   "ci_low": -0.00847981968257426,
+   "ci_high": 0.0035221051457396376,
+   "se": 0.0035320843406954515,
+   "p_one_sided": 0.00024993751562109475,
+   "blocks": 137,
+   "n": 9088,
+   "mme": 0.05
+  }
+ },
+ "other_learners": {
+  "trees": {
+   "all": {
+    "skill": {
+     "history": 0.006379699374365777,
+     "telemetry": -0.00023756707403443933,
+     "both": 0.005885146153096321,
+     "neither": -5.765591475404008e-05,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2058.4748664107246,
+    "telemetry_over_history": {
+     "gain": -0.0004945532212693694,
+     "ci_low": -0.0004991957563903865,
+     "ci_high": 0.020195436792606696,
+     "se": 0.007421435245190101,
+     "p_one_sided": 1.0,
+     "blocks": 137,
+     "n": 9088
+    },
+    "history_over_running_mean": {
+     "gain": 0.006379699374366472,
+     "ci_low": 0.0063448099046898195,
+     "ci_high": 0.19625762999822097,
+     "se": 0.053369864163793586,
+     "p_one_sided": 0.37265683579105224,
+     "blocks": 137,
+     "n": 9088
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.0002375670740337749,
+     "ci_low": -0.7198386129495045,
+     "ci_high": -0.000134892346061815,
+     "se": 0.1804863671050214,
+     "p_one_sided": 0.6238440389902524,
+     "blocks": 137,
+     "n": 9088
+    }
+   },
+   "same_site": {
+    "skill": {
+     "history": 0.09348294613553565,
+     "telemetry": -0.9048904495856864,
+     "both": 0.10634986816206826,
+     "neither": -0.0025708165310804887,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 20.64006224538954,
+    "telemetry_over_history": {
+     "gain": 0.012866922026532461,
+     "ci_low": -0.006563707836387606,
+     "ci_high": 0.04280378935209002,
+     "se": 0.009855603151550613,
+     "p_one_sided": 0.11272181954511372,
+     "blocks": 52,
+     "n": 3649
+    },
+    "history_over_running_mean": {
+     "gain": 0.09348294613553565,
+     "ci_low": -0.005347424302674262,
+     "ci_high": 0.18255366807566623,
+     "se": 0.03657613868724447,
+     "p_one_sided": 0.0034991252186953262,
+     "blocks": 52,
+     "n": 3649
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.9048904495856863,
+     "ci_low": -3.6112471947221803,
+     "ci_high": 0.028865746820683852,
+     "se": 0.7333157472154351,
+     "p_one_sided": 0.8962759310172457,
+     "blocks": 52,
+     "n": 3649
+    }
+   },
+   "new_site": {
+    "skill": {
+     "history": 0.0063761830551954946,
+     "telemetry": -0.00020104664119058313,
+     "both": 0.0058810904371372485,
+     "neither": -5.7554459581998785e-05,
+     "running_mean": 0.0
+    },
+    "rmse_running_mean_nm_s2": 2660.7951026276583,
+    "telemetry_over_history": {
+     "gain": -0.0004950926180578429,
+     "ci_low": -0.0004992637154026936,
+     "ci_high": 0.02053821368804372,
+     "se": 0.007502048537262178,
+     "p_one_sided": 1.0,
+     "blocks": 85,
+     "n": 5439
+    },
+    "history_over_running_mean": {
+     "gain": 0.006376183055195457,
+     "ci_low": 0.006326152728133542,
+     "ci_high": 0.21051431280250263,
+     "se": 0.054790254020104526,
+     "p_one_sided": 0.3639090227443139,
+     "blocks": 85,
+     "n": 5439
+    },
+    "telemetry_alone_over_running_mean": {
+     "gain": -0.000201046641190709,
+     "ci_low": -0.5447781566790407,
+     "ci_high": -0.0001268651480368359,
+     "se": 0.14285099617200608,
+     "p_one_sided": 0.6293426643339165,
+     "blocks": 85,
+     "n": 5439
+    }
+   }
+  }
+ }
+}

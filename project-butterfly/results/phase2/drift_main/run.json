@@ -1,0 +1,127 @@
+{
+ "name": "phase2/drift_main",
+ "label": "REAL DATA: absolute atom gravimeter",
+ "config": {
+  "seed": 20270101,
+  "alpha": 0.01,
+  "n_boot": 4000,
+  "superposition": {
+   "mme": 0.05,
+   "block": 20,
+   "learner": "trees",
+   "other_learners": [
+    "ridge",
+    "hgb"
+   ],
+   "n_sham": 3,
+   "early_ms": 100,
+   "leads_ms": [
+    0,
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "cold_n": [
+    10,
+    20,
+    40,
+    80,
+    120
+   ],
+   "cold_horizon": 80,
+   "cold_ridge": 5.0
+  },
+  "shock": {
+   "mme": 0.01,
+   "train_frac": 0.7,
+   "gap": 10,
+   "train_every": 5,
+   "test_every": 2,
+   "shot_stride": 8,
+   "phase_bins": 250,
+   "first_shot": 330,
+   "false_alarms_per_s": 0.1
+  },
+  "drift": {
+   "mme": 0.05,
+   "train_until": "20200320",
+   "horizons": [
+    1,
+    6,
+    36
+   ],
+   "primary_horizon": 6,
+   "learner": "ridge",
+   "other_learners": [
+    "trees"
+   ],
+   "n_sham": 3,
+   "block": 72
+  },
+  "pairs": {
+   "mme": 0.1,
+   "n_perm": 200,
+   "calibration_worlds": 200
+  },
+  "mismatch": {
+   "mme": 0.05,
+   "distances": [
+    3,
+    5
+   ],
+   "replicates": 20,
+   "window": 8000,
+   "checkpoints": [
+    0,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+   ],
+   "primary_checkpoint": 4000,
+   "primary_distance": 5,
+   "test_shots": 60000,
+   "reference_shots": 200000
+  },
+  "regimes": {
+   "reps": 12,
+   "n": 20000
+  }
+ },
+ "datasets": {
+  "cooke2020": {
+   "doi": "10.5281/zenodo.4279110",
+   "license": "CC-BY-4.0",
+   "md5": "see configs/checksums_phase2.json",
+   "authentic": true
+  }
+ },
+ "git_commit": "d60da37b114adb58e9be156d4c8dc49cbe719ef0",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 79.94,
+ "peak_rss_mb": 759.5,
+ "warnings": [],
+ "failure": null
+}
