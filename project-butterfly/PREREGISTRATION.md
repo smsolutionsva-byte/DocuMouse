@@ -123,4 +123,34 @@ Everything not listed above. It will be labelled exploratory and cannot change a
 
 ---
 ## Deviations log
-*(empty at freeze)*
+Everything below was written after the freeze commit `64ffa1a`. No frozen text above was changed.
+
+**Before any qubit outcome was used for prediction**
+
+1. *Label orientation.* The PCA sign in our G/E/F classifier mirrored Q0 relative to the authors' stored data (P_E 1.12 % against the
+   published 1.34 %). The published-number reproduction caught it. Fixed, with a regression test.
+
+**After results had been seen**
+
+2. *NC3 failed.* Refitted with a 1.1x period, telemetry alone still scored about 13 % skill (limit: 0.1 %), and P1 and P2 both
+   rejected. We found two design faults and no leak:
+   - A scored record covers only 3.6 pulse-tube cycles, so a clock that is 10 % wrong still orders shots by true phase (coherence 0.82).
+     With offsets permuted, skill is zero at every period tested (`results/environmental/clock`).
+   - The implementation gave the wrong period to the qubit-only tracker as well, which weakened the baseline and inflated P1 and P2.
+
+   NC3 stays recorded as a **failed control**. Two post hoc runs replace it, both with the history side intact: **NC3b**, a periodic
+   sensor with random phase (what NC3 was meant to test), and **NC3c**, true offsets read with the 10 % wrong clock (diagnostic).
+   Being post hoc, they explain the failure but do not turn NC3 into a pass.
+3. *S7 loader.* The first run skipped the 32,768-bit "Type 3" files, so only 27 of the 36 registered groups were tested. The first 8,192 bits of
+   each file are now used. This change was made after seeing the 27-group result.
+4. *S7 follow-ups* on the two groups that rejected (faulty-file removal, within-group correlation) are post hoc.
+
+**Implementation details that differ from, or were not fixed by, the text**
+
+5. S1: upper band edge 4,900 Hz (not 5,000, the Nyquist limit after decimation); phase-conditional means use 60 bins; the comparator gets the same free
+   intercept; training sequences start at index 30 so that none is close to the ten test sequences.
+6. S7: a 2 % gap separates training and test files; there is no validation set because only one model is fitted.
+7. S3 uses all shots of the test sequences, not only those after shot 1,500.
+8. NC4 and the S4 cross-recording test use a single threshold on the stored I quadrature in place of the G/E/F mixture, because no
+   preparation files exist for those recordings.
+9. S4-S6 have no single p-value, so they are treated as descriptive and are not in the Benjamini-Hochberg family (S1, S2 x2, S3, S7 x36).

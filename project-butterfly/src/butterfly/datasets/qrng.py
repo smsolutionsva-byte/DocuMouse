@@ -1,4 +1,7 @@
-"""IBM QRNG bit files (Root & Becker 2023): (group, algorithm) -> uint8 array (n_files, 8192)."""
+"""IBM QRNG bit files (Root & Becker 2023): (group, algorithm) -> uint8 array (n_files, 8192).
+
+Type 3 files hold 32,768 bits; the first 8,192 are used so that every group has equal statistical power.
+"""
 from __future__ import annotations
 
 import re
@@ -25,8 +28,8 @@ def load(n_files: int = 128) -> dict:
             rows = []
             for k in sorted(files)[:n_files]:
                 b = np.frombuffer(z.read(files[k]).strip(), np.uint8) - 48
-                if len(b) == 8192 and b.max() <= 1:
-                    rows.append(b)
+                if len(b) >= 8192 and b.max() <= 1:
+                    rows.append(b[:8192])
             if len(rows) >= 64:
                 out[key] = np.stack(rows)
     return out

@@ -44,11 +44,11 @@ def history(y, tracked, t):
 N_RATE = 4  # number of leading readouts that are probabilities
 
 
-def readout_profiles(profiles, joint_profile, w):
+def readout_profiles(profiles, joint_profile, w, period=PERIOD_MS):
     """Functions of phase offered to *both* sides: exactly (telemetry) or as posterior means (qubit-only)."""
     nb = profiles.shape[1]
     ang = 2 * np.pi * (np.arange(nb) + 0.5) / nb
-    return np.stack([profiles[0], profiles[1], joint_profile, window_profile(joint_profile, w)] +
+    return np.stack([profiles[0], profiles[1], joint_profile, window_profile(joint_profile, w, period)] +
                     [g(k * ang) for k in (1, 2, 3) for g in (np.sin, np.cos)])
 
 

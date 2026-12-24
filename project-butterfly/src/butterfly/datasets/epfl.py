@@ -21,6 +21,16 @@ def raw_dir() -> Path:
     return data_dir() / "raw" / "epfl_kono2024" / "Zenodo"
 
 
+def orientation(g, e, f):
+    """Axis signs that put G at lower I than E and F at higher Q than G, as in the authors' stored data.
+
+    PCA axes have arbitrary sign and scikit-learn's convention has changed between versions. Without this step
+    the classifier is mirrored relative to the stored quadratures (it was for Q0 until reproduction caught it).
+    """
+    return np.array([1.0 if g[:, 0].mean() < e[:, 0].mean() else -1.0,
+                     1.0 if f[:, 1].mean() > g[:, 1].mean() else -1.0])
+
+
 def classifiers(ref_dir: Path):
     """PCA + 3-component Gaussian mixture trained only on the separate G/E/F preparation files."""
     from sklearn.decomposition import PCA
@@ -30,10 +40,12 @@ def classifiers(ref_dir: Path):
     for i in range(2):
         xy = lambda c: np.stack([c.real, c.imag], 1)  # noqa: E731
         pca = PCA(2).fit(np.vstack([xy(refs[0][i]), xy(refs[1][i])]))
-        train = np.vstack([pca.transform(xy(r[i])) / NORMS[i] for r in refs])
-        gm = GaussianMixture(3, covariance_type="full", means_init=MEANS_INIT[i], random_state=0).fit(train)
+        parts = [pca.transform(xy(r[i])) / NORMS[i] for r in refs]
+        sign = orientation(*parts)
+        gm = GaussianMixture(3, covariance_type="full", means_init=MEANS_INIT[i], random_state=0)
+        gm.fit(np.vstack(parts) * sign)
         gm.weights_ = np.full(3, 1 / 3)
-        out.append((pca, gm))
+        out.append((sign, gm))
     return out
 
 

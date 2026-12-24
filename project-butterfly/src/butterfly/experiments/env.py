@@ -37,9 +37,9 @@ def split(n_seq, cfg):
     return {"train": np.arange(0, a - g), "val": np.arange(a, b - g), "test": np.arange(b, n_seq)}
 
 
-def _dataset(y, off, tracked, read, nb, t, target):
+def _dataset(y, tracked, read, bins, t, target):
     H = history(y, tracked, t)
-    P = telemetry(read, phase_bins(off, y.shape[2], nb), t)
+    P = telemetry(read, bins, t)
     Xh, nh = stack(H)
     Xp, np_ = stack(P)
     return Xh, Xp, nh, np_, target.reshape(-1)
@@ -58,11 +58,15 @@ def window_target(y, t, w):
 
 
 def run_tasks(y, off, cfg, seed=0, log=print):
-    """Fit on train, choose models on validation, score once on test. Returns metrics and per-sequence losses."""
+    """Fit on train, choose models on validation, score once on test. Returns metrics and per-sequence losses.
+
+    cfg["period"] changes the assumed period of *both* sides (preregistered NC3). cfg["telemetry_period"] and
+    cfg["telemetry_offset"] replace only what the telemetry side sees and leave the qubit history model intact.
+    """
     ns, nt = y.shape[1:]
     sp = split(ns, cfg)
-    nb = cfg["phase_bins"]
-    bins = phase_bins(off, nt, nb)
+    nb, period = cfg["phase_bins"], cfg.get("period", PERIOD_MS)
+    bins = phase_bins(off, nt, nb, period)
     tr, va, te = sp["train"], sp["val"], sp["test"]
     fit_tr = tr[:: cfg["train_stride"]]
     prof = np.stack([fit_profile(y[q][tr], bins[tr], nb) for q in (0, 1)])
@@ -72,8 +76,15 @@ def run_tasks(y, off, cfg, seed=0, log=print):
     grid2 = np.arange(t0, nt - w + 1, w)
     joint = y[0] & y[1]
     jprof = fit_profile(joint[tr], bins[tr], nb)
-    read = readout_profiles(prof, jprof, w)
-    trk = {k: track_phase(y[:, ix], prof, read) for k, ix in (("train", fit_tr), ("val", va), ("test", te))}
+    read = readout_profiles(prof, jprof, w, period)
+    # telemetry side: identical to the above unless a control swaps the sensor
+    t_bins, t_read = bins, read
+    if "telemetry_period" in cfg or "telemetry_offset" in cfg:
+        t_per = cfg.get("telemetry_period", period)
+        t_bins = phase_bins(cfg.get("telemetry_offset", off), nt, nb, t_per)
+        t_read = readout_profiles(np.stack([fit_profile(y[q][tr], t_bins[tr], nb) for q in (0, 1)]),
+                                  fit_profile(joint[tr], t_bins[tr], nb), w, t_per)
+    trk = {k: track_phase(y[:, ix], prof, read, period) for k, ix in (("train", fit_tr), ("val", va), ("test", te))}
     idx = {"train": fit_tr, "val": va, "test": te}
     log("phase tracker done")
 
@@ -81,7 +92,7 @@ def run_tasks(y, off, cfg, seed=0, log=print):
     tasks = [("A1_q0", grid1, lambda ix: y[0][ix][:, grid1]), ("A1_q1", grid1, lambda ix: y[1][ix][:, grid1]),
              ("A2_joint", grid2, lambda ix: window_target(y[:, ix], grid2, w))]
     for name, grid, target in tasks:
-        d = {k: _dataset(y[:, ix], off[ix], trk[k], read, nb, grid, target(ix)) for k, ix in idx.items()}
+        d = {k: _dataset(y[:, ix], trk[k], t_read, t_bins[ix], grid, target(ix)) for k, ix in idx.items()}
         base = float(target(tr).mean())
         yv, yt = d["val"][4], d["test"][4]
         q = {"A1_q0": 0, "A1_q1": 1}.get(name)
@@ -89,7 +100,7 @@ def run_tasks(y, off, cfg, seed=0, log=print):
 
         def physical(ix):
             """Known model: independent shots whose rate depends on vibration phase only."""
-            return read[ro][phase_bins(off[ix], nt, nb)[:, grid]].ravel()
+            return t_read[ro][t_bins[ix][:, grid]].ravel()
         preds = {"constant": {"val": np.full(len(yv), base), "test": np.full(len(yt), base)},
                  "physical_phase_model": {"val": physical(va), "test": physical(te)}}
         preds["qubit_only_tracker"] = {k: np.clip(trk[k][ro][:, grid].ravel(), 1e-6, 1 - 1e-6) for k in ("val", "test")}
@@ -112,7 +123,7 @@ def run_tasks(y, off, cfg, seed=0, log=print):
         losses[name] = {"per_seq": per, "best": best, "n": np.full(len(te), len(grid))}
         keep[name] = {f: preds[b]["test"].astype(np.float32) for f, b in best.items()} | {"y": yt}
     return {"results": results, "losses": losses, "split": {k: [int(v[0]), int(v[-1])] for k, v in sp.items()},
-            "profiles": prof, "readouts": read, "pred": keep, "tracked_test": trk["test"], "idx": sp}
+            "profiles": prof, "readouts": read, "pred": keep, "tracked_test": trk["test"][:2], "idx": sp}
 
 
 def contrast(losses, tasks, worse, better, cfg, seed=0):
@@ -124,6 +135,7 @@ def contrast(losses, tasks, worse, better, cfg, seed=0):
     c = sum(losses[t]["per_seq"]["constant"] for t in tasks)
     r["relative_to_constant"] = float(d.sum() / c.sum())
     r["relative_ci_low"] = float(r["ci_low"] * n.sum() / c.sum())
+    r["relative_ci_high"] = float(r["ci_high"] * n.sum() / c.sum())
     return r
 
 
@@ -135,8 +147,7 @@ def primary(losses, cfg):
         v["p_holm"] = float(a)
         sig = a <= cfg["alpha"] and v["ci_low"] > 0
         v["verdict"] = ("reject H0 (meaningful)" if sig and v["relative_ci_low"] >= cfg["mme"] else
-                        "reject H0 (below meaningful effect)" if sig and v["ci_high"] / (v["estimate"] or 1) *
-                        v["relative_to_constant"] < cfg["mme"] else
+                        "reject H0 (below meaningful effect)" if sig and v["relative_ci_high"] < cfg["mme"] else
                         "reject H0 (size inconclusive)" if sig else "do not reject H0")
     return p
 
@@ -159,6 +170,15 @@ def autocorrelation(y, max_lag=2000, step=1):
     f = np.fft.rfft(x, 2 * n, axis=1)
     ac = np.fft.irfft(np.abs(f) ** 2, axis=1)[:, :max_lag].sum(0) / (len(x) * (n - np.arange(max_lag)))
     return (ac / ac[0])[::step]
+
+
+def config(profile="standard"):
+    import yaml
+
+    from ..runinfo import ROOT
+    c = yaml.safe_load((ROOT / "configs/environmental.yaml").read_text())
+    return {**{k: v for k, v in c.items() if k not in ("profiles", "split")}, **c["split"], **c["profiles"][profile],
+            "profile": profile}
 
 
 __all__ = ["synthetic", "run_tasks", "primary", "contrast", "cross_qubit", "autocorrelation", "h2"]

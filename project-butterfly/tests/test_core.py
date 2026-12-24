@@ -3,7 +3,7 @@ import pickle
 import numpy as np
 import pytest
 
-from butterfly.datasets.epfl import MAX_SHIFT_MS, SafeUnpickler, recover_offsets
+from butterfly.datasets.epfl import MAX_SHIFT_MS, SafeUnpickler, orientation, recover_offsets
 from butterfly.experiments.env import autocorrelation, cross_qubit, split, synthetic, window_target
 from butterfly.predictors.features import history, readout_profiles
 from butterfly.statistics.inference import benjamini_hochberg, block_bootstrap_mean, holm, wilson
@@ -132,3 +132,22 @@ def test_unpickler_blocks_code_execution(tmp_path):
     f.write_bytes(pickle.dumps(Evil()))
     with pytest.raises(pickle.UnpicklingError), open(f, "rb") as h:
         SafeUnpickler(h).load()
+
+
+def test_orientation_undoes_arbitrary_pca_signs():
+    g, e, f = (np.array([m]) for m in ([-4., -1.], [3., -1.], [3.5, 3.]))
+    for flip in ([1, 1], [-1, 1], [1, -1], [-1, -1]):
+        sg = orientation(g * flip, e * flip, f * flip)
+        assert np.array_equal(g * flip * sg, g)
+
+
+def test_unrelated_sensor_control_leaves_history_untouched():
+    """Swapping only the telemetry side must not change any qubit-only prediction."""
+    from butterfly.experiments import env
+    y, off = env.synthetic(60, 2500, seed=3)
+    cfg = env.config("smoke") | {"gap": 2, "block": 3, "train_stride": 1}
+    a = env.run_tasks(y, off, cfg, 0, lambda *_: None)["results"]["A1_q0"]["test"]
+    o = np.random.default_rng(0).uniform(0, 700, len(off))
+    b = env.run_tasks(y, off, cfg | {"telemetry_offset": o}, 0, lambda *_: None)["results"]["A1_q0"]["test"]
+    assert a["history:logistic"]["log_loss_bits"] == b["history:logistic"]["log_loss_bits"]
+    assert a["physical_phase_model"]["skill"] > .05 > b["physical_phase_model"]["skill"]

@@ -1,0 +1,172 @@
+"""Command line entry point: `butterfly --help`."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+
+import numpy as np
+
+from .datasets.registry import REGISTRY
+from .runinfo import ROOT, data_dir, dump_json, file_md5, run
+
+T0 = time.time()
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
+
+
+def _ds(*names):
+    return {n: {k: REGISTRY[n].get(k) for k in ("doi", "license", "md5", "authentic")} for n in names}
+
+
+def cmd_data(a):
+    if a.action == "list":
+        for k, v in REGISTRY.items():
+            print(f"\n{k}")
+            print(json.dumps(v, indent=2))
+    elif a.action == "fetch":
+        from .datasets import fetch
+        fetch.fetch_epfl(log=log)
+        fetch.fetch_qrng(log=log)
+    elif a.action == "verify":
+        base, ok = data_dir() / "raw", True
+        lock = json.loads((ROOT / "configs/checksums.json").read_text())
+        for f, md5 in lock.items():
+            good = (base / f).exists() and file_md5(base / f) == md5
+            ok &= good
+            print("ok " if good else "BAD", f)
+        sys.exit(0 if ok else 1)
+    elif a.action == "lock":
+        base = data_dir() / "raw"
+        dump_json({p.relative_to(base).as_posix(): file_md5(p) for p in sorted(base.rglob("*")) if p.is_file()},
+                  ROOT / "configs/checksums.json")
+    elif a.action == "ingest":
+        from .datasets.epfl import ingest
+        ingest(log)
+
+
+def cmd_reproduce(a):
+    from .experiments.reproduce import reproduce
+    with run("reproduction", {}, _ds("epfl_kono2024"), "REPRODUCED PRIOR RESEARCH (real hardware data)") as r:
+        r.metrics = reproduce()
+
+
+def _env_data(a, cfg):
+    from .experiments import env
+    if a.synthetic:
+        y, off = env.synthetic(cfg["n_seq"] if cfg["n_seq"] < 1000 else 600, seed=cfg["seed"], coupled=a.synthetic != "null")
+        return y, off, "SYNTHETIC"
+    from .datasets.epfl import load
+    s, off = load()
+    y = (s > 0).astype(np.uint8)
+    if cfg["n_seq"] < len(off):  # smoke profile: evenly spaced sequences, chronological order kept
+        ix = np.linspace(0, len(off) - 1, cfg["n_seq"]).astype(int)
+        y, off = y[:, ix], off[ix]
+    return y, off, "REAL HARDWARE DATA (EPFL run 751)"
+
+
+def cmd_environmental(a):
+    from .experiments import env, env_secondary as sec
+    cfg = env.config(a.profile)
+    if cfg["n_seq"] < 1000:
+        cfg["gap"], cfg["block"] = 2, 3
+    y, off, label = _env_data(a, cfg)
+    name = "environmental" + (f"_synthetic_{a.synthetic}" if a.synthetic else "") + ("" if a.profile == "standard" else f"_{a.profile}")
+    parts = a.part.split(",") if a.part != "all" else ["main", "light", "nc1", "nc3", "nc3b", "nc3c", "clock", "s1", "sessions", "exploratory"]
+    if a.synthetic:
+        parts = [p for p in parts if p in ("main", "light")]
+    for part in parts:
+        with run(f"{name}/{part}", cfg, _ds("epfl_kono2024") if not a.synthetic else {}, label) as r:
+            if part == "main":
+                m = env.run_tasks(y, off, cfg, cfg["seed"], log)
+                r.metrics = {"split": m["split"], "tasks": m["results"], "primary": env.primary(m["losses"], cfg)}
+                r.metrics["S2_history_beyond_telemetry"] = {
+                    "A1": env.contrast(m["losses"], ["A1_q0", "A1_q1"], "telemetry", "combined", cfg),
+                    "A2": env.contrast(m["losses"], ["A2_joint"], "telemetry", "combined", cfg)}
+                r.metrics["telemetry_vs_history"] = {
+                    "A1": env.contrast(m["losses"], ["A1_q0", "A1_q1"], "history", "telemetry", cfg),
+                    "A2": env.contrast(m["losses"], ["A2_joint"], "history", "telemetry", cfg)}
+                np.savez_compressed(r.dir / "per_sequence_losses.npz", **{
+                    f"{t}|{k}": v for t, d in m["losses"].items() for k, v in d["per_seq"].items()})
+            elif part == "light":
+                r.metrics = sec.light(y, off, cfg, cfg["n_perm"])
+            elif part == "nc1":
+                r.metrics = sec.nc1_permuted(y, off, cfg, log)
+            elif part == "nc3":
+                r.metrics = sec.nc3_wrong_period(y, off, cfg, log)
+            elif part == "nc3b":
+                r.meta["label"] += " - POST HOC control"
+                r.metrics = sec.nc3b_unrelated_sensor(y, off, cfg, log)
+            elif part == "nc3c":
+                r.meta["label"] += " - POST HOC diagnostic"
+                r.metrics = sec.nc3c_wrong_period_telemetry_only(y, off, cfg, log)
+            elif part == "clock":
+                r.meta["label"] += " - POST HOC diagnostic"
+                r.metrics = sec.clock_coherence(y, off, cfg)
+            elif part == "s1":
+                r.metrics = sec.s1_waveform(y, off, cfg)
+            elif part == "sessions":
+                r.metrics = {"NC4": sec.nc4_pulse_tube_off(cfg), "S4_other_session": sec.s4_other_session(y, off, cfg)}
+            elif part == "exploratory":
+                from .experiments import env_exploratory
+                r.meta["label"] += " - EXPLORATORY, post hoc"
+                r.metrics = env_exploratory.analyse(y, off, cfg)
+        log(f"{name}/{part} done")
+
+
+def cmd_corruption(a):
+    from .experiments.run_corruption import run_all
+    run_all(a.profile, a.part, log)
+
+
+def cmd_qrng(a):
+    from .experiments.qrng import analyse
+    with run("qrng", {"seed": 7}, _ds("ibm_qrng_root2023"), "REAL HARDWARE BITS (no telemetry) + software PRNG controls") as r:
+        r.metrics = analyse(log)
+
+
+def cmd_report(a):
+    from .reporting import figures, tables
+    figures.build(log)
+    tables.build(log)
+
+
+def cmd_check(a):
+    """Re-run the seeded smoke profile twice and compare metrics bit for bit."""
+    from .experiments import env
+    cfg = env.config("smoke") | {"gap": 2, "block": 3}
+    y, off = env.synthetic(60, 2500, seed=1)
+    a_, b_ = (json.dumps(env.primary(env.run_tasks(y, off, cfg | {"train_stride": 1}, 0, lambda *_: None)["losses"], cfg),
+                         default=float) for _ in range(2))
+    print("deterministic" if a_ == b_ else "NOT deterministic")
+    sys.exit(0 if a_ == b_ else 1)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="butterfly", description=__doc__)
+    s = p.add_subparsers(required=True)
+    q = s.add_parser("data", help="inspect, download, verify and ingest datasets")
+    q.add_argument("action", choices=["list", "fetch", "verify", "ingest", "lock"])
+    q.set_defaults(f=cmd_data)
+    s.add_parser("reproduce", help="reproduce published EPFL numbers").set_defaults(f=cmd_reproduce)
+    q = s.add_parser("environmental", help="Experiment A: baselines, telemetry models, controls")
+    q.add_argument("--profile", default="standard", choices=["smoke", "standard", "extended"])
+    q.add_argument("--part", default="all", help="comma list of main,light,nc1,nc3,nc3b,nc3c,clock,s1,sessions,exploratory")
+    q.add_argument("--synthetic", choices=["coupled", "null"], help="use labelled synthetic data instead")
+    q.set_defaults(f=cmd_environmental)
+    q = s.add_parser("corruption", help="Experiment B: synthetic noise laboratory")
+    q.add_argument("--profile", default="standard", choices=["smoke", "standard", "extended"])
+    q.add_argument("--part", default="all", help="comma list of b1,b2,b3,codes,bridge")
+    q.set_defaults(f=cmd_corruption)
+    s.add_parser("qrng", help="S7: history-only predictability of IBM QRNG bits").set_defaults(f=cmd_qrng)
+    s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
+    s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)
+    a = p.parse_args(argv)
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()
