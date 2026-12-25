@@ -38,6 +38,11 @@ An audit in the role of an outside reviewer withdrew one earlier statement ("at 
 further experiments on existing data were run. The phase ends with a laboratory protocol. Start with [REPORT_PHASE4.md](REPORT_PHASE4.md),
 the [audit](INDEPENDENT_AUDIT.md) or the [research summary](RESEARCH_SUMMARY.md).
 
+## Phase 5
+
+Instead of looking for a sensor, this phase asked what trace any sensor's target would leave in the outcomes. It found that slow sensors could add at most about 1.5 % on this chip, and it found strong signs of an unmeasured qubit: the size of
+its influence on two recorded neighbours matches IBM's published couplings on data held back for the test. The direction of that influence does not match, and this is unresolved. Read [REPORT_PHASE5.md](REPORT_PHASE5.md), the [preregistration](PREREGISTRATION_PHASE5.md) and the [experiment ledger](EXPERIMENT_LEDGER.md).
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.

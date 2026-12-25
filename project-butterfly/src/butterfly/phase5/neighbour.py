@@ -8,7 +8,8 @@ where fa, fb are the two shifts and const allows for errors that do not depend o
 strengths follow from linear least squares, so the map needs no starting guess.
 
 Published values for ibmq_lima come from IBM's snapshot in qiskit-ibm-runtime (2021-03-15). The dataset's authors name the device
-(arXiv:2505.23622), and the frequencies in the dataset's metadata agree with the snapshot."""
+(arXiv:2505.23622), and the snapshot's frequencies agree with the dataset's metadata.json within 0.3 MHz. Frequencies of 0 and 2 below are
+the dataset's; qubit 1 and the couplings are the snapshot's."""
 from __future__ import annotations
 
 import numpy as np
@@ -48,8 +49,9 @@ def _during(w, G):
 
 
 def basis(fa, fb, life):
-    """Three patterns (signal*signal, slope*slope, slope*signal, signal*slope) x idle time. fa, fb > 0: excited neighbour raises the
-    frequency. The minus sign converts to the phase convention of shots.table, where the prepared state is read as outcome 1 along Y."""
+    """Three patterns (signal*signal, slope*slope, slope*signal, signal*slope) x idle time. The minus sign was set after windows 1
+    and 2 had been seen, so that the data's preferred shifts are positive. It is NOT derived: with the paper's Eq. (3), and with the textbook
+    circuit, fa, fb > 0 here means that the excited neighbour LOWERS the measured frequency. See sign_check and REPORT_PHASE5.md."""
     a, b, G = -2e-3 * np.pi * fa, -2e-3 * np.pi * fb, 1 / life
     out = []
     for h in (_first, _during):
@@ -109,7 +111,8 @@ def analyse(c, cal, win, pool, ses):
     """The full map for one window (or a list of windows pooled), bootstrap errors, and the frozen prediction."""
     r = [np.array([x[0] for x in pool(P.patterns, [(s, c, cal, w) for s in ses])]) for w in win]
     r = np.sum(r, 0)
-    life, pub, out = LIMA["T1_us_of_1"], published(), {"windows": list(win), "published_shift_kHz": list(pub), "lifetime_us": life}
+    life, pub = LIMA["T1_us_of_1"], published()
+    out = {"windows": list(win), "published_shift_kHz": list(pub), "lifetime_us": life}
     grid = np.arange(-200, 201, 4.)
     for k, (i, j) in enumerate(P.PAIRS):
         T = r[:, k].sum(0)
@@ -174,4 +177,41 @@ def validate(c, cal, pool):
         a, b = np.unravel_index(R.argmax(), R.shape)
         out[n] = {"map_peak_kHz": [float(grid[a]), float(grid[b])], "chi2_at_peak": float(R[a, b]), "chi2_constant_only": strengths(T, 1e-6, 1e-6, 83.)[0],
                   "strengths_at_peak": strengths(T, grid[a], grid[b], 83.)[1].tolist()}
+    return out
+
+
+def checks(c, cal, pool, ses):
+    """After F3: is the order of the two shifts determined, does shared phase noise survive next to the neighbour, and is the method unbiased?"""
+    T = np.sum([x[0][0] for w in "123" for x in pool(P.patterns, [(s, c, cal, w) for s in ses])], 0)
+    life, pub = LIMA["T1_us_of_1"], published()
+    ph = np.zeros((1, 4, 33))
+    k = np.sqrt(cal["Tphi_us"]["0"] * cal["Tphi_us"]["2"])
+    ph[0, 1] = 2 * t / k                                                       # shared share of the dephasing, as in T4
+    A = T[:16].reshape(4, 4, 33)
+    out = {}
+    for n, X in (("shared phase noise alone", ph), ("neighbour and shared phase noise", np.concatenate([basis(*pub, life), ph]))):
+        M, v = np.einsum("pit,ijt,qjt->pq", X, A, X), (X * T[16:]).sum((1, 2))
+        s, C = np.linalg.solve(M, v), np.linalg.inv(M)
+        out[n] = {"chi2": float(s @ v), "shared_share": float(s[-1]), "se": float(C[-1, -1] ** .5)}
+    out["chi2_published"], out["chi2_published_swapped"], out["chi2_published_sign_reversed"] = (strengths(T, a, b, life)[0] for a, b in (pub, pub[::-1], (-pub[0], -pub[1])))
+    r = []
+    for seed in range(100, 108):
+        S1 = np.sum(pool(simulate, [(*pub, .0014, .00033, life, 15000, cal["theta"]["0"], cal["theta"]["2"], [seed, s]) for s in range(28)]), 0)
+        r.append(list(map(float, peak(S1, life, (43, 49), 12))))
+    out["SYNTHETIC_recovery"] = {"planted": list(pub), "sweeps_per_run": 420000, "found": r, "mean": np.mean(r, 0).tolist(), "sd": np.std(r, 0, ddof=1).tolist()}
+    return out
+
+
+def sign_check(c, cal, pool, ses):
+    """Can any lifetime rescue the predicted sign? In this module's convention, positive shifts are the ones the data prefer; negative ones
+    raise the qubit frequency when the paper's Eq. (3) is taken literally, and that is what the published couplings predict."""
+    T = np.sum([x[0][0] for w in "123" for x in pool(P.patterns, [(s, c, cal, w) for s in ses])], 0)
+    pub, g, out = published(), np.arange(4, 201, 4.), {}
+    for l in (3, 10, 30, 83, 300, 1000):
+        r = {"observed_sign_at_published_size": strengths(T, *pub, l)[0], "predicted_sign_at_published_size": strengths(T, -pub[0], -pub[1], l)[0]}
+        for n, k in (("observed_sign", 1), ("predicted_sign", -1)):
+            R = np.concatenate(pool(_scan, [(T, l, x, k * g) for x in np.array_split(k * g, 4)]))
+            i, j = np.unravel_index(R.argmax(), R.shape)
+            r[n + "_best"] = {"chi2": float(R[i, j]), "size_kHz": [float(g[i]), float(g[j])]}
+        out[str(l)] = r
     return out

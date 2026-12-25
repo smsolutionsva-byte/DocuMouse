@@ -5,6 +5,7 @@ import yaml
 
 from butterfly.phase5 import bounds as B
 from butterfly.phase5 import common as C
+from butterfly.phase5 import neighbour as N
 from butterfly.phase5 import shots as S
 from butterfly.phase5 import synthetic as Y
 from butterfly.runinfo import ROOT
@@ -93,3 +94,41 @@ def test_blind_spot_same_bits_two_stories():
     a, Ha = Y.world("telegraph", 50, TH, np.random.default_rng(5))
     b, Hb = Y.world("deterministic, pseudorandom", 50, TH, np.random.default_rng(5))
     assert np.array_equal(a, b) and Hb == 0 < Ha
+
+
+def test_published_shift_matches_perturbation_theory():
+    for J, wa, wb, aa, ab in ((.011, 5.03, 5.128, -.336, -.318), (.0118, 5.247, 5.128, -.334, -.318)):
+        d, g = wa - wb, J / (2 * np.pi)
+        assert N.zz(J, wa, wb, aa, ab) == pytest.approx(-1e6 * 2 * g * g * (aa + ab) / ((d + aa) * (ab - d)), rel=.02)
+
+
+def test_neighbour_patterns_against_direct_integration():
+    """First-order pattern of an excitation present at the start, against the exact covariance for a small probability."""
+    from scipy.integrate import solve_ivp
+    fa, fb, life, p = 43., 49., 83., 1e-5
+    k = -2e-3 * np.pi
+
+    def mean(w):
+        r = solve_ivp(lambda t, y: [y[1] / life, (1j * w - 1 / life) * y[1]], (0, S.IDLE[-1]), [1 - p + 0j, p + 0j], t_eval=S.IDLE, rtol=1e-11, atol=1e-13)
+        return r.y.sum(0)
+    A, B = mean(k * fa), mean(k * fb)
+    P, Q = mean(k * (fa + fb)) / (A * B) - 1, mean(k * (fa - fb)) / (A * np.conj(B)) - 1
+    want = np.array([(Q.real + P.real) / 2, (Q.real - P.real) / 2, (P.imag + Q.imag) / 2, (P.imag - Q.imag) / 2])
+    assert np.allclose(N.basis(fa, fb, life)[0], want / p, atol=2e-3)
+
+
+def test_neighbour_map_finds_planted_shifts():
+    x = [N.simulate((60., -40., .02, .002, 83., 8000, TH, TH, s)) for s in range(2)]
+    grid = np.arange(-100, 101, 10.)
+    R = N.scan(sum(x), 83., grid)
+    a, b = np.unravel_index(R.argmax(), R.shape)
+    assert abs(grid[a] - 60) <= 10 and abs(grid[b] + 40) <= 10
+
+
+def test_sign_convention_of_the_forecast():
+    """Textbook circuit: positive f in shots.table means a qubit above the drive frequency, as in Eq. (3) of arXiv:2505.23622."""
+    sx, H = .5 * np.array([[1 + 1j, 1 - 1j], [1 - 1j, 1 + 1j]]), np.array([[1, 1], [1, -1]]) / 2 ** .5
+    psi = np.diag([1, np.exp(-2e-3j * np.pi * 10. * S.IDLE[2])]) @ sx @ [1, 0]
+    P = S.table([30., 1., .5, .5, 0., 1.], np.array([10.]))[:, 0]
+    assert abs((H @ psi)[1]) ** 2 == pytest.approx(P[2], abs=2e-3) and P[2] > .5
+    assert abs((H @ np.diag([1, -1j]) @ psi)[1]) ** 2 == pytest.approx(P[35], abs=2e-3)

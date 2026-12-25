@@ -232,7 +232,7 @@ def main(argv=None):
     q.add_argument("part", help="fetch, report, all, or a comma list of parts (see phase4/run.py)")
     q.set_defaults(f=cmd_phase4)
     q = s.add_parser("phase5", help="Phase 5: what could any sensor have told us?")
-    q.add_argument("part", help="report, or a comma list of calibrate, synthetic, develop, test, common, leftover, posthoc, replicate, pairs_explore, pairs_frozen, neighbour_synthetic, neighbour_explore, neighbour_frozen, neighbour_pooled")
+    q.add_argument("part", help="report, or a comma list of calibrate, synthetic, develop, test, common, leftover, posthoc, replicate, pairs_explore, pairs_frozen, neighbour_synthetic, neighbour_explore, neighbour_frozen, neighbour_pooled, neighbour_checks, neighbour_sign")
     q.set_defaults(f=cmd_phase5)
     s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
     s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)

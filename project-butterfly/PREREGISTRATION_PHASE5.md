@@ -76,3 +76,9 @@ This was found after looking at both windows. F3 tests it on window 3 with the p
   50 units of chi-square more than the frozen "joint scrambling + shared phase noise"; (c) for pairs 0-4 and 2-4 the best point of the map explains less than 60 units (0-2: about 1,700).
 - **Refuted** if (a) fails.
 - F2 is reported as frozen. If F3 is confirmed, "joint scrambling" is a description of the effect and the neighbour is its cause.
+
+**4. Code fix.** The first call of F3 stopped with an `UnboundLocalError` before any result was computed or printed. One line was split in two (`analyse` in `phase5/neighbour.py`); nothing else changed.
+
+**5. F3 result and a flaw in its rule.** Window 3 gives a highest point at (44, 52) kHz; the published values are (42.7, 48.9). The frozen prediction explains 1,597 units against 1,423. Pairs 0-4 and 2-4 reach 11 and 28. The rule is met.
+The rule has a flaw that we found afterwards. The *direction* of the shifts had been set in the code after windows 1 and 2 were seen, and F3 did not say so. Read with the paper's Eq. (3), the data show the opposite direction from the published couplings. F3 therefore supports only the sizes.
+Item 3 says that a confirmed F3 makes the neighbour the cause; that sentence is withdrawn until the direction is explained.

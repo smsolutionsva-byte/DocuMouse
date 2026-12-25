@@ -72,3 +72,69 @@ Confirmatory runs are marked **C**.
 - **Method.** Regress the product of two qubits' residuals in the same shot on what shared phase noise would produce (`phase5/common.py`). The slope is the shared share of the dephasing.
 - **Synthetic check.** Planted shares of 0, 2, 10, −10, 50 and 100 % came back as 0.5, 2.4, 10.3, −9.2, 50.5 and 101.8 % (±0.8 %).
 - **Next.** Frozen with E6 in `PREREGISTRATION_PHASE5.md` and run on qubits 2 and 4.
+
+## E9. Confirmatory run T1 to T5 on qubits 2 and 4 (**C**)
+
+- **Result.** T2 to T5 confirmed. **T1 failed on qubit 4**: gain 0.37 %, below the 0.5 % we had required.
+- **Failure mechanism.** Qubit 4 keeps its phase for 23 µs. At most waiting times its outcome no longer depends on the frequency, so better tracking has little to improve. We could have foreseen this from the calibration sessions.
+- **Oddity 1.** On qubit 2 the two-shot excess *grows* with distance, from 0.005 to 0.013 at 50 sweeps. The smoother is slightly overconfident there (slope 0.94; 1.03 on qubit 0, where the excess falls below zero). The value at one sweep, which T2 uses, already includes this error.
+- **Oddity 2.** Qubits 0 and 2 share 1.75 % of their dephasing. Not predicted.
+- **Next.** Try to kill oddity 2.
+
+## E10. F1: does the link between qubits 0 and 2 replicate? (**C**)
+
+- **Method.** Same statistic, sweeps 10,000 to 15,000, rule frozen first.
+- **Result.** Yes: 2.30 % (1.63 to 2.99). Nothing one sweep or 285 µs later.
+- **Lesson.** Replication shows that an effect is real. It does not show that our name for it is right (see E14).
+
+## E11. Is it a direct coupling between the two qubits?
+
+- **Method.** Add a "signal times signal" pattern to the regression, then an exact two-qubit model with energy loss.
+- **Result.** The crude pattern stood out by about 30 standard errors. The exact model wanted no coupling at all (about 0.1 kHz).
+- **Failure mechanism.** The crude pattern was a stand-in for something else: the link levels off with waiting time, while a coupling makes it grow with the square.
+- **Lesson.** A huge significance for a wrong model is still a wrong model.
+
+## E12. A hidden neighbour, first attempt
+
+- **Hypothesis.** An unmeasured qubit is excited in some shots and shifts both.
+- **Method.** Excitation at the start of a shot only. Fitted on window 1, scored on window 2.
+- **Result.** Rejected: 1,158 units of chi-square, against 1,700 for "both lose their phase within 18 µs" plus shared phase noise.
+- **Failure mechanism.** Found in E14: the neighbour is mostly excited *during* the shot. Its fitted shifts, 42 and 38 kHz, were already close to the truth.
+
+## E13. F2: joint loss of phase on the last window (**C**)
+
+- **Result.** Passed: strength 0.96 ± 0.03 of the frozen curve, nothing one shot earlier or later, nothing for 0-4 and 2-4.
+- **Lesson.** A good formula without a cause. The Z outcomes show that no energy is lost jointly, so it is about phase.
+
+## E14. The device's wiring, and the right model
+
+- **What changed.** Reading the dataset's paper gave the device name. In its wiring, 0 and 2 are the only measured pair with a common neighbour.
+- **Method.** Allow excitation during the shot. Predict the two shifts from IBM's published couplings. Compare with a map of 10,000 pairs of shifts that needs no starting guess.
+- **Result.** Published 42.7 and 48.9 kHz. Map: (40, 48) in window 1 and (44, 48) in window 2; refined 42.1 and 48.2, 43.1 and 48.8.
+- **Next.** Freeze it before window 3 is scored.
+
+## E15. F3: the hidden qubit on untouched data (**C**)
+
+- **Result.** Rule met: sizes 42.5 ± 2.0 and 49.3 ± 1.9 kHz. The direction was not tested (E17). The frozen prediction beats the formula of E13 by 173 units.
+- **Slip.** The first call crashed on a coding error before any result appeared; logged in the preregistration.
+
+## E16. Attempts to break E15
+
+| Attack | Outcome |
+|---|---|
+| Exchange the two shifts | 659 units worse |
+| Is there still shared phase noise? | 0.1 ± 0.2 %, down from 2.0 ± 0.2 %. The effect replicated in E10 was this third party |
+| Does the method invent neighbours? (synthetic) | No: 14 units without a neighbour, about 850 to 1,050 with one |
+| Is it biased? One planted 43/49 came back as 48/56 | Eight more runs: mean 43.2/49.7, scatter 2 kHz. No clear bias, but the bootstrap error is too small, so we quote the larger one |
+| Other shifts | Pairs along a ridge of similar ratio are only 69 units worse. The published values are needed for the identification |
+| A part it does not explain | A constant link of 0.4 % from the shortest waits on. **Open** |
+
+
+## E17. The direction of the shifts (**open contradiction**)
+
+- **Hypothesis.** The excited neighbour raises both frequencies, as the published couplings predict.
+- **Method.** Derive the direction from the paper's Eq. (3) and, independently, from the textbook circuit. Then let the lifetime vary from 3 µs to 1 ms.
+- **Result.** Against us. The data say *lowers*; the predicted direction is at least 290 units worse at every lifetime.
+- **Failure mechanism.** We had set a minus sign after seeing windows 1 and 2 and called it a convention without deriving it, so F3 could not fail on it.
+- **Lesson.** Any sign or unit chosen after seeing data is a fitted parameter and belongs in the preregistration as one.
+- **Next modification.** A run with a known detuning fixes the direction. Then another chip with a recorded or deliberately excited neighbour.

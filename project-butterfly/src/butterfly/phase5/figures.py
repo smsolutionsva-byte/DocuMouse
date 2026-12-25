@@ -34,19 +34,34 @@ def fig_budget():
     return f
 
 
-def fig_shared():
-    d = m("common")
-    f, a = plt.subplots(figsize=(8, 2.9))
-    for i, (k, v) in enumerate(d.items()):
-        for dy, key, c in ((-.12, "share", BLUE), (.12, "share_control_next_sweep", ORANGE)):
-            e = v[key]
-            a.plot([100 * e["low95"], 100 * e["high95"]], [i + dy] * 2, color=c)
-            a.plot(100 * e["estimate"], i + dy, color=c, **DOT)
-    a.axvline(0, color=INK2, lw=1, zorder=1)
-    a.set_yticks(range(len(d)), [f"Qubits {k.replace('-', ' and ')}" for k in d])
-    a.set(ylim=(len(d) - .5, -.5), xlabel="Share of the dephasing that both qubits feel together (%, 95 % CI)", title="No sign of a disturbance common to the whole chip")
-    a.grid(axis="y", visible=False)
-    _handles(f, [("Same shot", BLUE, ""), ("Next sweep (control)", ORANGE, "")], loc="outside lower center")
+def fig_map():
+    """How well every pair of frequency shifts explains the link between qubits 0 and 2."""
+    d = m("neighbour_pooled")["0-2"]
+    g, R = np.array(d["grid"]), np.array(d["map"])
+    pub = m("neighbour_pooled")["published_shift_kHz"]
+    f, a = plt.subplots(figsize=(6.6, 5.6))
+    k = (g >= 0) & (g <= 120)
+    h = a.pcolormesh(g[k], g[k], R[np.ix_(k, k)].T, cmap="Blues", shading="nearest", vmin=3000, rasterized=True)
+    a.plot(*pub, ls="", marker="+", markersize=17, markeredgewidth=2.4, color=ORANGE)
+    a.annotate("Size predicted from IBM's\npublished chip data", pub, xytext=(62, 22), textcoords="data", color=INK2, fontsize=9.5, ha="left", bbox=dict(boxstyle="round,pad=.35", fc="white", ec="none"), arrowprops=dict(arrowstyle="-", color=INK2, lw=1))
+    a.set(xlabel="Size of the shift of qubit 0 when the hidden qubit is excited (kHz)", ylabel="Size of the shift of qubit 2 (kHz)", title="Where the data put the hidden qubit (sizes of the shifts)")
+    a.grid(visible=False)
+    f.colorbar(h, ax=a, label="Evidence explained (chi-square)")
+    return f
+
+
+def fig_curve():
+    d = m("neighbour_pooled")["0-2"]
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.4), sharey=True)
+    t = np.arange(33) * 64 / 30
+    for a, i, n in zip(axs, (0, 1, 2), ("Signal × signal", "Slope × slope", "Slope of 0 × signal of 2")):
+        a.axhline(0, color=INK2, lw=1, zorder=1)
+        a.plot(t, 100 * np.array(d["model_curve"][i]), color=ORANGE)
+        x, y, e = ([r["idle_us"] for r in d["data_curve"]], *(np.array([r[k][i] for r in d["data_curve"]]) * 100 for k in ("strength", "se")))
+        a.errorbar(x, y, yerr=e, color=BLUE, ls="", marker="o", markersize=5, elinewidth=1.2)
+        a.set(xlabel="Waiting time in the shot (µs)", title=n)
+    axs[0].set_ylabel("Strength of the link (%)")
+    _handles(f, [("Data, ±1 standard error", BLUE, ""), ("Hidden qubit, published sizes, sign from the data", ORANGE, "-")], loc="outside lower center")
     return f
 
 
@@ -68,6 +83,6 @@ def fig_worlds():
 def main(log=print):
     d = OUT / "figures"
     d.mkdir(parents=True, exist_ok=True)
-    for n, g in (("p5_fig1_budget", fig_budget), ("p5_fig2_shared", fig_shared), ("p5_fig3_worlds", fig_worlds)):
+    for n, g in (("p5_fig1_budget", fig_budget), ("p5_fig2_map", fig_map), ("p5_fig3_curve", fig_curve), ("p5_fig4_worlds", fig_worlds)):
         g().savefig(d / f"{n}.png")
         log(n)

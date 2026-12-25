@@ -1,0 +1,110 @@
+{
+ "3": {
+  "observed_sign_at_published_size": 4404.083112927018,
+  "predicted_sign_at_published_size": 3466.0401481247454,
+  "observed_sign_best": {
+   "chi2": 4867.904895140496,
+   "size_kHz": [
+    160.0,
+    200.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4468.753446114208,
+   "size_kHz": [
+    200.0,
+    172.0
+   ]
+  }
+ },
+ "10": {
+  "observed_sign_at_published_size": 4990.789881004442,
+  "predicted_sign_at_published_size": 4040.0886801749775,
+  "observed_sign_best": {
+   "chi2": 5004.854553393269,
+   "size_kHz": [
+    40.0,
+    48.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4694.140136105764,
+   "size_kHz": [
+    200.0,
+    184.0
+   ]
+  }
+ },
+ "30": {
+  "observed_sign_at_published_size": 5086.382342454735,
+  "predicted_sign_at_published_size": 4154.776559986383,
+  "observed_sign_best": {
+   "chi2": 5088.828166436089,
+   "size_kHz": [
+    40.0,
+    48.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4768.258424949803,
+   "size_kHz": [
+    200.0,
+    192.0
+   ]
+  }
+ },
+ "83": {
+  "observed_sign_at_published_size": 5101.483946144374,
+  "predicted_sign_at_published_size": 4133.523395630517,
+  "observed_sign_best": {
+   "chi2": 5080.520523465005,
+   "size_kHz": [
+    44.0,
+    52.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4801.162353490817,
+   "size_kHz": [
+    200.0,
+    192.0
+   ]
+  }
+ },
+ "300": {
+  "observed_sign_at_published_size": 5097.3192013219605,
+  "predicted_sign_at_published_size": 4104.475141124191,
+  "observed_sign_best": {
+   "chi2": 5077.451982713859,
+   "size_kHz": [
+    44.0,
+    48.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4803.450780199989,
+   "size_kHz": [
+    200.0,
+    192.0
+   ]
+  }
+ },
+ "1000": {
+  "observed_sign_at_published_size": 5093.980542891014,
+  "predicted_sign_at_published_size": 4093.6301209333974,
+  "observed_sign_best": {
+   "chi2": 5077.681355297315,
+   "size_kHz": [
+    44.0,
+    48.0
+   ]
+  },
+  "predicted_sign_best": {
+   "chi2": 4801.448873429039,
+   "size_kHz": [
+    200.0,
+    192.0
+   ]
+  }
+ }
+}
