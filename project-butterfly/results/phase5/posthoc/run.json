@@ -1,0 +1,77 @@
+{
+ "name": "phase5/posthoc",
+ "label": "added after the confirmatory run; not confirmatory; learner_power is SYNTHETIC",
+ "config": {
+  "qubits": {
+   "development": 0,
+   "test": [
+    2,
+    4
+   ]
+  },
+  "calibration_sessions": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "calibration_sweeps": 3000,
+  "em_iterations": 6,
+  "sweeps": 5000,
+  "burn": 200,
+  "folds": 6,
+  "tracker": {
+   "fmax_khz": 120,
+   "df_khz": 1.0,
+   "drift": 0.1,
+   "jump": 0.06,
+   "memory": 0.95,
+   "half": 200
+  },
+  "lags": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   10,
+   50
+  ],
+  "bootstrap": 4000,
+  "seed": 20261225
+ },
+ "datasets": {
+  "npl_ramsey2026": {
+   "doi": "10.5281/zenodo.24310750",
+   "license": "CC-BY-4.0",
+   "md5": "see configs/checksums_phase3.json",
+   "authentic": true
+  }
+ },
+ "git_commit": "fda1c1f405735f9c9d60e2d91ee6083b3b7b0578",
+ "git_dirty_source": true,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 18.81,
+ "peak_rss_mb": 145.4,
+ "warnings": [],
+ "failure": null
+}

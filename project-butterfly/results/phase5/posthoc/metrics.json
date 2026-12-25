@@ -1,0 +1,46 @@
+{
+ "label": "post hoc",
+ "learner_power_SYNTHETIC": [
+  {
+   "planted_logit": 0.0,
+   "gain_found": 0.0,
+   "gain_available": 0.0,
+   "validation_loss_tracker": 0.8221755186458516,
+   "validation_loss_corrected": 0.8221755186458516,
+   "trees_kept": 0
+  },
+  {
+   "planted_logit": 0.02,
+   "gain_found": -2.0280554968721276e-07,
+   "gain_available": 7.499210481471129e-05,
+   "validation_loss_tracker": 0.8218672866861348,
+   "validation_loss_corrected": 0.8218232414487137,
+   "trees_kept": 4
+  },
+  {
+   "planted_logit": 0.05,
+   "gain_found": 0.00013471235353246236,
+   "gain_available": 0.0004721014840679865,
+   "validation_loss_tracker": 0.8274185429223528,
+   "validation_loss_corrected": 0.8272507174092879,
+   "trees_kept": 12
+  }
+ ],
+ "persistence": {
+  "0": {
+   "excess_lag0": 0.0039779019996390086,
+   "decay_per_sweep": 0.7865222709313717,
+   "ceiling_with_lag0": 0.011882562514004843
+  },
+  "2": {
+   "excess_lag0": 0.0046387090967461905,
+   "decay_per_sweep": 1.0954751250637815,
+   "ceiling_with_lag0": 0.016014834116117302
+  },
+  "4": {
+   "excess_lag0": 0.00242429768779266,
+   "decay_per_sweep": 0.814227118590181,
+   "ceiling_with_lag0": 0.006431570602789862
+  }
+ }
+}

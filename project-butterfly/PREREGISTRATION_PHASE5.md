@@ -47,3 +47,11 @@ No result here can show that quantum mechanics is right or wrong, certify random
 ## Deviations log
 
 (empty at freezing)
+
+**1. Follow-up F1, added after T1-T5 were run and before F1 was run.** T4 bounded the shared dephasing of qubits 0 and 2 below 3 % but also found it different from zero: 1.75 % (1.05 to 2.50 %).
+We did not predict that. It had the same size at short, medium and long idle times and in X and Y. To test it, the same statistic is computed on sweeps 10,000 to 15,000 of sessions 5-99, which
+no Phase 5 analysis has used for any qubit. Phase 3 scored those sweeps with its own filter.
+
+- **Replicated** if the lower 95 % limit for qubits 0 and 2 is above 0 and the next-sweep control includes 0.
+- **Not replicated** otherwise. The first finding is then reported as a probable fluctuation.
+- Pairs 0-4 and 2-4 are run for comparison. The share between shots 285 µs apart is reported as a measure of how fast the shared noise is; it has no pass rule.

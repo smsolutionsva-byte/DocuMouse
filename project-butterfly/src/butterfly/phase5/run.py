@@ -158,11 +158,22 @@ def synthetic(c):
     return {"label": "SYNTHETIC", "worlds": out, "injected_common_share": share}
 
 
+def posthoc(c):
+    from . import posthoc as H
+    return H.main(c)
+
+
+def replicate(c):
+    from . import posthoc as H
+    return H.replicate(c)
+
+
 PARTS = {"calibrate": (calibrate, RAMSEY), "synthetic": (synthetic, None), "develop": (develop, RAMSEY), "test": (test, RAMSEY),
-         "common": (common, RAMSEY), "leftover": (leftover, RAMSEY)}
+         "common": (common, RAMSEY), "leftover": (leftover, RAMSEY), "posthoc": (posthoc, RAMSEY), "replicate": (replicate, RAMSEY)}
 NOTE = {"synthetic": "SYNTHETIC worlds with known hidden variables", "develop": "development qubit; every choice was made here",
         "test": "run once after PREREGISTRATION_PHASE5.md was committed", "common": "run once after PREREGISTRATION_PHASE5.md was committed",
-        "leftover": "run once after PREREGISTRATION_PHASE5.md was committed", "calibrate": "calibration sessions 0-4 only"}
+        "leftover": "run once after PREREGISTRATION_PHASE5.md was committed", "calibrate": "calibration sessions 0-4 only",
+        "replicate": "F1: rule frozen in the deviations log of PREREGISTRATION_PHASE5.md before the run", "posthoc": "added after the confirmatory run; not confirmatory; learner_power is SYNTHETIC"}
 
 
 def main(parts):
