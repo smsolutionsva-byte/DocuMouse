@@ -1,0 +1,214 @@
+{
+ "pairs": 196,
+ "chi2_zero": 15747.36775017912,
+ "points": 14896,
+ "fits": [
+  {
+   "terms": [
+    "excited at start"
+   ],
+   "gain": 156.93149052449837,
+   "value": {
+    "excited at start": [
+     0.005449713978631269,
+     0.0004350294514508556
+    ]
+   }
+  },
+  {
+   "terms": [
+    "jumps up during wait"
+   ],
+   "gain": 253.23818103771688,
+   "value": {
+    "jumps up during wait": [
+     0.3431820223213095,
+     0.0215655200933345
+    ]
+   }
+  },
+  {
+   "terms": [
+    "joint loss ~ t"
+   ],
+   "gain": 287.26031565227305,
+   "value": {
+    "joint loss ~ t": [
+     0.7968945841363109,
+     0.047017881664276596
+    ]
+   }
+  },
+  {
+   "terms": [
+    "joint loss ~ t^2"
+   ],
+   "gain": 231.63974090892862,
+   "value": {
+    "joint loss ~ t^2": [
+     12.768830772057667,
+     0.8389664540231164
+    ]
+   }
+  },
+  {
+   "terms": [
+    "common phase ~ t^2"
+   ],
+   "gain": 26.72586174677099,
+   "value": {
+    "common phase ~ t^2": [
+     4.337210042640171,
+     0.8389664540231164
+    ]
+   }
+  },
+  {
+   "terms": [
+    "readout link"
+   ],
+   "gain": 15.897801508019105,
+   "value": {
+    "readout link": [
+     0.0017741099465512838,
+     0.00044495080376578006
+    ]
+   }
+  },
+  {
+   "terms": [
+    "excited at start",
+    "joint loss ~ t"
+   ],
+   "gain": 294.380458705543,
+   "value": {
+    "excited at start": [
+     0.0014720985916408498,
+     0.0005516867297320268
+    ],
+    "joint loss ~ t": [
+     0.6990490961384329,
+     0.05962617309651844
+    ]
+   }
+  },
+  {
+   "terms": [
+    "excited at start",
+    "jumps up during wait"
+   ],
+   "gain": 263.8152026508823,
+   "value": {
+    "excited at start": [
+     0.0018184082864308912,
+     0.0005591260231366898
+    ],
+    "jumps up during wait": [
+     0.2865541793902181,
+     0.027717303843329894
+    ]
+   }
+  },
+  {
+   "terms": [
+    "jumps up during wait",
+    "joint loss ~ t"
+   ],
+   "gain": 315.4698042960796,
+   "value": {
+    "jumps up during wait": [
+     0.1655817246619899,
+     0.031175598158412587
+    ],
+    "joint loss ~ t": [
+     0.5361958912443093,
+     0.06797010128581768
+    ]
+   }
+  },
+  {
+   "terms": [
+    "excited at start",
+    "common phase ~ t^2"
+   ],
+   "gain": 172.5733776182785,
+   "value": {
+    "excited at start": [
+     0.005279409727391519,
+     0.0004371554026494594
+    ],
+    "common phase ~ t^2": [
+     3.3343129544112236,
+     0.8430664103193405
+    ]
+   }
+  },
+  {
+   "terms": [
+    "excited at start",
+    "jumps up during wait",
+    "joint loss ~ t"
+   ],
+   "gain": 316.33543490452394,
+   "value": {
+    "excited at start": [
+     0.0005452795722355378,
+     0.0005860746350267266
+    ],
+    "jumps up during wait": [
+     0.1551821156482015,
+     0.03311884503965958
+    ],
+    "joint loss ~ t": [
+     0.5163265482035848,
+     0.07124610670120182
+    ]
+   }
+  },
+  {
+   "terms": [
+    "excited at start",
+    "jumps up during wait",
+    "joint loss ~ t",
+    "common phase ~ t^2",
+    "readout link"
+   ],
+   "gain": 327.30482365765965,
+   "value": {
+    "excited at start": [
+     0.0004960129782419447,
+     0.0005910907485209127
+    ],
+    "jumps up during wait": [
+     0.12265594121481699,
+     0.034922728201280895
+    ],
+    "joint loss ~ t": [
+     0.5609741235518472,
+     0.07338072648419573
+    ],
+    "common phase ~ t^2": [
+     2.8239444220141108,
+     0.8892718445713025
+    ],
+    "readout link": [
+     0.000322965470690832,
+     0.0004575655441235561
+    ]
+   }
+  }
+ ],
+ "scatter_joint_loss": 1.1544280196474865,
+ "common_noise_per_pair_gain": 779.0613007292299,
+ "lines": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

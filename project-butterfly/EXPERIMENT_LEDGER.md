@@ -267,3 +267,60 @@ Data are named in REPORT_PHASE6.md. **C** marks confirmatory runs.
 
 - **Result.** 320 and 25 times fewer than Phase 6, still 6 and 130 times more than direct readout.
 - **Next.** Only a new experiment can check this. Settings and a refuting outcome are in the report.
+
+# Experiment ledger, Phase 8
+
+Details and numbers: [REPORT_PHASE8.md](REPORT_PHASE8.md). E42 to E48 use development data, E49 to E51 are preregistered, E52 is exploratory.
+
+## E42. What does the estimator compute? (theory)
+
+- **Result.** A projection onto the shape of an excited qubit. At its best wait, joint loss, reader-reader ZZ and excitation are identical.
+- **Lesson.** More shots cannot separate identical signals. A single best wait can hide a wrong model.
+
+## E43. Counterexamples (synthetic)
+
+- **Result.** Three processes without excitation are reported as 0.35 to 1.35 %.
+- **Failure.** The repaired fit overcorrects ZZ and shared noise to -0.28 % at large shifts.
+
+## E44. Which process fits ibm_phoenix and ibm_fez?
+
+- **Hypothesis.** An excited hidden qubit.
+- **Result.** **Wrong for ibm_phoenix**: joint loss wins, 278 against 142. ibm_fez needs both.
+
+## E45. Attempts to break joint loss
+
+- **Result.** Not hidden qubits, not ZZ, not energy loss, not drift, not memory. Falls to zero with distance.
+- **Failures on the way.** Covariances pooled over two copies had mixed in drift; now taken inside 100 shots. A first argument that "ZZ vanishes in arm 1" used the wrong amplitudes and was dropped.
+
+## E46. The hum
+
+- **Hypothesis.** The slow shared noise of ibm_phoenix is broadband.
+- **Result.** **Wrong**: one line at 60 Hz, seen at different places because shots of different circuits alternate. Our first assumption about the order of the shots was wrong too.
+
+## E47. Co-witness
+
+- **Result.** Most readings of 1 are wrong readings: 4 to 11 % genuine on ibm_phoenix, 29 to 43 % on ibm_fez. Wrong partner: zero.
+- **Failure.** Pooling edges with very large errors gave nonsense; only edges below 0.4 % error are used.
+
+## E48. Does the disagreement go away?
+
+- **Result.** On ibm_phoenix yes (0.48 to 0.04 %, co-witness 0.05 %). On ibm_fez **only partly** (2.05 to 1.57 %, co-witness 0.77 %). Ranking of single qubits stays weak on both.
+- **Next.** Both methods in one run, because qubits change within hours.
+
+## E49. C1 and C2 (preregistered)
+
+- **Result.** Both confirmed.
+
+## E50. C3 (preregistered)
+
+- **Result.** Confirmed on ibm_kingston and ibm_marrakesh.
+
+## E51. C4 (preregistered)
+
+- **Result.** **Failed.** ibm_marrakesh still shows joint loss at distance 5, 4 standard errors. The range differs between chips of the same design.
+- **Lesson.** The rule came from one chip.
+
+## E52. Does joint loss build up steadily? (exploratory)
+
+- **Result.** Not entirely. Part of it is there within about 2 µs on all three chips, as if something else were already excited at the start.
+- **Next.** Waits of 0.1 to 3 µs. A straight line through zero would refute it.

@@ -1,0 +1,38 @@
+{
+ "C1": {
+  "hits": 5,
+  "of": 5,
+  "p": 3.546720320564998e-07,
+  "confirmed": true
+ },
+ "C2": {
+  "share": 0.03661703387990936,
+  "ci": [
+   0.0103129164431573,
+   0.05917375576928978
+  ],
+  "confirmed": true
+ },
+ "C3": {
+  "kingston": true,
+  "marrakesh": true,
+  "confirmed": true
+ },
+ "C4": {
+  "kingston": {
+   "two_above_zero": true,
+   "two_below_near": true,
+   "five_in_se": -0.8500529697074586,
+   "six_in_se": -0.4226101621601586,
+   "passed": true
+  },
+  "marrakesh": {
+   "two_above_zero": true,
+   "two_below_near": true,
+   "five_in_se": 4.006477587813856,
+   "six_in_se": 1.171340347416651,
+   "passed": false
+  },
+  "confirmed": false
+ }
+}

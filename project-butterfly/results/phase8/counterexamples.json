@@ -1,0 +1,196 @@
+{
+ "phoenix-like": {
+  "shifts": [
+   16.0,
+   14.0
+  ],
+  "best_wait_us": 26.000000000000004,
+  "rows": [
+   {
+    "process": "hidden qubit excited, 1 %",
+    "all_waits": 0.010204048751108223,
+    "one_wait": 0.01023512947746546,
+    "repaired": 0.010230567284100853,
+    "unexplained": 0.0001368463491443925,
+    "unexplained_one": 8.194185003068899e-05
+   },
+   {
+    "process": "hidden qubit in a pure superposition with 1 % weight in 1",
+    "all_waits": 0.010204048751108223,
+    "one_wait": 0.01023512947746546,
+    "repaired": 0.010230567284100853,
+    "unexplained": 0.0001368463491443925,
+    "unexplained_one": 8.194185003068899e-05
+   },
+   {
+    "process": "two hidden qubits, 0.5 % each",
+    "all_waits": 0.009897817671280671,
+    "one_wait": 0.009983656447723045,
+    "repaired": 0.009793900267903836,
+    "unexplained": 0.020023569183148224,
+    "unexplained_one": 0.013061519358220912
+   },
+   {
+    "process": "leakage: 1 % in state 2 (shift 2f, half the lifetime)",
+    "all_waits": 0.004274336912949765,
+    "one_wait": 0.00159156966214952,
+    "repaired": 0.0015901652662393992,
+    "unexplained": 0.8487213067924245,
+    "unexplained_one": 0.8726205740454788
+   },
+   {
+    "process": "excited 1 %, but T1 is 50 us, not 200 us",
+    "all_waits": 0.007950488587276452,
+    "one_wait": 0.00796631002808944,
+    "repaired": 0.00739702421818496,
+    "unexplained": 0.03789029105710806,
+    "unexplained_one": 0.006021756962012648
+   },
+   {
+    "process": "excited 1 %, but both shifts are 10 % larger",
+    "all_waits": 0.010212935841442372,
+    "one_wait": 0.010877081862463951,
+    "repaired": 0.01026908826711257,
+    "unexplained": 0.05608937381067631,
+    "unexplained_one": 0.026325182538582688
+   },
+   {
+    "process": "jumps up during the wait, 0.1 per ms",
+    "all_waits": 0.0013255397780831222,
+    "one_wait": 0.0009475491969490569,
+    "repaired": 0.00018196318434535156,
+    "unexplained": 0.6688240808958831,
+    "unexplained_one": 0.1911300508929515
+   },
+   {
+    "process": "NO excitation: joint loss 0.7 per ms",
+    "all_waits": 0.006306006892475527,
+    "one_wait": 0.004941408789833641,
+    "repaired": -6.647708096094823e-05,
+    "unexplained": 0.6473320978540891,
+    "unexplained_one": 0.2431460055892821
+   },
+   {
+    "process": "NO excitation: ZZ of 1 kHz between the clocks",
+    "all_waits": 0.00349430706655404,
+    "one_wait": 0.0018030280162645961,
+    "repaired": -0.002840330762054704,
+    "unexplained": 0.8825770399390644,
+    "unexplained_one": 0.24314600558928212
+   },
+   {
+    "process": "NO excitation: common frequency noise, 1 kHz rms",
+    "all_waits": 0.004354790008302488,
+    "one_wait": 0.0011286117542675927,
+    "repaired": -0.0028474877068497785,
+    "unexplained": 0.9883462322520976,
+    "unexplained_one": 0.9813075889329039
+   }
+  ]
+ },
+ "fez-like": {
+  "shifts": [
+   8.0,
+   6.0
+  ],
+  "best_wait_us": 46.0,
+  "rows": [
+   {
+    "process": "hidden qubit excited, 1 %",
+    "all_waits": 0.010146854757281188,
+    "one_wait": 0.01015547375154246,
+    "repaired": 0.010179110916104633,
+    "unexplained": 0.00016562305628038958,
+    "unexplained_one": 0.0001323919244502207
+   },
+   {
+    "process": "hidden qubit in a pure superposition with 1 % weight in 1",
+    "all_waits": 0.010146854757281188,
+    "one_wait": 0.01015547375154246,
+    "repaired": 0.010179110916104633,
+    "unexplained": 0.00016562305628038958,
+    "unexplained_one": 0.0001323919244502207
+   },
+   {
+    "process": "two hidden qubits, 0.5 % each",
+    "all_waits": 0.009547898841615981,
+    "one_wait": 0.009678805014106878,
+    "repaired": 0.009195719459164711,
+    "unexplained": 0.05179902717755638,
+    "unexplained_one": 0.039461136145459506
+   },
+   {
+    "process": "leakage: 1 % in state 2 (shift 2f, half the lifetime)",
+    "all_waits": 0.00718255793385139,
+    "one_wait": 0.004413934860815702,
+    "repaired": 0.003020986542122825,
+    "unexplained": 0.7468216783722196,
+    "unexplained_one": 0.7967872704319615
+   },
+   {
+    "process": "excited 1 %, but T1 is 50 us, not 200 us",
+    "all_waits": 0.0065370275560256656,
+    "one_wait": 0.006569050042506405,
+    "repaired": 0.006617903354574169,
+    "unexplained": 0.04863392794067908,
+    "unexplained_one": 0.011561992838340073
+   },
+   {
+    "process": "excited 1 %, but both shifts are 10 % larger",
+    "all_waits": 0.01086717852890257,
+    "one_wait": 0.011291500303980474,
+    "repaired": 0.010752383062158895,
+    "unexplained": 0.02769572774382696,
+    "unexplained_one": 0.016703093647813173
+   },
+   {
+    "process": "jumps up during the wait, 0.1 per ms",
+    "all_waits": 0.002008043219431116,
+    "one_wait": 0.0016665302961634356,
+    "repaired": 0.0013859014420211288,
+    "unexplained": 0.4945808923758694,
+    "unexplained_one": 0.13177937095792405
+   },
+   {
+    "process": "NO excitation: joint loss 0.7 per ms",
+    "all_waits": 0.010749068722378055,
+    "one_wait": 0.009273036965004637,
+    "repaired": 6.220226177566794e-06,
+    "unexplained": 0.6139521073300397,
+    "unexplained_one": 0.535067412055343
+   },
+   {
+    "process": "NO excitation: ZZ of 1 kHz between the clocks",
+    "all_waits": 0.009023072031276417,
+    "one_wait": 0.006001320555789825,
+    "repaired": 9.696270517691417e-05,
+    "unexplained": 0.7050270478261491,
+    "unexplained_one": 0.5350674120553431
+   },
+   {
+    "process": "NO excitation: common frequency noise, 1 kHz rms",
+    "all_waits": 0.01352666765450014,
+    "one_wait": 0.010969011610334657,
+    "repaired": -0.0024037009290782466,
+    "unexplained": 0.9576399935726356,
+    "unexplained_one": 0.900574531718358
+   }
+  ]
+ },
+ "dark_fringe": [
+  [
+   0.02236839818350922,
+   0.022368398183333582,
+   0.022368398183864775,
+   0.707900631003196,
+   1.5122039028403682
+  ],
+  [
+   0.0850694444416189,
+   0.08506944444026265,
+   0.08506944444444445,
+   1.3063038246481642,
+   1.4453515296277304
+  ]
+ ]
+}

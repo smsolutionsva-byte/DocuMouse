@@ -1,0 +1,55 @@
+{
+ "phoenix": {
+  "clocks": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "shift_map": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "prepared_1": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "cowitness_reading": {
+   "shots": 80000,
+   "seconds": 4.724
+  },
+  "cowitness_shifts": {
+   "shots": 128000,
+   "seconds": 6.2784
+  },
+  "direct_reading": {
+   "shots": 8000,
+   "seconds": 0.11240000000000003
+  }
+ },
+ "fez": {
+  "clocks": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "shift_map": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "prepared_1": {
+   "shots": 76000,
+   "seconds": 6.5018
+  },
+  "cowitness_reading": {
+   "shots": 52000,
+   "seconds": 2.9926
+  },
+  "cowitness_shifts": {
+   "shots": 88000,
+   "seconds": 4.4044
+  },
+  "direct_reading": {
+   "shots": 4000,
+   "seconds": 0.05020000000000001
+  }
+ },
+ "phase7_evaluation_shots": 4000
+}

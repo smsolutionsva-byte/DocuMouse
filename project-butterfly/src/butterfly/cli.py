@@ -192,6 +192,18 @@ def cmd_phase7(a):
         p7.main(a.part.split(","))
 
 
+def cmd_phase8(a):
+    from .phase8 import run as p8
+    if a.part == "report":
+        from .phase8 import figures
+        figures.main()
+    elif a.part.startswith("fetch"):
+        from .phase8 import fetch
+        fetch.fetch("confirmation" if a.part.endswith("confirmation") else "development")
+    else:
+        p8.main(list(p8.PARTS) if a.part == "all" else a.part.split(","))
+
+
 def cmd_phase3(a):
     from .phase3 import run as p3
     if a.part == "fetch":
@@ -261,6 +273,9 @@ def main(argv=None):
     q = s.add_parser("phase7", help="Phase 7: how few measurements reveal a hidden qubit?")
     q.add_argument("part", help="comma-separated parts, see src/butterfly/phase7/run.py, or fetch, or report")
     q.set_defaults(f=cmd_phase7)
+    q = s.add_parser("phase8", help="Phase 8: what does the estimator actually measure?")
+    q.add_argument("part", help="comma-separated parts, see src/butterfly/phase8/run.py, or all, fetch, fetch_confirmation, report")
+    q.set_defaults(f=cmd_phase8)
     q = s.add_parser("phase5", help="Phase 5: what could any sensor have told us?")
     q.add_argument("part", help="report, or a comma list of calibrate, synthetic, develop, test, common, leftover, posthoc, replicate, pairs_explore, pairs_frozen, neighbour_synthetic, neighbour_explore, neighbour_frozen, neighbour_pooled, neighbour_checks, neighbour_sign")
     q.set_defaults(f=cmd_phase5)

@@ -53,6 +53,11 @@ well, and the direction is still wrong. Read [REPORT_PHASE6.md](REPORT_PHASE6.md
 How few measurements reveal a hidden qubit? 19 times fewer than in Phase 6 for a chip average, on real recordings and with the rule fixed beforehand. Larger savings are projections that need new experiments, and reading the qubit directly remains cheaper. Read [REPORT_PHASE7.md](REPORT_PHASE7.md), its
 [preregistration](PREREGISTRATION_PHASE7.md) and the [ledger](EXPERIMENT_LEDGER.md), E30 to E41.
 
+## Phase 8
+
+What did our estimator really measure? Mostly not what we intended. On ibm_phoenix the "excitation" of unread qubits was a loss of phase that neighbouring readers share. Three of four preregistered tests passed, one failed. Read
+[REPORT_PHASE8.md](REPORT_PHASE8.md), its [preregistration](PREREGISTRATION_PHASE8.md) and the [ledger](EXPERIMENT_LEDGER.md), E42 to E52.
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.
