@@ -1,0 +1,31 @@
+{
+ "name": "phase6/chip_fez",
+ "label": "confirmatory; rules C1-C3 committed before the file was opened",
+ "config": {},
+ "datasets": {},
+ "git_commit": "3b3a49d41e4f9044c4aad0604a39cf509bdf90e5",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 39.04,
+ "peak_rss_mb": 115.0,
+ "warnings": [],
+ "failure": null
+}
