@@ -159,6 +159,15 @@ def cmd_phase4(a):
         p4.main(a.part.split(","))
 
 
+def cmd_phase5(a):
+    from .phase5 import run as p5
+    if a.part == "report":
+        from .phase5 import figures
+        figures.main()
+    else:
+        p5.main(a.part.split(","))
+
+
 def cmd_phase3(a):
     from .phase3 import run as p3
     if a.part == "fetch":
@@ -222,6 +231,9 @@ def main(argv=None):
     q = s.add_parser("phase4", help="Phase 4: independent audit and the design of a decisive experiment")
     q.add_argument("part", help="fetch, report, all, or a comma list of parts (see phase4/run.py)")
     q.set_defaults(f=cmd_phase4)
+    q = s.add_parser("phase5", help="Phase 5: what could any sensor have told us?")
+    q.add_argument("part", help="report, or a comma list of calibrate, synthetic, develop, test, common, leftover")
+    q.set_defaults(f=cmd_phase5)
     s.add_parser("report", help="rebuild figures and tables from saved metrics").set_defaults(f=cmd_report)
     s.add_parser("check", help="determinism check on synthetic data").set_defaults(f=cmd_check)
     a = p.parse_args(argv)

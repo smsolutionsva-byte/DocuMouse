@@ -1,0 +1,12 @@
+# Phase 5. Everything here was chosen on qubit 0 and on calibration sessions 0-4 of the other qubits.
+qubits: {development: 0, test: [2, 4]}
+calibration_sessions: [0, 1, 2, 3, 4]
+calibration_sweeps: 3000
+em_iterations: 6
+sweeps: 5000            # first 5000 of 20000 sweeps of every session (47 s), 330000 outcomes
+burn: 200               # sweeps dropped at each end
+folds: 6
+tracker: {fmax_khz: 120, df_khz: 1.0, drift: 0.1, jump: 0.06, memory: 0.95, half: 200}
+lags: [1, 2, 3, 4, 5, 10, 50]
+bootstrap: 4000
+seed: 20261225
