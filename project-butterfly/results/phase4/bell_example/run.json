@@ -1,0 +1,79 @@
+{
+ "name": "phase4/bell_example",
+ "label": "audit of earlier results on data already seen",
+ "config": {
+  "seed": 20261224,
+  "arm_m": 0.224,
+  "ramsey": {
+   "development_qubit": 0,
+   "test_qubits": [
+    2,
+    4
+   ],
+   "calibration_sessions": 5,
+   "sweeps_per_block": 2,
+   "fmax_khz": 234,
+   "df_khz": 1.0,
+   "periodic": {
+    "every": 500,
+    "use": 50
+   },
+   "online_half": 15,
+   "online_half_slow": 750,
+   "change_point": {
+    "hazard": 0.1,
+    "rmax": 40
+   },
+   "bayes": {
+    "drift": 0.3,
+    "jump": 0.02
+   },
+   "bayes_memory": {
+    "drift": 0.14,
+    "jump": 0.06,
+    "memory": 0.95,
+    "half": 300
+   },
+   "share": 0.001,
+   "mme_physics": 0.02,
+   "mme_fixed": 0.05,
+   "mme_memory": 0.001
+  }
+ },
+ "datasets": {
+  "bell_munich2017": {
+   "doi": "10.5281/zenodo.22936123",
+   "license": "CC-BY-4.0",
+   "authentic": true,
+   "md5": {
+    "Bell_2016-04-15.zip": "53544819317d4dcfbe5c63e039a8aa38",
+    "Bell_2016-06-14.zip": "030ce1a0c6c6cc7f1107e1cd608cce77"
+   }
+  }
+ },
+ "git_commit": "2ce218987ce5fd5d2479636c8e2baad2916e9ff3",
+ "git_dirty_source": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 0.04,
+ "peak_rss_mb": 298.0,
+ "warnings": [],
+ "failure": null
+}

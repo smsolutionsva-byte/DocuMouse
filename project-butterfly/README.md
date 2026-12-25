@@ -32,6 +32,12 @@ A third preregistered study explained Phase 2's unexplained factor 1.99 (a secon
 published ones, and audited the earlier statistics. Adaptation gave modest, real gains; no individual quantum outcome became predictable. Read [REPORT_PHASE3.md](REPORT_PHASE3.md) and its
 [preregistration](PREREGISTRATION_PHASE3.md).
 
+## Phase 4
+
+An audit in the role of an outside reviewer withdrew one earlier statement ("at least 0.84 bit remains") and lowered one gain from 2.6 % to 1.4 %. A wide search found no public data that could test the original hypothesis, so no
+further experiments on existing data were run. The phase ends with a laboratory protocol. Start with [REPORT_PHASE4.md](REPORT_PHASE4.md),
+the [audit](INDEPENDENT_AUDIT.md) or the [research summary](RESEARCH_SUMMARY.md).
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.

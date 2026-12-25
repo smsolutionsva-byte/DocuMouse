@@ -1,0 +1,269 @@
+{
+ "visibility": 0.9,
+ "alpha_one_sided": 0.0016666666666666668,
+ "power": 0.9,
+ "grid": [
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 0.3,
+   "share_of_phase_variance_left_by_history": 0.9999990717461562,
+   "gain_bits_perfect_sensor": 0.0005258618542702865,
+   "independent_shots": 97563.81778598514,
+   "gain_bits_sensor_r2_0.3": 0.00015775855628108595,
+   "independent_shots_r2_0.3": 325212.72595328384
+  },
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 1,
+   "share_of_phase_variance_left_by_history": 0.9998860077411909,
+   "gain_bits_perfect_sensor": 0.0005258023981677939,
+   "independent_shots": 97574.84999955069,
+   "gain_bits_sensor_r2_0.3": 0.00015774071945033816,
+   "independent_shots_r2_0.3": 325249.4999985023
+  },
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 10,
+   "share_of_phase_variance_left_by_history": 0.9967312238777467,
+   "gain_bits_perfect_sensor": 0.0005241434161355848,
+   "independent_shots": 97883.68708108502,
+   "gain_bits_sensor_r2_0.3": 0.00015724302484067544,
+   "independent_shots_r2_0.3": 326278.9569369501
+  },
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 100,
+   "share_of_phase_variance_left_by_history": 0.9663264247731925,
+   "gain_bits_perfect_sensor": 0.00050815467725814,
+   "independent_shots": 100963.53025313941,
+   "gain_bits_sensor_r2_0.3": 0.000152446403177442,
+   "independent_shots_r2_0.3": 336545.1008437981
+  },
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 1000,
+   "share_of_phase_variance_left_by_history": 0.7790976416461394,
+   "gain_bits_perfect_sensor": 0.0004096981107974922,
+   "independent_shots": 125226.57239194805,
+   "gain_bits_sensor_r2_0.3": 0.00012290943323924766,
+   "independent_shots_r2_0.3": 417421.9079731602
+  },
+  {
+   "phase_sd_rad": 0.03,
+   "correlation_shots": 10000,
+   "share_of_phase_variance_left_by_history": 0.40433267165034836,
+   "gain_bits_perfect_sensor": 0.0002126233258245306,
+   "independent_shots": 241295.68066754128,
+   "gain_bits_sensor_r2_0.3": 6.378699774735918e-05,
+   "independent_shots_r2_0.3": 804318.9355584709
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 0.3,
+   "share_of_phase_variance_left_by_history": 0.9999897616717139,
+   "gain_bits_perfect_sensor": 0.00584285509391925,
+   "independent_shots": 8780.82535095223,
+   "gain_bits_sensor_r2_0.3": 0.001752856528175775,
+   "independent_shots_r2_0.3": 29269.41783650743
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 1,
+   "share_of_phase_variance_left_by_history": 0.9987455343290695,
+   "gain_bits_perfect_sensor": 0.005835585179420516,
+   "independent_shots": 8791.76441662723,
+   "gain_bits_sensor_r2_0.3": 0.0017506755538261546,
+   "independent_shots_r2_0.3": 29305.881388757432
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 10,
+   "share_of_phase_variance_left_by_history": 0.9661174214051625,
+   "gain_bits_perfect_sensor": 0.005644941891749527,
+   "independent_shots": 9088.68348239553,
+   "gain_bits_sensor_r2_0.3": 0.0016934825675248581,
+   "independent_shots_r2_0.3": 30295.611607985105
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 100,
+   "share_of_phase_variance_left_by_history": 0.7661137609213163,
+   "gain_bits_perfect_sensor": 0.0044763375207338045,
+   "independent_shots": 11461.398943441622,
+   "gain_bits_sensor_r2_0.3": 0.0013429012562201413,
+   "independent_shots_r2_0.3": 38204.66314480541
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 1000,
+   "share_of_phase_variance_left_by_history": 0.38916586881323395,
+   "gain_bits_perfect_sensor": 0.0022738630595313955,
+   "independent_shots": 22562.963902144405,
+   "gain_bits_sensor_r2_0.3": 0.0006821589178594187,
+   "independent_shots_r2_0.3": 75209.87967381469
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 10000,
+   "share_of_phase_variance_left_by_history": 0.14535889480422537,
+   "gain_bits_perfect_sensor": 0.0008493196545667838,
+   "independent_shots": 60407.27993843017,
+   "gain_bits_sensor_r2_0.3": 0.0002547958963700351,
+   "independent_shots_r2_0.3": 201357.59979476724
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 0.3,
+   "share_of_phase_variance_left_by_history": 0.9999134330438972,
+   "gain_bits_perfect_sensor": 0.05258168201017162,
+   "independent_shots": 975.7217374807798,
+   "gain_bits_sensor_r2_0.3": 0.015774504603051485,
+   "independent_shots_r2_0.3": 3252.4057916025995
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 1,
+   "share_of_phase_variance_left_by_history": 0.9895782768979953,
+   "gain_bits_perfect_sensor": 0.05203819506817208,
+   "independent_shots": 985.9121759202991,
+   "gain_bits_sensor_r2_0.3": 0.015611458520451624,
+   "independent_shots_r2_0.3": 3286.3739197343307
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 10,
+   "share_of_phase_variance_left_by_history": 0.800595185049863,
+   "gain_bits_perfect_sensor": 0.04210028593277066,
+   "independent_shots": 1218.6399449294686,
+   "gain_bits_sensor_r2_0.3": 0.012630085779831197,
+   "independent_shots_r2_0.3": 4062.1331497648953
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 100,
+   "share_of_phase_variance_left_by_history": 0.4102576253336645,
+   "gain_bits_perfect_sensor": 0.021573903584707458,
+   "independent_shots": 2378.108807670478,
+   "gain_bits_sensor_r2_0.3": 0.006472171075412237,
+   "independent_shots_r2_0.3": 7927.0293589015955
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 1000,
+   "share_of_phase_variance_left_by_history": 0.15333394416372126,
+   "gain_bits_perfect_sensor": 0.008063254704798278,
+   "independent_shots": 6362.826427905831,
+   "gain_bits_sensor_r2_0.3": 0.0024189764114394834,
+   "independent_shots_r2_0.3": 21209.421426352772
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 10000,
+   "share_of_phase_variance_left_by_history": 0.051119480665051203,
+   "gain_bits_perfect_sensor": 0.0026881809845001204,
+   "independent_shots": 19085.430045985886,
+   "gain_bits_sensor_r2_0.3": 0.0008064542953500361,
+   "independent_shots_r2_0.3": 63618.10015328629
+  }
+ ],
+ "simulation_check_synthetic": [
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 0.3,
+   "formula": 0.05258168201017162,
+   "bits": 0.0501951031451289,
+   "se": 0.00039861922483829085
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 10,
+   "formula": 0.04210028593277066,
+   "bits": 0.04042816734881934,
+   "se": 0.00029722785677071644
+  },
+  {
+   "phase_sd_rad": 0.3,
+   "correlation_shots": 100,
+   "formula": 0.021573903584707458,
+   "bits": 0.020898085103082595,
+   "se": 0.0001397848465449038
+  },
+  {
+   "phase_sd_rad": 0.1,
+   "correlation_shots": 10,
+   "formula": 0.005644941891749527,
+   "bits": 0.005592696824932293,
+   "se": 0.00012611233590964223
+  }
+ ],
+ "smallest_effect": {
+  "bits": 0.001,
+  "phase_sd_rad_fast_noise": 0.04136997123398927,
+  "independent_shots": 51305.090130626515
+ },
+ "blocks_needed": {
+  "0.5": 76,
+  "0.75": 36,
+  "1.0": 23,
+  "1.5": 13,
+  "2.0": 9
+ },
+ "radiation": [
+  {
+   "jump_in_p": 0.02,
+   "bits_per_event": 0.0018262041144610866,
+   "events_needed": 28093.84215288917,
+   "bits_per_shot_averaged_over_all_shots": 3.8045919051272636e-10
+  },
+  {
+   "jump_in_p": 0.05,
+   "bits_per_event": 0.011425504808167657,
+   "events_needed": 4490.400292331106,
+   "bits_per_shot_averaged_over_all_shots": 2.380313501701595e-09
+  },
+  {
+   "jump_in_p": 0.1,
+   "bits_per_event": 0.04587197385642237,
+   "events_needed": 1118.4408652483455,
+   "bits_per_shot_averaged_over_all_shots": 9.556661220087992e-09
+  },
+  {
+   "jump_in_p": 0.2,
+   "bits_per_event": 0.18637066314219916,
+   "events_needed": 275.2852260416179,
+   "bits_per_shot_averaged_over_all_shots": 3.882722148795816e-08
+  }
+ ],
+ "bell_guess_limit": [
+  {
+   "S": 2.0,
+   "quantum": 1.0,
+   "no_signalling_only": 1.0,
+   "min_entropy_bits_quantum": -0.0
+  },
+  {
+   "S": 2.0747,
+   "quantum": 0.9805998797076421,
+   "no_signalling_only": 0.981325,
+   "min_entropy_bits_quantum": 0.028263510242347474
+  },
+  {
+   "S": 2.22,
+   "quantum": 0.9381495178589153,
+   "no_signalling_only": 0.945,
+   "min_entropy_bits_quantum": 0.09211022387021675
+  },
+  {
+   "S": 2.42,
+   "quantum": 0.8660259553638239,
+   "no_signalling_only": 0.895,
+   "min_entropy_bits_quantum": 0.20751783077423985
+  },
+  {
+   "S": 2.8284271247461903,
+   "quantum": 0.5,
+   "no_signalling_only": 0.7928932188134524,
+   "min_entropy_bits_quantum": 1.0
+  }
+ ]
+}

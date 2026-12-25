@@ -1,0 +1,10 @@
+{
+ "axis_x": 30.149934662110397,
+ "axis_y": -30.149934662110397,
+ "published_formula": 30.14997390560144,
+ "phase3_inertial_frame": 30.149964588,
+ "multiple_of_k_T2_T_plus_t0": {
+  "with_accelerometer_subtraction": 1.999997396781094,
+  "without_it_tilt_at_release": 2.9999971076144547
+ }
+}

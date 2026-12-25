@@ -1,0 +1,94 @@
+{
+ "Bell_2016-04-15": {
+  "Psi-": {
+   "events": 5054,
+   "S": 2.2461867243267597,
+   "se": 0.046464622431393564,
+   "correlations": [
+    [
+     -0.5125666412795126,
+     -0.6162420382165605
+    ],
+    [
+     0.6092874299439551,
+     -0.5080906148867314
+    ]
+   ],
+   "sign_pattern_chosen_from_data": true,
+   "win_rate": 0.7805698456667985,
+   "p_value_against_local_models_uniform_settings": 1.965663569338614e-07,
+   "guess_limit_at_point_estimate": {
+    "quantum": 0.9297270354145045,
+    "no_signalling_only": 0.9384533189183101
+   }
+  },
+  "Psi+": {
+   "events": 5147,
+   "S": 2.1976566785904956,
+   "se": 0.04645801492945967,
+   "correlations": [
+    [
+     -0.5301487862176977,
+     -0.608214849921011
+    ],
+    [
+     -0.5962877030162413,
+     0.4630053394355454
+    ]
+   ],
+   "sign_pattern_chosen_from_data": true,
+   "win_rate": 0.7744317077909462,
+   "p_value_against_local_models_uniform_settings": 2.3007567536299103e-05,
+   "guess_limit_at_point_estimate": {
+    "quantum": 0.9451337666257322,
+    "no_signalling_only": 0.9505858303523761
+   }
+  }
+ },
+ "Bell_2016-06-14": {
+  "Psi-": {
+   "events": 5120,
+   "S": 2.1416948966929414,
+   "se": 0.04697592811292308,
+   "correlations": [
+    [
+     -0.6404494382022472,
+     -0.4084507042253521
+    ],
+    [
+     0.4724025974025974,
+     -0.6203921568627451
+    ]
+   ],
+   "sign_pattern_chosen_from_data": true,
+   "win_rate": 0.7685546875,
+   "p_value_against_local_models_uniform_settings": 0.0010587248013036409,
+   "guess_limit_at_point_estimate": {
+    "quantum": 0.9618673354898171,
+    "no_signalling_only": 0.9645762758267646
+   }
+  },
+  "Psi+": {
+   "events": 5082,
+   "S": 2.0488008128480972,
+   "se": 0.04812411981130527,
+   "correlations": [
+    [
+     -0.5782848151062155,
+     -0.47737909516380655
+    ],
+    [
+     -0.43417825020441536,
+     0.55895865237366
+    ]
+   ],
+   "sign_pattern_chosen_from_data": true,
+   "win_rate": 0.7565918929555293,
+   "p_value_against_local_models_uniform_settings": 0.14243400988677454,
+   "guess_limit_at_point_estimate": {
+    "quantum": 0.9874945659487508,
+    "no_signalling_only": 0.9877997967879757
+   }
+  }
+ }
+}

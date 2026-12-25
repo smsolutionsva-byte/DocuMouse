@@ -1,0 +1,64 @@
+{
+ "qubit_2": {
+  "sessions": [
+   8,
+   18,
+   28,
+   38,
+   48,
+   58,
+   68,
+   78,
+   88,
+   98
+  ],
+  "log_loss_best_model": 0.8441337062609174,
+  "log_loss_second_implementation_plain_filter": 0.8468106988265982,
+  "published_plain_filter_same_sessions": 0.8468106990011257,
+  "best_circuit": {
+   "basis": "Y",
+   "idle_us": 0.0,
+   "bits": 0.222336431821106
+  },
+  "worst_circuit_bits": 0.9960763585359848,
+  "circuits_below_0.7_bit": 5,
+  "most_confident_1_percent": {
+   "bits": 0.22403744696772454,
+   "share_guessed_right": 0.9639166666666666
+  },
+  "share_guessed_right": 0.6923532575757576,
+  "average_min_entropy_against_this_model": 0.5304197666876542,
+  "largest_calibration_gap": 0.02470702207773784
+ },
+ "qubit_4": {
+  "sessions": [
+   8,
+   18,
+   28,
+   38,
+   48,
+   58,
+   68,
+   78,
+   88,
+   98
+  ],
+  "log_loss_best_model": 0.964837527504105,
+  "log_loss_second_implementation_plain_filter": 0.9672662544081706,
+  "published_plain_filter_same_sessions": 0.967266254478873,
+  "best_circuit": {
+   "basis": "Y",
+   "idle_us": 0.0,
+   "bits": 0.5469426730310946
+  },
+  "worst_circuit_bits": 0.9945917350106014,
+  "circuits_below_0.7_bit": 1,
+  "most_confident_1_percent": {
+   "bits": 0.5455493631078949,
+   "share_guessed_right": 0.8790454545454546
+  },
+  "share_guessed_right": 0.5796866666666667,
+  "average_min_entropy_against_this_model": 0.7866547922231849,
+  "largest_calibration_gap": 0.0485089955031317
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "commit": "2990ca0",
+ "comparison": "results/phase3/<part>/metrics.json rerun in an empty clone vs the stored file; run times excluded",
+ "test_files": {"core": "pass", "noise": "pass", "quantum": "pass", "phase2": "pass", "phase3": "pass"},
+ "numbers_compared": {"interferometer_2022": 202, "interferometer_dev": 165, "telemetry_main": 104, "audit": 185, "ramsey_synthetic": 8, "ibm_decoding": 113, "ramsey_main": 1459},
+ "numbers_differing": 0,
+ "headline_values_in_REPORT_PHASE3_matching_stored_results": "39 of 39",
+ "not_rerun": ["phase 1 analyses", "phase 2 analyses", "google_decoding", "phase 3 post hoc checks"]
+}

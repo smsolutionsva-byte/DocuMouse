@@ -1,0 +1,20 @@
+{
+ "one_axis_factor": 2.0411143924554906,
+ "divided_by_kinematic_ratio": 1.000124597331627,
+ "reported_two_axis_factor": 1.0028262525494798,
+ "logged_axis_factor": 0.9872358594804792,
+ "if_gyroscope_scale_were_wrong_by_2": {
+  "rotation_tilt": 2.0,
+  "rotation_squared": 4.0,
+  "temperature": 4.0
+ },
+ "observed": {
+  "rotation_tilt": 2.0411143924554906,
+  "rotation_squared": 2.0503025378081743,
+  "rotation_squared_ci99": [
+   1.734060328228156,
+   2.3456762723467324
+  ],
+  "temperature_ratio": 2.0055023794354017
+ }
+}
