@@ -55,3 +55,13 @@ no Phase 5 analysis has used for any qubit. Phase 3 scored those sweeps with its
 - **Replicated** if the lower 95 % limit for qubits 0 and 2 is above 0 and the next-sweep control includes 0.
 - **Not replicated** otherwise. The first finding is then reported as a probable fluctuation.
 - Pairs 0-4 and 2-4 are run for comparison. The share between shots 285 µs apart is reported as a measure of how fast the shared noise is; it has no pass rule.
+
+**2. Result of F1 and follow-up F2, added after F1 and before F2 was run.** F1 passed: 2.30 % (1.63 to 2.99 %), control −0.30 % (−0.84 to 0.26 %). A check of the mechanism then showed that shared phase
+noise is only a small part of the link between qubits 0 and 2. Most of it is a different pattern: the product of the two *signals*, rising within about 20 µs and levelling off. Five explanations were
+fitted to window 1 and scored on window 2 (`results/phase5/pairs_explore`). The list of explanations was made after looking at both windows, so this is exploratory. F2 tests it on window 3,
+sweeps 15,000 to 20,000 of sessions 5-99, with the window 1 parameters written in `configs/phase5.yaml` (`frozen_link_0_2`) and no refitting. No Phase 5 analysis of X or Y outcomes has used window 3.
+
+- **Confirmed** if all hold for pair 0-2: (a) "joint scrambling" explains at least 1,000 units of chi-square; (b) at least 200 more than constant coupling, shared phase noise and the hidden neighbour, each with its own frozen
+  parameters; (c) the strength relative to the frozen curve lies between 0.8 and 1.2; (d) one shot earlier or later the strength is below 0.003 in size.
+- **Specific to the pair** if for 0-4 and 2-4 the frozen scrambling curve explains less than 0 units, that is, predicts worse than no link.
+- **Refuted** if (a) or (b) fails.

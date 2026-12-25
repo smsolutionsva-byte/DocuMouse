@@ -49,7 +49,7 @@
    "authentic": true
   }
  },
- "git_commit": "fda1c1f405735f9c9d60e2d91ee6083b3b7b0578",
+ "git_commit": "6ef6e50bfe0ddb9a3d7fede4e963aebd930f0c83",
  "git_dirty_source": true,
  "versions": {
   "python": "3.13.18",
@@ -70,8 +70,8 @@
   "cpus": 4,
   "ram_gb": 16.9
  },
- "runtime_s": 18.81,
- "peak_rss_mb": 145.4,
+ "runtime_s": 39.64,
+ "peak_rss_mb": 146.9,
  "warnings": [],
  "failure": null
 }

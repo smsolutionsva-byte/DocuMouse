@@ -168,11 +168,27 @@ def replicate(c):
     return H.replicate(c)
 
 
+def _cal():
+    return json.loads((OUT / "calibrate/metrics.json").read_text())
+
+
+def pairs_explore(c):
+    from . import pairs as P
+    return P.explore(c, _cal(), pool, sessions(c), boot)
+
+
+def pairs_frozen(c):
+    from . import pairs as P
+    return P.frozen(c, _cal(), pool, sessions(c))
+
+
 PARTS = {"calibrate": (calibrate, RAMSEY), "synthetic": (synthetic, None), "develop": (develop, RAMSEY), "test": (test, RAMSEY),
-         "common": (common, RAMSEY), "leftover": (leftover, RAMSEY), "posthoc": (posthoc, RAMSEY), "replicate": (replicate, RAMSEY)}
+         "common": (common, RAMSEY), "leftover": (leftover, RAMSEY), "posthoc": (posthoc, RAMSEY), "replicate": (replicate, RAMSEY),
+         "pairs_explore": (pairs_explore, RAMSEY), "pairs_frozen": (pairs_frozen, RAMSEY)}
 NOTE = {"synthetic": "SYNTHETIC worlds with known hidden variables", "develop": "development qubit; every choice was made here",
         "test": "run once after PREREGISTRATION_PHASE5.md was committed", "common": "run once after PREREGISTRATION_PHASE5.md was committed",
         "leftover": "run once after PREREGISTRATION_PHASE5.md was committed", "calibrate": "calibration sessions 0-4 only",
+        "pairs_explore": "exploratory: models chosen after seeing windows 1 and 2", "pairs_frozen": "F2: parameters and rule frozen before the run",
         "replicate": "F1: rule frozen in the deviations log of PREREGISTRATION_PHASE5.md before the run", "posthoc": "added after the confirmatory run; not confirmatory; learner_power is SYNTHETIC"}
 
 

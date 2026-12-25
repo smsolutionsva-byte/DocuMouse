@@ -10,3 +10,10 @@ tracker: {fmax_khz: 120, df_khz: 1.0, drift: 0.1, jump: 0.06, memory: 0.95, half
 lags: [1, 2, 3, 4, 5, 10, 50]
 bootstrap: 4000
 seed: 20261225
+# Added for F2, before window 3 was analysed: fitted on window 1 (sweeps 0-5000), pair 0-2
+frozen_link_0_2:
+  shared phase noise: [0.003579]
+  constant coupling: [0.011191]
+  hidden neighbour: [0.008166, 42.121311, 38.460506, 0.087645]
+  joint scrambling: [0.024974, 17.882822]
+  joint scrambling + shared phase noise: [0.024914, 17.823333, 0.003409]

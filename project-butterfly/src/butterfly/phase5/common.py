@@ -62,15 +62,16 @@ def synthetic(g, n, tha, thb, ta, tb, rng):
     return a / b, b ** -.5
 
 
-def known_kicks(q, th, tphi):
+def known_kicks(q, th, tphi, share=1.):
     """Entropy that would remain if a sensor reported every dephasing kick within the shot (model-based). The phase comes from the
-    forecast; the coherence lost to dephasing is put back; energy relaxation and readout error stay."""
+    forecast; the coherence lost to dephasing is put back; energy relaxation and readout error stay. With share < 1 the sensor sees only
+    that part of the variance of the kicks."""
     x, y = q[:, :33] - th[2], q[:, 33:] - th[3]
     ph = np.arctan2(x, y)
-    a = np.minimum(.5 * th[1] * np.exp(-(S.IDLE / np.exp(th[0])) ** th[5] + S.IDLE / tphi), .5 * th[1])
+    a = np.minimum(.5 * th[1] * np.exp(-(S.IDLE / np.exp(th[0])) ** th[5] + share * S.IDLE / tphi), .5 * th[1])
     z, w = np.polynomial.hermite_e.hermegauss(9)
     out = 0.
     for zi, wi in zip(z, w / w.sum()):
-        d = ph + zi * np.sqrt(2 * S.IDLE / tphi)
+        d = ph + zi * np.sqrt(2 * share * S.IDLE / tphi)
         out += wi * (B.h2(th[2] + a * np.sin(d)).mean() + B.h2(th[3] + a * np.cos(d)).mean()) / 2
     return float(out)

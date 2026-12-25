@@ -108,6 +108,43 @@ def replicate(c, window=(10000, 15000)):
                                        for k in r[0]}
 
 
+# ------------------------------------------------ what kind of link is it?
+def _mechanism(job):
+    """Normal equations of the residual product of two qubits on three patterns:
+      phase     slope_a * slope_b * 2t/sqrt(Ta Tb)        shared phase noise
+      coupling  signal_a * signal_b * (t / 30 us)^2       constant ZZ coupling: covariance sin^2(theta) <A><B> with theta = coupling * t
+      readout   sqrt(v_a v_b)                             read-out cross-talk or a shared detector disturbance"""
+    s, c, cal, rep = job
+    w = slice(c["burn"], -c["burn"])
+    a = {}
+    for q in (0, 2, 4):
+        if rep:
+            z = np.load(M.store(q, s).with_name(f"rep_q{q}_s{s:02d}.npz"))
+            y, p = z["y"][w].astype(float), np.clip(z["cross"][w] / 65535., S.CLIP, 1 - S.CLIP)
+        else:
+            y, z = M.read(q, s, c)
+            y, p = y[w].astype(float), z["cross"][w]
+        th = cal["theta"][str(q)]
+        a[q] = (y - p, p * (1 - p), C.phase_slope(p, th), p - np.repeat([th[2], th[3]], 33), cal["Tphi_us"][str(q)])
+    t, out = np.tile(S.IDLE, 2), {}
+    for i, j in ((0, 2), (0, 4), (2, 4)):
+        A, B = a[i], a[j]
+        v = A[1] * B[1]
+        x = [A[2] * B[2] * 2 * t / np.sqrt(A[4] * B[4]), A[3] * B[3] * (t / 30) ** 2, np.sqrt(v)]
+        r = A[0] * B[0]
+        out[f"{i}-{j}"] = np.r_[[(u * z / v).sum() for u in x for z in x], [(u * r / v).sum() for u in x]].tolist()
+    return out
+
+
+def mechanism(c):
+    cal, out = R_metrics("calibrate"), {}
+    r = {rep: R.pool(_mechanism, [(s, c, cal, rep) for s in R.sessions(c)]) for rep in (False, True)}
+    for k in r[False][0]:
+        for n, X in (("first_window", [d[k] for d in r[False]]), ("replication_window", [d[k] for d in r[True]]), ("both", np.add([d[k] for d in r[False]], [d[k] for d in r[True]]))):
+            out.setdefault(k, {})[n] = {m: R.boot(np.array(X), c, lambda z, e=e: np.linalg.solve(z[:9].reshape(3, 3), z[9:])[e]) for e, m in enumerate(("phase", "coupling", "readout"))}
+    return out
+
+
 def calibration_slope(job):
     """Slope of outcomes on forecasts: below 1 the smoother is overconfident, above 1 too cautious."""
     q, s, c = job
@@ -117,6 +154,19 @@ def calibration_slope(job):
     return float((d * y[c["burn"]:-c["burn"]]).sum() / (d * d).sum())
 
 
+def partial(job):
+    """Model-based value of a fast sensor that sees a share of the dephasing: share of the smoother's own entropy removed."""
+    q, s, c, th, tphi, g = job
+    p = M.read(q, s, c)[1]["cross"]
+    return 1 - C.known_kicks(p, th, tphi, g) / C.known_kicks(p, th, tphi, 0.)
+
+
+def fast_sensor_value(c):
+    cal = R_metrics("calibrate")
+    return {str(q): {str(g): float(np.mean(R.pool(partial, [(q, s, c, cal["theta"][str(q)], cal["Tphi_us"][str(q)], g) for s in R.sessions(c)[::10]])))
+                     for g in (.0175, .03, .3, 1.)} for q in (0, 2, 4)}
+
+
 def main(c):
-    return {"label": "post hoc", "learner_power_SYNTHETIC": R.pool(learner_power, [(0, a, c) for a in (0., .02, .05)]), "persistence": persistence(c),
+    return {"mechanism": mechanism(c), "label": "post hoc", "learner_power_SYNTHETIC": R.pool(learner_power, [(0, a, c) for a in (0., .02, .05)]), "persistence": persistence(c), "fast_sensor_value_model": fast_sensor_value(c),
             "calibration_slope": {str(q): R.boot(np.array(R.pool(calibration_slope, [(q, s, c) for s in R.sessions(c)]))[:, None], c, lambda m: m[0]) for q in (0, 2, 4)}}
