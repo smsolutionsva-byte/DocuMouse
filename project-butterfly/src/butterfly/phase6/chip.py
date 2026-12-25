@@ -155,3 +155,53 @@ def measured_total(D, i):
     w = np.exp(-D["t"] / .05)
     c = np.array([(w * r * np.exp(2j * np.pi * x * D["t"])).sum().real for x in g]) / (w * abs(r)).sum()
     return float(g[c.argmax()]), float(c.max())
+
+
+def per_unread(D, f, late=None):
+    """Excitation of every never-read qubit on its own: weighted least squares over the pairs that share it. late: use only delays above/below."""
+    M = Map(D, "0", .01)
+    P = np.array([M.pair(f, k)[0] for k in range(len(M.pairs))]) / .01
+    c = np.ones(len(D["t"]), bool) if late is None else (D["t"] > .076) == late
+    out = {}
+    for b in D["B"]:
+        k = [q for q, x in enumerate(M.pairs) if x[2] == [b]] or [q for q, x in enumerate(M.pairs) if b in x[2]]
+        if k:
+            p, s = P[k][..., c], M.S[k][..., c]
+            w = (p * p).sum()
+            out[b] = (float((p * s).sum() / w), float((2 / D["shots"] / w) ** .5))
+    return out
+
+
+def direct(chip="fez"):
+    """Outcome 1 of qubits that were prepared in 0 and read directly (run "zz", arm Z, hours later): share at short and at long delays."""
+    r = json.loads((ROOT / f"job_zz_ibm_{chip}.json").read_text())
+    z = np.load(ROOT / f"raw_zz_ibm_{chip}.npz")
+    T = r["info"]["triples"]
+    X = {}
+    for i, m in enumerate(r["meta"]):
+        if m["arm"] == "Z":
+            X.setdefault(m["tau_us"], []).append(np.r_[bits(z, f"b1_{i}", len(T)).mean(0), bits(z, f"b2_{i}", len(T)).mean(0)])
+    t = np.array(sorted(X))
+    Y = np.array([np.mean(X[k], 0) for k in t])
+    return {q: (float(Y[t < 30, k].mean()), float(Y[(t > 2) & (t < 150), k].mean()), float(Y[t > 200, k].mean())) for k, q in enumerate([x[0] for x in T] + [x[2] for x in T])}
+
+
+def known_neighbour(chip):
+    """Direction and size per edge when the neighbour was prepared in 1 or 0 by the experimenter (run "zz", arms O1 and Z; textbook gates)."""
+    r = json.loads((ROOT / f"job_zz_ibm_{chip}.json").read_text())
+    z = np.load(ROOT / f"raw_zz_ibm_{chip}.npz")
+    T, S = r["info"]["triples"], {}
+    for i, m in enumerate(r["meta"]):
+        if m["arm"] in ("Z", "O1"):
+            S.setdefault((m["arm"], m["tau_us"], m["setting"]), []).append(1 - 2 * bits(z, f"a_{i}", len(T)).mean(0))
+    t = np.array(sorted({k[1] for k in S}))
+    v = {a: np.array([np.mean(S[a, x, "X"], 0) + 1j * np.mean(S[a, x, "Y"], 0) for x in t]) for a in ("Z", "O1")}
+    g, out = np.arange(-60, 60.01, .05), []
+    for j, (b, a, _) in enumerate(T):
+        ok = (abs(v["Z"][:, j]) > .15) & (abs(v["O1"][:, j]) > .15) & (t < 100)
+        q = (v["O1"][:, j] * v["Z"][:, j].conj())[ok]
+        if ok.sum() >= 4:
+            c = np.array([(q * np.exp(2j * np.pi * s * t[ok] * 1e-3)).sum().real for s in g]) / abs(q).sum()
+            if c.max() > .6:
+                out.append((a, b, float(g[c.argmax()])))
+    return out

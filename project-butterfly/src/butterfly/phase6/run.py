@@ -127,3 +127,12 @@ def whole_chip(chip):
 
 PARTS |= {"chip_phoenix": lambda: whole_chip("phoenix"), "chip_fez": lambda: whole_chip("fez")}
 LABEL |= {"chip_phoenix": "development chip; the method was chosen here", "chip_fez": "confirmatory; rules C1-C3 committed before the file was opened"}
+
+
+def _lima(win):
+    from . import lima as L
+    return L.attack(win, pool)
+
+
+PARTS |= {"lima_seen": lambda: _lima("123"), "lima_window4": lambda: _lima("4")}
+LABEL |= {"lima_seen": "windows 1-3, already analysed in Phase 5; rule L3 worked out here", "lima_window4": "confirmatory, window 4; rules L1-L3"}
