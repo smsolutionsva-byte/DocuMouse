@@ -117,7 +117,7 @@ class Map:
                 f[i, b] = float(x[s.cost(f, i, b, x, means).argmin()])
             if r > 6 and max(abs(old[e] - f[e]) for e in f) < .11:
                 break
-        z = {e: np.zeros(1) for e in s.edges}
+        {e: np.zeros(1) for e in s.edges}
         return s.total(f, means), f
 
     def total(s, f, means=False):
@@ -204,4 +204,45 @@ def known_neighbour(chip):
             c = np.array([(q * np.exp(2j * np.pi * s * t[ok] * 1e-3)).sum().real for s in g]) / abs(q).sum()
             if c.max() > .6:
                 out.append((a, b, float(g[c.argmax()])))
+    return out
+
+
+def rivals(D, f, arm="0"):
+    """One chip-wide amplitude each for three causes of a link between neighbours of the same unread qubit, fitted together and alone.
+    hidden: excitation of the unread qubit (per unit). crosstalk: reading 1 on one qubit flips the other's outcome. phase: a common frequency noise (rad^2 at 30 us)."""
+    M = Map(D, arm, .01)
+    m, t = D["mean"][arm], D["t"]
+    X = {"hidden": [], "crosstalk": [], "phase": []}
+    for k, (i, j, _) in enumerate(M.pairs):
+        X["hidden"].append(M.pair(f, k)[0] / .01)
+        q = [-(a[:, i] * (1 - a[:, j] ** 2) + a[:, j] * (1 - a[:, i] ** 2)) for a in (m.real, m.imag)]
+        X["crosstalk"].append([-(q[0] + q[1]), -(q[0] - q[1])])
+        s = [M.u[i].imag * M.u[j].imag, M.u[i].real * M.u[j].real]
+        X["phase"].append([(s[0] + s[1]) * (t / .03) ** 2, (s[0] - s[1]) * (t / .03) ** 2])
+    X = {n: np.array(v) for n, v in X.items()}
+    w = D["shots"] / 2
+    one = {n: {"amplitude": float((v * M.S).sum() / (v * v).sum()), "chi2_gain": float((v * M.S).sum() ** 2 / (v * v).sum() * w)} for n, v in X.items()}
+    A = np.array([v.ravel() for v in X.values()])
+    G, b = A @ A.T, A @ M.S.ravel()
+    s, e = np.linalg.solve(G, b), np.sqrt(np.diag(np.linalg.inv(G)) / w)
+    return {"alone": one, "together": {n: {"amplitude": float(s[k]), "se": float(e[k])} for k, n in enumerate(X)},
+            "false_excitation_per_1_percent_crosstalk": float(.01 * (X["hidden"] * X["crosstalk"]).sum() / (X["hidden"] ** 2).sum()),
+            "false_excitation_per_0.001_rad2_shared_phase_noise": float(.001 * (X["hidden"] * X["phase"]).sum() / (X["hidden"] ** 2).sum())}
+
+
+def pairwise_rivals(D, f):
+    """Arm +: the unread-qubit model (one shift per edge) against links with their own free amplitudes for EVERY pair and basis, i.e. with more freedom."""
+    M = Map(D)
+    w, S = D["shots"] / 2, M.S
+    out = {"no link": float((S ** 2).sum() * w), "unread qubits, one shift per edge": M.total(f), "parameters": {"unread": len(f), "constant": 2 * len(S), "phase": len(S)}}
+    out["constant per pair and basis (crosstalk)"] = float(((S - S.mean(-1, keepdims=True)) ** 2).sum() * w)
+    c = 0.
+    for k, (i, j, _) in enumerate(M.pairs):
+        a, b = M.u[i].imag * M.u[j].imag, M.u[i].real * M.u[j].real
+        best = np.inf
+        for p in (1, 2):
+            x = np.array([a + b, a - b]) * D["t"] ** p
+            best = min(best, ((S[k] - x * (x * S[k]).sum() / (x * x).sum()) ** 2).sum())
+        c += best
+    out["shared phase noise per pair"] = float(c * w)
     return out

@@ -1,0 +1,31 @@
+{
+ "name": "phase6/lima_duel",
+ "label": "exploratory, after L3",
+ "config": {},
+ "datasets": {},
+ "git_commit": "6f949b0a42221175160bf2019baa725be3bcf6b9",
+ "git_dirty_source": true,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "scikit-learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "qiskit": "2.6.3",
+  "qiskit-aer": "0.18.4"
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "ram_gb": 16.9
+ },
+ "runtime_s": 3.71,
+ "peak_rss_mb": 150.1,
+ "warnings": [],
+ "failure": null
+}

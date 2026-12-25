@@ -5,7 +5,6 @@ Sign convention here is the one of phase5/neighbour.basis: positive = the direct
 measured qubits (paper's Eq. 3 and textbook circuit). The Hamiltonian predicts negative values."""
 from __future__ import annotations
 
-import json
 
 import numpy as np
 
@@ -91,3 +90,24 @@ def attack(win, pool):
             "chi2_level_2_of_qubit_1": {s: N.strengths(T, k * 184., -k * 136., life)[0] for s, k in (("+184/-136", 1), ("-184/+136", -1))},
             "chi2_opposite_directions_best": float(max(M[np.ix_(g > 0, g < 0)].max(), M[np.ix_(g < 0, g > 0)].max())), "chi2_constant_only": N.strengths(T, 1e-6, 1e-6, life)[0],
             "chi2_frozen_neighbour": frozen, "chi2_frozen_scrambling": rival, "reset": reset_test(T, pool)}
+
+
+def duel(pool, n=4000):
+    """After L3 (exploratory): the qubit (published sizes and lifetime) against the best never-reset object, all four windows, bootstrap over blocks of five sessions.
+    Parameters are fixed at their pooled best values, so the difference is a sum over sessions."""
+    S = {w: sums(w) for w in "1234"}
+    T = sum(x.sum(0) for x in S.values())
+    r = pool(_life, [(T, l, np.arange(-196, 197, 14.)) for l in (6, 8, 10, 12, 14, 17, 20, 25)])
+    l, o = max(r, key=lambda x: x[1]["never reset"]["chi2"])
+    o = o["never reset"]
+    pub, life = N.published(), N.LIMA["T1_us_of_1"]
+    m = {"qubit 1": np.tensordot(N.strengths(T, *pub, life)[1], N.basis(*pub, life), 1),
+         "never reset": np.tensordot(o["strengths"], objects(*o["shift_kHz"], l)["never reset"][0], 1)}
+    out = {"never_reset": {"lifetime_us": l, **o}, "qubit_1_chi2": P.explained(m["qubit 1"], T)}
+    rng = np.random.default_rng(6)
+    for w in ("1", "2", "3", "4", "1234"):
+        s = sum(S[x] for x in w)
+        d = np.array([P.explained(m["qubit 1"], s[i:i + 5].sum(0)) - P.explained(m["never reset"], s[i:i + 5].sum(0)) for i in range(0, len(s), 5)])
+        b = d[rng.integers(len(d), size=(n, len(d)))].sum(1)
+        out["window " + w] = {"qubit_minus_never_reset": float(d.sum()), "low95": float(np.quantile(b, .025)), "high95": float(np.quantile(b, .975))}
+    return out

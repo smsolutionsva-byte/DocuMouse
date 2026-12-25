@@ -138,3 +138,68 @@ Confirmatory runs are marked **C**.
 - **Failure mechanism.** We had set a minus sign after seeing windows 1 and 2 and called it a convention without deriving it, so F3 could not fail on it.
 - **Lesson.** Any sign or unit chosen after seeing data is a fitted parameter and belongs in the preregistration as one.
 - **Next modification.** A run with a known detuning fixes the direction. Then another chip with a recorded or deliberately excited neighbour.
+
+# Experiment ledger, Phase 6
+
+Data are named in REPORT_PHASE6.md. **C** marks confirmatory runs.
+
+## E18. The direction from theory alone
+
+- **Method.** Four coupled transmons with IBM's parameters; three ways to read X and Y with IBM's gates.
+- **Result.** Both shifts positive, 42.68 and 48.94 kHz. Only `rz(-90) sx` before the X measurement would reverse what the data show.
+- **Next.** Ask the authors which gate they used.
+
+## E19. A simple hidden chain on Phoenix batch 0 (**failed**)
+
+- **Hypothesis.** One hidden two-state chain behind four neighbours finds qubit 86.
+- **Result.** No: shifts of 3.6, 5.1, 43.9 and 3.8 kHz, AUC 0.70, log loss worse than the base rate.
+- **Failure mechanism.** Neighbour 87 has a slow private flicker (milliseconds). It is the strongest pattern in the data, and the model took it for the hidden qubit.
+- **Lesson.** A link must be *shared* to count. **Next.** A private flicker for every neighbour: 10.6, 14.9, 19.8 and 10.4 kHz, AUC 0.88.
+
+## E20. The hidden bit, sizes, direction and rates on batches 1 to 3 (**C**: P1 to P5)
+
+- **Result.** All five met. The third size is 27 to 38 % too large and passed only because its reference is imprecise.
+
+## E21. A second hidden qubit on the grid (**C**: P6, **test failed**)
+
+- **Result.** Pairs without another common neighbour deviate as much as pairs with one, and the sign changes between batches.
+- **Failure mechanism.** The model holds drifting neighbour means constant within all batches. **Lesson.** Test controls on more than one batch before relying on them.
+
+## E22. Couplings to never-read qubits, random starts, ibm_phoenix (dev, **failed**)
+
+- **Result.** Sizes about right, direction right in only 58 to 65 % of cases.
+- **Failure mechanism.** Local minima, not missing information: polished from the true signs the fit is 1,560 units better than from random ones.
+- **Next.** Start from a common shift of either sign and let the correlations choose. All directions right.
+
+## E23. The same on ibm_fez (**C**: C1 to C3)
+
+- **Result.** All met: 97 % of directions, 14 % size error, 2.35 ± 0.30 % spontaneous excitation of unread qubits, scrambled partners at zero.
+
+## E24. Against measurements in other jobs (exploratory)
+
+- **Result.** Couplings agree, including the one with the opposite sign. Excitation of *single* qubits does not (rank correlation 0.11 and 0.34).
+- **Lesson.** A correct chip average says little about single qubits.
+
+## E25. Rivals on the test chips (exploratory)
+
+- **Result.** Crosstalk or shared noise with free amplitudes for every pair lose by more than 4,400 units. Phoenix has a small additional shared noise.
+
+## E26. Lima: free, never reset, always reset (windows 1 to 3, seen before)
+
+- **Result.** Never reset is 75 units worse, always reset 64. A surprise: the best never-reset object is short-lived (12 µs) and almost good enough.
+
+## E27. Lima window 4 (**C**: L1 to L3)
+
+- **Result.** L2 met. L1 missed its threshold (123 of 150). L3 went **against** qubit 1: 0.005 units of difference.
+- **Failure mechanism.** For lifetimes much shorter than the shot, "excited at the start" and "excited during the shot" look alike, so the reset leaves no mark.
+- **Lesson.** Phase 5 compared the qubit with other *mechanisms* but never with another *object* of free lifetime and no reset.
+- **Next.** Only new data can decide: prepare or reset the middle qubit on purpose.
+
+## E28. All four windows together (exploratory)
+
+- **Result.** Qubit 1 ahead by 76 units (17 to 126), all of it from windows 1 to 3.
+
+## E29. What does passive detection cost? (partly semi-synthetic)
+
+- **Result.** 2 % excitation needs about 10,000 shots with four neighbours. On whole chips direct readout is 3,000 to 5,000 times cheaper.
+- **Verdict.** Not a general-purpose diagnostic.

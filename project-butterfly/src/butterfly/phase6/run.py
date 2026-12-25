@@ -84,11 +84,9 @@ PARTS = {"hidden_bit": hidden_bit, "blind_learning": blind_learning, "negative_c
 LABEL = {}
 
 
-def main(parts):
-    for p in parts:
-        with run(f"phase6/{p}", {}, [], LABEL.get(p, "confirmatory, batches 1-3; rules in PREREGISTRATION_PHASE6.md")) as r:
-            r.metrics.update(PARTS[p]())
-        print(p, "done", flush=True)
+def signs():
+    from . import signs as S
+    return {"hamiltonian": S.hamiltonian(), "pulses_10kHz_5us": S.pulses()}
 
 
 def _chip_fit(a):
@@ -136,3 +134,93 @@ def _lima(win):
 
 PARTS |= {"lima_seen": lambda: _lima("123"), "lima_window4": lambda: _lima("4")}
 LABEL |= {"lima_seen": "windows 1-3, already analysed in Phase 5; rule L3 worked out here", "lima_window4": "confirmatory, window 4; rules L1-L3"}
+
+
+def edges(chip):
+    from . import chip as C
+    D = C.load(chip)
+    m = json.loads((OUT / f"chip_{chip}/metrics.json").read_text())["edges_kHz"]
+    return D, {(D["A"].index(int(k.split("-")[0])), int(k.split("-")[1])): v for k, v in m.items()}
+
+
+def lima_forecast():
+    """Phase 5 shot-by-shot forecasts for window 4 (sweeps 5,000-10,000)."""
+    from . import lima as L
+    c, cal = L.R5.config(), L.R5._cal()
+    jobs = [(q, s, c, cal["theta"][str(q)], "4") for q in (0, 2, 4) for s in L.R5.sessions(c)]
+    pool(L.forecast, jobs)
+    return {"files": len(jobs)}
+
+
+def lima_duel():
+    from . import lima as L
+    return L.duel(pool)
+
+
+def chip_rivals():
+    from . import chip as C
+    out = {}
+    for c in ("phoenix", "fez"):
+        D, f = edges(c)
+        out[c] = {"arm_0": C.rivals(D, f), "arm_plus": C.pairwise_rivals(D, f)}
+    return out
+
+
+def direct_check():
+    """Against measurements that the method never saw: edges with a prepared neighbour, and direct readout of qubits prepared in 0 (another job, hours later)."""
+    from scipy.stats import spearmanr
+
+    from . import chip as C
+    out = {}
+    for c in ("phoenix", "fez"):
+        D, f = edges(c)
+        kn, e, d = C.known_neighbour(c), C.per_unread(D, f), C.direct(c)
+        s = np.array([x[2] for x in kn])
+        z = np.array([(v, f[D["A"].index(a), b]) for a, b, v in kn if a in D["A"] and (D["A"].index(a), b) in f])
+        q = [k for k in e if k in d]
+        x, se, y = np.array([e[k][0] for k in q]), np.array([e[k][1] for k in q]), np.array([d[k][1] for k in q])
+        r = spearmanr(x, y)
+        out[c] = {"prepared_neighbour": {"edges": len(s), "raises": int((s > 1).sum()), "lowers": int((s < -1).sum()), "median_kHz": float(np.median(s))},
+                  "same_edges": {"n": len(z), "same_sign": int((np.sign(z[:, 0]) == np.sign(z[:, 1])).sum()), "correlation": float(np.corrcoef(z.T)[0, 1]), "median_abs_difference_kHz": float(np.median(abs(z[:, 0] - z[:, 1]))), "values": z.round(2).tolist()},
+                  "excitation": {"n": len(q), "inferred_mean": float((x / se ** 2).sum() / (1 / se ** 2).sum()), "inferred_se": float((1 / se ** 2).sum() ** -.5), "direct_mean_incl_readout_error": float(y.mean()),
+                                 "rank_correlation": float(r.statistic), "p": float(r.pvalue), "values": {str(k): [round(e[k][0], 4), round(e[k][1], 4), round(d[k][1], 4)] for k in q}},
+                  "cost": {"shots": 2 * len(D["t"]) * D["shots"], "median_se_inferred_per_qubit": float(np.median([v[1] for v in e.values()])),
+                           "se_direct_same_shots": float(np.sqrt(np.median(y) * (1 - np.median(y)) / (2 * len(D["t"]) * D["shots"])))}}
+        out[c]["cost"]["shots_ratio"] = (out[c]["cost"]["median_se_inferred_per_qubit"] / out[c]["cost"]["se_direct_same_shots"]) ** 2
+    return out
+
+
+def threshold():
+    """SEMI-SYNTHETIC: real Phoenix shots with qubit 86 prepared in 0, a known share replaced by real shots with it prepared in 1. When do the four neighbours notice?"""
+    Z = X.load("calibration")
+    P = [np.vstack([y[:, 0] for y, _, m in Z if m.get("role") == "instrument" and m["prepared"] == s]) for s in (0, 1)]
+    d = P[1].mean(0) - P[0].mean(0)
+    w = np.array([d[i] * d[j] for i, j in X.PAIRS])
+    rng, out = np.random.default_rng(3), {"shots_available": [len(p) for p in P], "contrast": d.tolist(), "rows": []}
+    for n in (2000, 10000, 50000):
+        for e in (0., .005, .01, .02, .05, .1):
+            v = []
+            for _ in range(200):
+                k = rng.binomial(n, e)
+                y = np.vstack([P[0][rng.integers(len(P[0]), size=n - k)], P[1][rng.integers(len(P[1]), size=k)]]).astype(float)
+                C = np.cov(y.T)
+                v.append(sum(w[q] * C[i, j] for q, (i, j) in enumerate(X.PAIRS)) / (w @ w))
+            out["rows"].append({"shots": n, "excited": e, "estimate": float(np.mean(v)), "se": float(np.std(v))})
+        s0 = next(r["se"] for r in out["rows"] if r["shots"] == n and r["excited"] == 0)
+        for r in out["rows"]:
+            if r["shots"] == n:
+                r["sigma"] = r["estimate"] / s0
+    return out
+
+
+PARTS |= {"lima_forecast": lima_forecast, "lima_duel": lima_duel, "chip_rivals": chip_rivals, "direct_check": direct_check, "threshold": threshold}
+LABEL |= {"lima_forecast": "preparation, no pair statistic", "lima_duel": "exploratory, after L3", "chip_rivals": "exploratory, after C1-C3", "direct_check": "exploratory, after C1-C3", "threshold": "SEMI-SYNTHETIC mixture of real shots"}
+
+PARTS["signs"], LABEL["signs"] = signs, "theory only, no measured outcomes"
+
+
+def main(parts):
+    for p in parts:
+        with run(f"phase6/{p}", {}, [], LABEL.get(p, "confirmatory, batches 1-3; rules in PREREGISTRATION_PHASE6.md")) as r:
+            r.metrics.update(PARTS[p]())
+        print(p, "done", flush=True)

@@ -1,0 +1,92 @@
+{
+ "phoenix": {
+  "arm_0": {
+   "alone": {
+    "hidden": {
+     "amplitude": 0.006404886168376123,
+     "chi2_gain": 97.9981961277599
+    },
+    "crosstalk": {
+     "amplitude": -0.003926214972172688,
+     "chi2_gain": 36.13423342645116
+    },
+    "phase": {
+     "amplitude": 0.005040622634984131,
+     "chi2_gain": 34.48589321775454
+    }
+   },
+   "together": {
+    "hidden": {
+     "amplitude": 0.005493236954936368,
+     "se": 0.0006865512617658996
+    },
+    "crosstalk": {
+     "amplitude": -0.0019539601943726567,
+     "se": 0.0006913198941998061
+    },
+    "phase": {
+     "amplitude": 0.004287284764406252,
+     "se": 0.0008617604652443555
+    }
+   },
+   "false_excitation_per_1_percent_crosstalk": -0.003239491723031013,
+   "false_excitation_per_0.001_rad2_shared_phase_noise": 6.499811444134811e-05
+  },
+  "arm_plus": {
+   "no link": 19897.834984550118,
+   "unread qubits, one shift per edge": 14598.72035775528,
+   "parameters": {
+    "unread": 218,
+    "constant": 394,
+    "phase": 197
+   },
+   "constant per pair and basis (crosstalk)": 19009.77853823182,
+   "shared phase noise per pair": 19323.600954678786
+  }
+ },
+ "fez": {
+  "arm_0": {
+   "alone": {
+    "hidden": {
+     "amplitude": 0.023514191892670035,
+     "chi2_gain": 146.70596023583582
+    },
+    "crosstalk": {
+     "amplitude": -0.0014108040050169344,
+     "chi2_gain": 3.7293131256699112
+    },
+    "phase": {
+     "amplitude": 0.0011503369921818227,
+     "chi2_gain": 2.9263186019417744
+    }
+   },
+   "together": {
+    "hidden": {
+     "amplitude": 0.02331834327531816,
+     "se": 0.0019469980135822526
+    },
+    "crosstalk": {
+     "amplitude": -0.0011841036684948117,
+     "se": 0.000730802389201921
+    },
+    "phase": {
+     "amplitude": 0.0005603293261184427,
+     "se": 0.0006742172074791101
+    }
+   },
+   "false_excitation_per_1_percent_crosstalk": -0.0006712963128761189,
+   "false_excitation_per_0.001_rad2_shared_phase_noise": 0.00020766390273656627
+  },
+  "arm_plus": {
+   "no link": 16731.733083634186,
+   "unread qubits, one shift per edge": 11241.238626005552,
+   "parameters": {
+    "unread": 176,
+    "constant": 320,
+    "phase": 160
+   },
+   "constant per pair and basis (crosstalk)": 15880.33558290391,
+   "shared phase noise per pair": 16322.606990477972
+  }
+ }
+}

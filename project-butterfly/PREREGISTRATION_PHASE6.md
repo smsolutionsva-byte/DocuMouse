@@ -37,3 +37,11 @@ Code: `src/butterfly/phase6/chip.py` in this commit. The method gets the clocks'
 - **C2, size.** *Confirmed* if the median absolute error of the total is below 30 % of the median measured total.
 - **C3, spontaneous excitation.** In arm 0 nobody excited the unread qubits. With the shifts from arm +, the excess covariance gives their average excitation. *Confirmed* if it is positive by more than three bootstrap standard errors and scrambled partners (five seeds) average within three standard errors of zero.
   On ibm_phoenix it was 0.64 ± 0.06 % against 0.0 ± 0.05 %.
+
+## Deviations and corrections (written after the runs)
+
+1. Part C says only a *published summary* of another ibm_fez run had been read. That was incomplete: we had also analysed the raw outcomes of that run ("zz", neighbour prepared in 0 or 1) and knew that 30 of 32 couplings raise the frequency. It did not enter the method, but we expected mostly positive shifts.
+2. The score of C1 and C2 leaves out read qubits that share no unread qubit with another one, because covariances say nothing about them. The rule had not said so. 89 of 92 were scored on ibm_fez.
+3. P6 turned out to be a bad test: the two control pairs deviate from the model by more than the effect sought, with a sign that changes from batch to batch. No conclusion is drawn, although the interval formally excludes zero.
+4. L1 missed its threshold and L3 went against the hypothesis. Both are reported as such. The four-window comparison (`lima_duel`) was added afterwards and is exploratory.
+5. The Hamiltonian and pulse directions (`signs`) were worked out before this file was written; they use no outcomes.

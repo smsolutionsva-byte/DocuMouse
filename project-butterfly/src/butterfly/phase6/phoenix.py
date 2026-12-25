@@ -119,7 +119,7 @@ def learn(G, starts=4, iters=150, seed=0, tol=1e-7):
         p, A, pi, old = np.sort(rng.uniform(.15, .8, (2, 4)), 0) if _ % 2 else rng.uniform(.15, .8, (2, 4)), np.array([[.8, .2], [.3, .7]]), np.array([.7, .3]), -np.inf
         tot = sum(o.size for o, _ in G.values())
         for it in range(iters):
-            B, L, n, t, e, c = emission(p), 0., np.zeros((2, 2)), np.zeros(2), np.zeros((2, 16)), np.zeros(2)
+            B, L, n, _t, e, c = emission(p), 0., np.zeros((2, 2)), np.zeros(2), np.zeros((2, 16)), np.zeros(2)
             for o, _v in G.values():
                 f, b, l = passes(o, B, A, pi)
                 L += l

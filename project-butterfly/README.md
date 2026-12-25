@@ -43,6 +43,11 @@ the [audit](INDEPENDENT_AUDIT.md) or the [research summary](RESEARCH_SUMMARY.md)
 Instead of looking for a sensor, this phase asked what trace any sensor's target would leave in the outcomes. It found that slow sensors could add at most about 1.5 % on this chip, and it found strong signs of an unmeasured qubit: the size of
 its influence on two recorded neighbours matches IBM's published couplings on data held back for the test. The direction of that influence does not match, and this is unresolved. Read [REPORT_PHASE5.md](REPORT_PHASE5.md), the [preregistration](PREREGISTRATION_PHASE5.md) and the [experiment ledger](EXPERIMENT_LEDGER.md).
 
+## Phase 6
+
+An attempt to break the Phase 5 result. The method passed on two other IBM chips where the hidden qubits' states were known, including the direction of the shifts on a chip kept sealed until the rule was public. The claim about the original chip got weaker: a short-lived object that is never reset explains it equally
+well, and the direction is still wrong. Read [REPORT_PHASE6.md](REPORT_PHASE6.md), its [preregistration](PREREGISTRATION_PHASE6.md) and the [ledger](EXPERIMENT_LEDGER.md), E18 to E29.
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.
