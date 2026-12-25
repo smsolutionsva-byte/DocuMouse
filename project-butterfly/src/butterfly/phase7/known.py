@@ -16,7 +16,7 @@ from . import theory as T
 def load(run, chip):
     r = json.loads((C.ROOT / f"job_{run}_ibm_{chip}.json").read_text())
     z = np.load(C.ROOT / f"raw_{run}_ibm_{chip}.npz")
-    tr, n = r["info"]["triples"], {}
+    tr, n = r.get("info", r)["triples"], {}
     for i, m in enumerate(r["meta"]):
         if m["arm"] in ("Z", "O1", "O2"):
             n[m["arm"], m["copy"], "XY".index(m["setting"]), m["tau_us"]] = C.bits(z, f"a_{i}", len(tr)).mean(0)

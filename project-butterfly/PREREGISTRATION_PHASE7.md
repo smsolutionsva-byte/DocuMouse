@@ -24,3 +24,18 @@ Written before the runs below. The commit time is the evidence; corrections go t
 
 *Retrospective:* fewer shots taken from existing records. *Semi-synthetic:* measured response of single readers, combined on paper. *Projected:* anything that needs a circuit nobody has run (own axis per reader, entangled readers, repeated rounds). Only the first may be called a demonstrated saving.
 Costs of calibration are reported separately and not hidden in the comparison.
+
+---
+
+# Corrections and results, added after the runs
+
+- **Loader.** The files of run "direct" keep the list of triples in another place than run "zz". One line of `known.py` was changed after the freeze (`r["info"]` became `r.get("info", r)`). It was found from an error message, before any outcome was read. Nothing else in the four frozen files changed.
+- **D2 and D3, how untouched?** The shots of run "direct" were new to us. On ibm_fez its 33 triples are the same qubits as in the development run "zz", so there it is a test on new shots, not on new qubits. On ibm_phoenix no triple is shared and 5 of 40 edges are.
+- **D4, wrong number in the text.** "On ibm_phoenix the saving was about 1.1" came from an earlier version that clipped extreme shots and was not strictly valid. The committed version gives 1.36 on ibm_phoenix. The rule and the expectation for ibm_fez were not touched.
+
+| Test | Rule | Result | |
+|---|---|---|---|
+| D1 | saving ≥ 10, > 3 SE above zero, agrees with Phase 6, scrambled at zero | 19.1; 5.9 SE; 1.4 SE apart; 0.1 SE | confirmed |
+| D2 | median measured / predicted within 0.67 to 1.5 on both chips | 1.01 and 0.99 | confirmed |
+| D3 | median saving ≥ 5 | 10.1 | confirmed |
+| D4 | early stopping saves ≥ 1.3 | 1.21 | **failed**, as expected |

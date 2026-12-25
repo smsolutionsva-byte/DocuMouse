@@ -1,0 +1,35 @@
+{
+ "kind": "phoenix-like",
+ "readers": 2,
+ "excited": 0.01,
+ "rows": [
+  {
+   "rounds": 1,
+   "nats_all_links": 0.000511469338673941,
+   "nats_between_readers_only": 0.000511469338674294,
+   "nats_per_round": 0.000511469338673941,
+   "nats_per_round_between_readers": 0.000511469338674294
+  },
+  {
+   "rounds": 2,
+   "nats_all_links": 0.004902301137721973,
+   "nats_between_readers_only": 0.004161794187457662,
+   "nats_per_round": 0.0024511505688609866,
+   "nats_per_round_between_readers": 0.002080897093728831
+  },
+  {
+   "rounds": 3,
+   "nats_all_links": 0.012613816775605696,
+   "nats_between_readers_only": 0.009599445000129764,
+   "nats_per_round": 0.004204605591868566,
+   "nats_per_round_between_readers": 0.003199815000043255
+  },
+  {
+   "rounds": 4,
+   "nats_all_links": 0.021893297885374696,
+   "nats_between_readers_only": 0.014990832429284897,
+   "nats_per_round": 0.005473324471343674,
+   "nats_per_round_between_readers": 0.003747708107321224
+  }
+ ]
+}

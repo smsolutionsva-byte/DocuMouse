@@ -1,0 +1,24 @@
+{
+ "D1": {
+  "saving": 19.114808030009566,
+  "of_which_better_analysis": 5.170413830867632,
+  "of_which_choice_of_circuits": 3.696959016296374,
+  "above_zero": 5.873328868403581,
+  "distance_from_phase6": 1.3533764722249033,
+  "scrambled_mean_in_se": 0.10632571662494418,
+  "confirmed": true
+ },
+ "D2": {
+  "phoenix": 1.0083361200599898,
+  "fez": 0.990258036637172,
+  "confirmed": true
+ },
+ "D3": {
+  "median_saving": 10.061641470212386,
+  "confirmed": true
+ },
+ "D4": {
+  "saving": 1.2050669925868391,
+  "confirmed": false
+ }
+}

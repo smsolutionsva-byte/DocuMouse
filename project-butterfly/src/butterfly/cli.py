@@ -180,6 +180,18 @@ def cmd_phase6(a):
         p6.main(a.part.split(","))
 
 
+def cmd_phase7(a):
+    from .phase7 import run as p7
+    if a.part == "report":
+        from .phase7 import figures
+        figures.main()
+    elif a.part == "fetch":
+        from .phase7 import fetch
+        fetch.fetch()
+    else:
+        p7.main(a.part.split(","))
+
+
 def cmd_phase3(a):
     from .phase3 import run as p3
     if a.part == "fetch":
@@ -246,6 +258,9 @@ def main(argv=None):
     q = s.add_parser("phase6", help="Phase 6: trying to break the hidden-qubit explanation")
     q.add_argument("part", help="comma-separated parts, see src/butterfly/phase6/run.py, or fetch, or report")
     q.set_defaults(f=cmd_phase6)
+    q = s.add_parser("phase7", help="Phase 7: how few measurements reveal a hidden qubit?")
+    q.add_argument("part", help="comma-separated parts, see src/butterfly/phase7/run.py, or fetch, or report")
+    q.set_defaults(f=cmd_phase7)
     q = s.add_parser("phase5", help="Phase 5: what could any sensor have told us?")
     q.add_argument("part", help="report, or a comma list of calibrate, synthetic, develop, test, common, leftover, posthoc, replicate, pairs_explore, pairs_frozen, neighbour_synthetic, neighbour_explore, neighbour_frozen, neighbour_pooled, neighbour_checks, neighbour_sign")
     q.set_defaults(f=cmd_phase5)

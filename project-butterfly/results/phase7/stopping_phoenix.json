@@ -1,0 +1,13 @@
+{
+ "chip": "phoenix",
+ "shots_available": 4000,
+ "largest_bet": 0.00415788189197577,
+ "fixed_shots": 805,
+ "sequential_mean": 590.325,
+ "sequential_median": 522.5,
+ "sequential_90_percent": 999.1000000000001,
+ "false_alarms_sequential": 0.0005,
+ "false_alarms_fixed": 0.003,
+ "saving": 1.3636556134332782,
+ "peeking_false_alarms_without_correction": 0.1215
+}

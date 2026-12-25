@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "policy": "uniform",
+   "p": 0.01,
+   "readers": 3,
+   "mean": 73934.05,
+   "median": 37557.0,
+   "se": 5930.324417920785,
+   "unfinished": 3,
+   "runs": 200
+  },
+  {
+   "policy": "fixed",
+   "p": 0.01,
+   "readers": 3,
+   "mean": 47803.035,
+   "median": 13832.5,
+   "se": 6036.812433078309,
+   "unfinished": 6,
+   "runs": 200
+  },
+  {
+   "policy": "adaptive",
+   "p": 0.01,
+   "readers": 3,
+   "mean": 28415.16,
+   "median": 13487.5,
+   "se": 3549.353486942657,
+   "unfinished": 1,
+   "runs": 200
+  },
+  {
+   "policy": "oracle",
+   "p": 0.01,
+   "readers": 3,
+   "mean": 17852.285,
+   "median": 8284.0,
+   "se": 2622.224975391867,
+   "unfinished": 1,
+   "runs": 200
+  },
+  {
+   "policy": "uniform",
+   "p": 0.03,
+   "readers": 3,
+   "mean": 11017.2,
+   "median": 6034.0,
+   "se": 1445.4473833557552,
+   "unfinished": 0,
+   "runs": 200
+  },
+  {
+   "policy": "fixed",
+   "p": 0.03,
+   "readers": 3,
+   "mean": 9001.24,
+   "median": 2337.0,
+   "se": 2310.6293012644846,
+   "unfinished": 1,
+   "runs": 200
+  },
+  {
+   "policy": "adaptive",
+   "p": 0.03,
+   "readers": 3,
+   "mean": 4329.305,
+   "median": 1878.0,
+   "se": 524.2759352286494,
+   "unfinished": 0,
+   "runs": 200
+  },
+  {
+   "policy": "oracle",
+   "p": 0.03,
+   "readers": 3,
+   "mean": 2542.92,
+   "median": 1274.0,
+   "se": 306.2474534881882,
+   "unfinished": 0,
+   "runs": 200
+  }
+ ],
+ "null": [
+  {
+   "policy": "adaptive",
+   "false_alarms": 0,
+   "runs": 1000,
+   "shots": 5000
+  }
+ ]
+}

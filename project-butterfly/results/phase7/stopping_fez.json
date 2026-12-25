@@ -1,0 +1,13 @@
+{
+ "chip": "fez",
+ "shots_available": 4000,
+ "largest_bet": 0.025728667934635612,
+ "fixed_shots": 1899,
+ "sequential_mean": 1575.846,
+ "sequential_median": 1464.5,
+ "sequential_90_percent": 2614.1000000000004,
+ "false_alarms_sequential": 0.0005,
+ "false_alarms_fixed": 0.0,
+ "saving": 1.2050669925868391,
+ "peeking_false_alarms_without_correction": 0.0265
+}

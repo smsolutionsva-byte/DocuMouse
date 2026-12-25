@@ -203,3 +203,67 @@ Data are named in REPORT_PHASE6.md. **C** marks confirmatory runs.
 
 - **Result.** 2 % excitation needs about 10,000 shots with four neighbours. On whole chips direct readout is 3,000 to 5,000 times cheaper.
 - **Verdict.** Not a general-purpose diagnostic.
+
+---
+
+# Experiment ledger, Phase 7
+
+**C** = preregistered ([PREREGISTRATION_PHASE7.md](PREREGISTRATION_PHASE7.md)). Report: [REPORT_PHASE7.md](REPORT_PHASE7.md).
+
+## E30. Where did the shots go? (development, ibm_phoenix)
+
+- **Hypothesis.** Most waits carry little information.
+- **Method.** Information per shot of every circuit, from the readers' clocks and the shifts.
+- **Result.** 4 of 76 circuits hold 43 % of it, 16 hold 93 %.
+- **Lesson.** The schedule was made to map shifts, not to find excitations.
+
+## E31. Early stopping, first version (development)
+
+- **Result.** Saving 1.1. **Failure:** rare spectacular shots pushed the evidence below zero and were clipped, so the test was not strictly valid.
+- **Next.** Limit the bet by the lowest possible score. Saving 1.36.
+
+## E32. Fewer shots on ibm_fez (**C**: D1)
+
+- **Result.** Met: 19 times fewer. 5.2 from weights, 3.7 from the choice of circuits.
+- **Lesson.** A good part repairs our own Phase 6 estimator.
+
+## E33. Predicted against measured readers (**C**: D2)
+
+- **Result.** Met: 1.01 and 0.99. The loader failed first because of another file layout; one line changed, logged.
+
+## E34. Four readers at one wait (**C**: D3, semi-synthetic)
+
+- **Result.** Met: 10 times. Against correct weights only about 3.7.
+
+## E35. Early stopping on ibm_fez (**C**: D4)
+
+- **Result.** **Failed**: 1.21, rule 1.3.
+- **Failure mechanism.** The unknown rate must be learned while testing, and the bet must stay small to be safe.
+
+## E36. Real joint shots of four neighbours (semi-synthetic)
+
+- **Hypothesis.** The full likelihood beats pair covariances clearly.
+- **Result.** **No**: 1.1 times at 1 %, worse at 10 %. A saturating likelihood ratio removes the loss and gains nothing more.
+- **Lesson.** The wait matters, not the statistic.
+
+## E37. Attempts to break D1
+
+- **Result.** Wrong neighbours: zero. Wrong shifts: signal stays. Copies on ibm_phoenix differ by 2.3 SE, unexplained.
+
+## E38. Single qubits
+
+- **Result.** 178 and 13 times fewer shots; most detections repeat in other circuits. Values still **do not follow** direct readout (0.07 and 0.12).
+- **Lesson.** Phase 6 blamed noise. That is not enough. One common schedule on ibm_fez saves only 3.5 times, because its shifts differ too much.
+
+## E39. Bayesian scheduling (synthetic)
+
+- **Result.** Same median as one good wait, better mean. A first run stopped at 30,000 shots, which hid the long tail; repeated with 400,000.
+
+## E40. Entangled readers, repeated rounds, phase errors (theory)
+
+- **Result.** Entangled readers lose. Rounds should gain 4 to 8 times per round. A phase error of 0.6 rad destroys the advantage.
+
+## E41. Best possible circuits (projected)
+
+- **Result.** 320 and 25 times fewer than Phase 6, still 6 and 130 times more than direct readout.
+- **Next.** Only a new experiment can check this. Settings and a refuting outcome are in the report.

@@ -48,6 +48,11 @@ its influence on two recorded neighbours matches IBM's published couplings on da
 An attempt to break the Phase 5 result. The method passed on two other IBM chips where the hidden qubits' states were known, including the direction of the shifts on a chip kept sealed until the rule was public. The claim about the original chip got weaker: a short-lived object that is never reset explains it equally
 well, and the direction is still wrong. Read [REPORT_PHASE6.md](REPORT_PHASE6.md), its [preregistration](PREREGISTRATION_PHASE6.md) and the [ledger](EXPERIMENT_LEDGER.md), E18 to E29.
 
+## Phase 7
+
+How few measurements reveal a hidden qubit? 19 times fewer than in Phase 6 for a chip average, on real recordings and with the rule fixed beforehand. Larger savings are projections that need new experiments, and reading the qubit directly remains cheaper. Read [REPORT_PHASE7.md](REPORT_PHASE7.md), its
+[preregistration](PREREGISTRATION_PHASE7.md) and the [ledger](EXPERIMENT_LEDGER.md), E30 to E41.
+
 ## Install
 
 You need Python 3.11-3.13, [uv](https://docs.astral.sh/uv/), about 1.5 GB of disk and no GPU. The same commands work in PowerShell.
