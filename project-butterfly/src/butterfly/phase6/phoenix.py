@@ -328,3 +328,67 @@ def excess(G, M):
         n = S // len(v)
         rows += [np.r_[D[c * n:(c + 1) * n].sum(0), n * N] for c in range(len(v))]
     return np.array(rows)
+
+
+def joint(M):
+    """Rebuild the 32-state matrices from the parameters."""
+    p, A, pi, keep, start = (np.asarray(M[k], float) for k in ("p", "A", "pi", "keep", "start"))
+    E = np.array([np.prod([np.where(BITS[:, j], p[j, x[0], x[1 + j]], 1 - p[j, x[0], x[1 + j]]) for j in range(4)], 0) for x in STATES])
+    T = np.array([[A[x[0], z[0]] * np.prod([keep[j] if x[1 + j] == z[1 + j] else 1 - keep[j] for j in range(4)]) for z in STATES] for x in STATES])
+    F = np.array([(pi @ A)[x[0]] * np.prod([start[j] if x[1 + j] else 1 - start[j] for j in range(4)]) for x in STATES])
+    return {**{k: np.asarray(v) for k, v in M.items()}, "p": p, "E": E, "T": T, "F": F}
+
+
+def own_contrast():
+    """Contrast of each neighbour after 9.984 us with qubit 86 in its ground state: an ordinary Ramsey calibration of the *measured* qubits."""
+    c = json.loads((ROOT / "phoenix-2026-11-17-single-cycle" / "calibration.json").read_text())
+    return np.array([c["eta"][j][0][5] for j in range(4)])
+
+
+AXES = np.array([.9431669, .9369451, 1.97599439, .73543977])
+KNOWN = {"sweep_kHz": [11.25, 14.66, 15.96, 10.26], "sweep_se": [.70, .42, 3.76, .45], "calibration_kHz": [11.337, 13.824, 17.312, 9.439]}
+
+
+def shuffle(G, seed=1):
+    """Negative control: the shots of neighbours 85, 87 and 96 are permuted within each circuit. Private memories survive, shared ones cannot."""
+    rng, out = np.random.default_rng(seed), {}
+    for n, (o, v) in G.items():
+        w = []
+        for a, z, m in v:
+            y = BITS[a].copy()
+            for j in (1, 2, 3):
+                y[:, :, j] = y[rng.permutation(len(y)), :, j]
+            w.append((y @ (1 << np.arange(4)), z, m))
+        out[n] = (np.vstack([a for a, _, _ in w]), w)
+    return out
+
+
+def last_bits(G, M):
+    """Blind forecast, supervised forecast and truth for the circuits without extraction pulse; plus the circuit number for the bootstrap."""
+    q, s, z, k = [], [], [], []
+    for n, (o, v) in G.items():
+        for i, (a, last, m) in enumerate(v):
+            if m["arm"] == "before":
+                q.append(forecast_private(a, M))
+                s.append(supervised(a))
+                z.append(last)
+                k.append(np.full(len(last), 1000 * n + i))
+    return tuple(map(np.concatenate, (q, s, z, k)))
+
+
+def slope(q, z):
+    """Calibration slope: logistic regression of the truth on the logit of the forecast."""
+    x = np.log(np.clip(q, 1e-4, 1 - 1e-4) / (1 - np.clip(q, 1e-4, 1 - 1e-4)))
+    b = np.zeros(2)
+    X = np.stack([np.ones_like(x), x], 1)
+    for _ in range(30):
+        r = 1 / (1 + np.exp(-X @ b))
+        b += np.linalg.solve((X * (r * (1 - r))[:, None]).T @ X, X.T @ (z - r))
+    return b.tolist()
+
+
+def _boot_learn(job):
+    seed, data, iters = job
+    rng = np.random.default_rng(seed)
+    M = learn_private(group([data[i] for i in rng.integers(len(data), size=len(data))] if seed else data), iters=iters)
+    return M, signed_shift(M["p_mean"][0], M["p_mean"][1], AXES, own_contrast()).tolist()

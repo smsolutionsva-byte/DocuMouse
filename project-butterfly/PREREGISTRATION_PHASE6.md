@@ -25,3 +25,15 @@ The method receives only the outcomes of the four neighbours 76, 85, 87, 96. It 
   lifetimes from 1 to 1,000 µs and all sizes. *Against the qubit:* the never-reset object explains the data equally well (within 10 units). *For it:* it is worse by at least 50 units. The rule will be worked out on windows 1 to 3 and applied unchanged to window 4; it is published here before either was run.
 
 If L1 confirms the contradiction, no combination of the other results may be reported as "qubit 1 identified".
+
+## Added after part P was run, before the ibm_fez file was opened: part C, whole-chip control with never-read qubits
+
+Data: run "revival" of [Zenodo 25009164](https://doi.org/10.5281/zenodo.25009164). Half of the chip is prepared in 0, 1 or + and never read; the other half runs Ramsey clocks in X or Y. Everything was developed on ibm_phoenix (square grid). ibm_fez (heavy hexagon, another coupler
+design, shifts about three times smaller) has not been opened beyond its file size; the published summary of another run on that chip was read.
+Code: `src/butterfly/phase6/chip.py` in this commit. The method gets the clocks' own calibration (arm 0 means) and the *covariances between read qubits* in arm +. It never gets the mean values of arm + or anything from arm 1. Eight common starting shifts (±3, ±6, ±12, ±18 kHz); the lowest chi-square wins.
+
+- **C1, direction of never-read qubits.** The summed signed shift predicted for a read qubit is compared with the one measured in arm 1, where all unread qubits were prepared in 1. *Confirmed* if the winning start gives the right sign for at least 85 % of the read qubits whose measured total exceeds 2 kHz, and beats the best start of
+  opposite sign by at least 100 units.
+- **C2, size.** *Confirmed* if the median absolute error of the total is below 30 % of the median measured total.
+- **C3, spontaneous excitation.** In arm 0 nobody excited the unread qubits. With the shifts from arm +, the excess covariance gives their average excitation. *Confirmed* if it is positive by more than three bootstrap standard errors and scrambled partners (five seeds) average within three standard errors of zero.
+  On ibm_phoenix it was 0.64 ± 0.06 % against 0.0 ± 0.05 %.
