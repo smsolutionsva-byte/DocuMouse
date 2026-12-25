@@ -65,3 +65,14 @@ sweeps 15,000 to 20,000 of sessions 5-99, with the window 1 parameters written i
   parameters; (c) the strength relative to the frozen curve lies between 0.8 and 1.2; (d) one shot earlier or later the strength is below 0.003 in size.
 - **Specific to the pair** if for 0-4 and 2-4 the frozen scrambling curve explains less than 0 units, that is, predicts worse than no link.
 - **Refuted** if (a) or (b) fails.
+
+**3. Follow-up F3, added while F2 was still computing its forecasts and before any window 3 result existed** (`results/phase5/pairs_frozen/metrics.json` was not yet written). After F2 was frozen we read the
+paper behind the dataset. The device is `ibmq_lima`. On it, qubit 1 touches both 0 and 2, was not measured, and qubits 4 and 0, or 4 and 2, share no neighbour. The hidden-neighbour explanation in F2 allowed the
+neighbour to be excited only when a shot starts. If it can also be excited *during* the shot, the explanation fits better than joint scrambling. More important, IBM's published Hamiltonian then fixes both frequency
+shifts: an excited qubit 1 should shift qubit 0 by 42.7 kHz and qubit 2 by 48.9 kHz. A map over all pairs of shifts within ±200 kHz peaks at (42, 48) in window 1 and (44, 50) in window 2.
+This was found after looking at both windows. F3 tests it on window 3 with the published lifetime (83 µs), `frozen_neighbour` from window 1, and the code in `phase5/neighbour.py`.
+
+- **Confirmed** if all hold for pair 0-2: (a) the highest point of the full map (4 kHz grid) lies within 6 kHz of the published values in both directions; (b) the prediction with frozen strengths and published shifts explains at least
+  50 units of chi-square more than the frozen "joint scrambling + shared phase noise"; (c) for pairs 0-4 and 2-4 the best point of the map explains less than 60 units (0-2: about 1,700).
+- **Refuted** if (a) fails.
+- F2 is reported as frozen. If F3 is confirmed, "joint scrambling" is a description of the effect and the neighbour is its cause.

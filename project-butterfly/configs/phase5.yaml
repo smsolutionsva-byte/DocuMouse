@@ -17,3 +17,5 @@ frozen_link_0_2:
   hidden neighbour: [0.008166, 42.121311, 38.460506, 0.087645]
   joint scrambling: [0.024974, 17.882822]
   joint scrambling + shared phase noise: [0.024914, 17.823333, 0.003409]
+# Added for F3, before window 3 was analysed: strengths fitted on window 1 with shifts and lifetime taken from IBM's published values
+frozen_neighbour: {p0: 0.00135, u: 0.00031, const: 0.00409}

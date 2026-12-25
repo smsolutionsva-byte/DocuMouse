@@ -182,12 +182,36 @@ def pairs_frozen(c):
     return P.frozen(c, _cal(), pool, sessions(c))
 
 
+def neighbour_explore(c):
+    from . import neighbour as N
+    return {w: N.analyse(c, _cal(), w, pool, sessions(c)) for w in ("1", "2")}
+
+
+def neighbour_frozen(c):
+    from . import neighbour as N
+    return N.analyse(c, _cal(), "3", pool, sessions(c))
+
+
+def neighbour_pooled(c):
+    from . import neighbour as N
+    return N.analyse(c, _cal(), "123", pool, sessions(c))
+
+
+def neighbour_synthetic(c):
+    from . import neighbour as N
+    return N.validate(c, _cal(), pool)
+
+
 PARTS = {"calibrate": (calibrate, RAMSEY), "synthetic": (synthetic, None), "develop": (develop, RAMSEY), "test": (test, RAMSEY),
          "common": (common, RAMSEY), "leftover": (leftover, RAMSEY), "posthoc": (posthoc, RAMSEY), "replicate": (replicate, RAMSEY),
-         "pairs_explore": (pairs_explore, RAMSEY), "pairs_frozen": (pairs_frozen, RAMSEY)}
+         "pairs_explore": (pairs_explore, RAMSEY), "pairs_frozen": (pairs_frozen, RAMSEY),
+         "neighbour_synthetic": (neighbour_synthetic, None), "neighbour_explore": (neighbour_explore, RAMSEY), "neighbour_frozen": (neighbour_frozen, RAMSEY),
+         "neighbour_pooled": (neighbour_pooled, RAMSEY)}
 NOTE = {"synthetic": "SYNTHETIC worlds with known hidden variables", "develop": "development qubit; every choice was made here",
         "test": "run once after PREREGISTRATION_PHASE5.md was committed", "common": "run once after PREREGISTRATION_PHASE5.md was committed",
         "leftover": "run once after PREREGISTRATION_PHASE5.md was committed", "calibrate": "calibration sessions 0-4 only",
+        "neighbour_synthetic": "SYNTHETIC hidden neighbour", "neighbour_explore": "exploratory, windows 1 and 2", "neighbour_frozen": "F3: prediction and rule frozen before the run",
+        "neighbour_pooled": "estimate from all three windows, after F3",
         "pairs_explore": "exploratory: models chosen after seeing windows 1 and 2", "pairs_frozen": "F2: parameters and rule frozen before the run",
         "replicate": "F1: rule frozen in the deviations log of PREREGISTRATION_PHASE5.md before the run", "posthoc": "added after the confirmatory run; not confirmatory; learner_power is SYNTHETIC"}
 
